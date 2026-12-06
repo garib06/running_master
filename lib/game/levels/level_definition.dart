@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-enum LevelEventKind { gate, hazard, coins, diamonds, enemy, boss }
+enum LevelEventKind { gate, hazard, patrol, coins, diamonds, enemy, boss }
 
 class LevelEvent {
   const LevelEvent({
@@ -18,19 +18,19 @@ class LevelEvent {
   final String? altLabel;
   final double? lane;
 
-  int applyTo(int units) => switch (label) {
-    '×2' => _safe(units * 2),
-    '×3' => _safe(units * 3),
-    '×4' => _safe(units * 4),
-    '÷2' => units ~/ 2,
-    '÷3' => units ~/ 3,
-    '÷4' => units ~/ 4,
-    '-5' => units - 5,
-    '-10' => units - 10,
-    '-20' => units - 20,
-    '-50' => units - 50,
-    _ => _safe(units + value),
-  }.clamp(0, 1000000);
+  int applyTo(int units) {
+    if (label.isEmpty) return _safe(units + value).clamp(0, 1000000);
+    final op = label.codeUnitAt(0);
+    final mag = int.tryParse(label.substring(1)) ?? value;
+    final raw = switch (op) {
+      43 /* '+' */ => _safe(units + (value > 0 ? value : mag)),
+      45 /* '-' */ => units - mag,
+      215 /* '×' */ => _safe(units * mag),
+      247 /* '÷' */ => mag <= 0 ? units : units ~/ mag,
+      _ => _safe(units + value),
+    };
+    return raw.clamp(0, 1000000);
+  }
 
   int applyChoice(int units, {required bool alternate}) {
     if (!alternate || altLabel == null) return applyTo(units);
@@ -92,6 +92,68 @@ class LevelGenerator {
     'Cloudspire Keep',
   ];
 
+  static (String, String, int) _randomGatePair(
+    math.Random rng,
+    int difficulty,
+    int levelId,
+  ) {
+    const additions = [
+      5,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      25,
+      30,
+      35,
+      45,
+      50,
+      60,
+      75,
+      100,
+    ];
+    const subtractions = [3, 5, 8, 10, 12, 15, 20, 25, 35];
+    const multipliers = [2, 3, 4, 5];
+    const divisors = [2, 3, 4];
+
+    final maxAddIdx = (5 + difficulty).clamp(5, additions.length);
+    final maxSubIdx = (2 + difficulty ~/ 2).clamp(3, subtractions.length);
+    final maxMulIdx = difficulty >= 4 || levelId >= 15 ? 4 : 3;
+
+    String pickAdd() => '+${additions[rng.nextInt(maxAddIdx)]}';
+    String pickMul() => '×${multipliers[rng.nextInt(maxMulIdx)]}';
+    String pickSub() => '-${subtractions[rng.nextInt(maxSubIdx)]}';
+    String pickDiv() => '÷${divisors[rng.nextInt(difficulty >= 5 ? 3 : 2)]}';
+
+    String left = rng.nextBool() ? pickAdd() : pickMul();
+    String right;
+    final roll = rng.nextInt(10);
+    if (roll < 4) {
+      // Boost vs boost: interesting mental-math trade-off.
+      right = rng.nextBool() ? pickMul() : pickAdd();
+    } else if (roll < 8) {
+      // Boost vs subtraction/division hazard gate.
+      right = rng.nextBool() ? pickSub() : pickDiv();
+    } else {
+      // High reward vs high penalty challenge.
+      left = rng.nextBool()
+          ? '×${multipliers[math.min(maxMulIdx - 1, 1 + rng.nextInt(2))]}'
+          : '+${additions[math.min(additions.length - 1, 5 + rng.nextInt(5))]}';
+      right = rng.nextBool() ? pickSub() : pickDiv();
+    }
+    if (right == left) {
+      right = left.startsWith('×') ? pickAdd() : '×2';
+    }
+    if (rng.nextBool()) {
+      final tmp = left;
+      left = right;
+      right = tmp;
+    }
+    return (left, right, LevelEvent._valueFor(left));
+  }
+
   static LevelDefinition create(int requestedLevel) {
     final id = math.max(1, requestedLevel);
     final seed = id * 7919 + 37;
@@ -99,20 +161,10 @@ class LevelGenerator {
     final boss = id % 5 == 0;
     final difficulty = (1 + (id - 1) ~/ 10).clamp(1, 12);
     final events = <LevelEvent>[];
-    const gatePairs = [
-      ('+10', '×2', 10),
-      ('+25', '×2', 25),
-      ('+50', '×3', 50),
-      ('+10', '-5', 10),
-      ('×3', '×2', 0),
-      ('+25', '÷2', 25),
-      ('+50', '-10', 50),
-      ('×2', '÷2', 0),
-    ];
     final gateCount = 3 + math.min(3, difficulty ~/ 2);
     for (var i = 0; i < gateCount; i++) {
       final at = .11 + i * .125;
-      final pair = gatePairs[(i + id - 1) % gatePairs.length];
+      final pair = _randomGatePair(rng, difficulty, id);
       events.add(
         LevelEvent(
           at: at,
@@ -124,14 +176,19 @@ class LevelGenerator {
         ),
       );
     }
-    final hazardCount = math.min(5, 1 + difficulty ~/ 2);
-    for (var i = 0; i < hazardCount; i++) {
+    // Place red enemy patrol squads directly in lanes between the gate poles.
+    final patrolCount = math.min(gateCount, 2 + difficulty ~/ 2);
+    const patrolLanes = [-.65, 0.0, .65];
+    for (var i = 0; i < patrolCount; i++) {
+      final at = .1725 + i * .125;
+      if (at >= .64) break;
+      final squadCount = (2 + rng.nextInt(3) + difficulty ~/ 2).clamp(2, 10);
       events.add(
         LevelEvent(
-          at: .16 + i * .145,
-          kind: LevelEventKind.hazard,
-          value: 1,
-          lane: [-.7, 0.0, .7][(i + id) % 3],
+          at: at,
+          kind: LevelEventKind.patrol,
+          value: squadCount,
+          lane: patrolLanes[rng.nextInt(patrolLanes.length)],
         ),
       );
     }
@@ -156,13 +213,15 @@ class LevelGenerator {
         ),
       );
     }
-    final enemyAt = .70;
+    final enemyAt = .72;
     if (boss) {
       events.add(
         LevelEvent(
           at: enemyAt,
           kind: LevelEventKind.boss,
-          value: 18 + difficulty * 8,
+          // A larger guardian retinue makes the final confrontation feel
+          // like a true castle defense while the boss remains the focal point.
+          value: 24 + difficulty * 9,
           lane: 0,
         ),
       );
@@ -171,7 +230,8 @@ class LevelGenerator {
         LevelEvent(
           at: enemyAt,
           kind: LevelEventKind.enemy,
-          value: id == 3 ? 32 : 8 + difficulty * 4,
+          // The final squad is deliberately larger than the earlier patrols.
+          value: id == 3 ? 36 : 16 + difficulty * 6,
           lane: 0,
         ),
       );

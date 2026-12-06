@@ -1,0 +1,512 @@
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=78 cull_max_us=1334 flush_mean_us=4911 flush_max_us=270889
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=5571 BloomPass_max_us=174135 ScenePass_mean_us=5566 ScenePass_max_us=272520 ResolvePass_mean_us=1096 ResolvePass_max_us=80671
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=66 encode_mean_us=4656 instance_pack_mean_us=523 instance_pack_max_us=31829 instance_bind_mean_us=186 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=46 cull_max_us=420 flush_mean_us=1413 flush_max_us=5233
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=2204 BloomPass_max_us=7475 ScenePass_mean_us=1792 ScenePass_max_us=6219 ResolvePass_mean_us=213 ResolvePass_max_us=1352
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=47 encode_mean_us=1240 instance_pack_mean_us=179 instance_pack_max_us=988 instance_bind_mean_us=155 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=44 cull_max_us=539 flush_mean_us=1079 flush_max_us=2487
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=1772 BloomPass_max_us=5571 ScenePass_mean_us=1430 ScenePass_max_us=8998 ResolvePass_mean_us=181 ResolvePass_max_us=1197
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=36 encode_mean_us=916 instance_pack_mean_us=141 instance_pack_max_us=595 instance_bind_mean_us=90 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=40 cull_max_us=243 flush_mean_us=1456 flush_max_us=6960
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=2735 BloomPass_max_us=16398 ScenePass_mean_us=1838 ScenePass_max_us=7216 ResolvePass_mean_us=323 ResolvePass_max_us=3840
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=49 encode_mean_us=1234 instance_pack_mean_us=210 instance_pack_max_us=827 instance_bind_mean_us=145 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=74 cull_max_us=610 flush_mean_us=2068 flush_max_us=10717
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=3951 BloomPass_max_us=19319 ScenePass_mean_us=2587 ScenePass_max_us=11495 ResolvePass_mean_us=442 ResolvePass_max_us=3337
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=78 encode_mean_us=1811 instance_pack_mean_us=248 instance_pack_max_us=1337 instance_bind_mean_us=220 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=42 cull_max_us=284 flush_mean_us=1728 flush_max_us=15270
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=2901 BloomPass_max_us=14734 ScenePass_mean_us=2117 ScenePass_max_us=15620 ResolvePass_mean_us=297 ResolvePass_max_us=2537
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=43 encode_mean_us=1513 instance_pack_mean_us=206 instance_pack_max_us=956 instance_bind_mean_us=277 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=42 cull_max_us=331 flush_mean_us=1142 flush_max_us=3369
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=1769 BloomPass_max_us=5392 ScenePass_mean_us=1448 ScenePass_max_us=3595 ResolvePass_mean_us=203 ResolvePass_max_us=1148
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=32 encode_mean_us=1006 instance_pack_mean_us=167 instance_pack_max_us=2236 instance_bind_mean_us=109 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=54 cull_max_us=643 flush_mean_us=1277 flush_max_us=7066
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=2085 BloomPass_max_us=9588 ScenePass_mean_us=1595 ScenePass_max_us=7448 ResolvePass_mean_us=240 ResolvePass_max_us=2731
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=39 encode_mean_us=1103 instance_pack_mean_us=164 instance_pack_max_us=2112 instance_bind_mean_us=133 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=55 cull_max_us=610 flush_mean_us=1247 flush_max_us=2648
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE BloomPass_mean_us=1952 BloomPass_max_us=6138 ScenePass_mean_us=1554 ScenePass_max_us=3155 ResolvePass_mean_us=212 ResolvePass_max_us=942
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=37 encode_mean_us=1072 instance_pack_mean_us=183 instance_pack_max_us=1114 instance_bind_mean_us=115 instance_kib_mean=10 draws_mean=11 instances_mean=154
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=87 cull_max_us=3943 flush_mean_us=2926 flush_max_us=172765
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3777 ScenePass_max_us=173209 BloomPass_mean_us=2275 BloomPass_max_us=13250 ShadowPass_mean_us=6356 ShadowPass_max_us=33258 ResolvePass_mean_us=253 ResolvePass_max_us=1976 SsaoPass_mean_us=2716 SsaoPass_max_us=14363 DepthPrepass_mean_us=2040 DepthPrepass_max_us=10513 SsaoBlurPass_mean_us=1418 SsaoBlurPass_max_us=7785
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=58 encode_mean_us=2767 instance_pack_mean_us=228 instance_pack_max_us=2218 instance_bind_mean_us=169 instance_kib_mean=14 draws_mean=12 instances_mean=206
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=16.03 raster_p95_ms=22.20 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=127 cull_max_us=423 flush_mean_us=2551 flush_max_us=10238
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4560 ScenePass_max_us=20378 BloomPass_mean_us=1656 BloomPass_max_us=4148 DepthPrepass_mean_us=592 DepthPrepass_max_us=2744 ShadowPass_mean_us=485 ShadowPass_max_us=1921 SsaoBlurPass_mean_us=352 SsaoBlurPass_max_us=2032 SsaoPass_mean_us=253 SsaoPass_max_us=1256 ResolvePass_mean_us=212 ResolvePass_max_us=1143
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=122 encode_mean_us=2305 instance_pack_mean_us=404 instance_pack_max_us=1274 instance_bind_mean_us=314 instance_kib_mean=57 draws_mean=32 instances_mean=741
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=16.57 raster_p95_ms=20.82 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=159 cull_max_us=678 flush_mean_us=2710 flush_max_us=6850
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4816 ScenePass_max_us=16142 BloomPass_mean_us=1841 BloomPass_max_us=5507 DepthPrepass_mean_us=617 DepthPrepass_max_us=6889 ShadowPass_mean_us=473 ShadowPass_max_us=1812 SsaoBlurPass_mean_us=381 SsaoBlurPass_max_us=2060 SsaoPass_mean_us=224 SsaoPass_max_us=1534 ResolvePass_mean_us=190 ResolvePass_max_us=1251
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=145 encode_mean_us=2453 instance_pack_mean_us=413 instance_pack_max_us=1371 instance_bind_mean_us=324 instance_kib_mean=39 draws_mean=40 instances_mean=569
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=18.06 raster_p95_ms=20.38 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=125 cull_max_us=779 flush_mean_us=3047 flush_max_us=12993
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5262 ScenePass_max_us=18909 BloomPass_mean_us=2013 BloomPass_max_us=13388 DepthPrepass_mean_us=555 DepthPrepass_max_us=2512 ShadowPass_mean_us=469 ShadowPass_max_us=1284 SsaoBlurPass_mean_us=422 SsaoBlurPass_max_us=1621 ResolvePass_mean_us=257 ResolvePass_max_us=2771 SsaoPass_mean_us=243 SsaoPass_max_us=838
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=133 encode_mean_us=2784 instance_pack_mean_us=474 instance_pack_max_us=1921 instance_bind_mean_us=363 instance_kib_mean=34 draws_mean=39 instances_mean=505
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=19.45 raster_p95_ms=20.43 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=112 cull_max_us=594 flush_mean_us=2657 flush_max_us=28313
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4579 ScenePass_max_us=29212 BloomPass_mean_us=1760 BloomPass_max_us=7493 DepthPrepass_mean_us=550 DepthPrepass_max_us=5425 ShadowPass_mean_us=455 ShadowPass_max_us=2758 SsaoBlurPass_mean_us=348 SsaoBlurPass_max_us=1489 SsaoPass_mean_us=248 SsaoPass_max_us=2190 ResolvePass_mean_us=197 ResolvePass_max_us=1162
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=61 encode_mean_us=2484 instance_pack_mean_us=404 instance_pack_max_us=1648 instance_bind_mean_us=298 instance_kib_mean=40 draws_mean=36 instances_mean=588
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=15.53 raster_p95_ms=15.98 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=111 cull_max_us=603 flush_mean_us=2330 flush_max_us=5408
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3991 ScenePass_max_us=11215 BloomPass_mean_us=1734 BloomPass_max_us=8578 DepthPrepass_mean_us=516 DepthPrepass_max_us=2672 ShadowPass_mean_us=385 ShadowPass_max_us=1510 SsaoBlurPass_mean_us=356 SsaoBlurPass_max_us=1924 SsaoPass_mean_us=212 SsaoPass_max_us=964 ResolvePass_mean_us=196 ResolvePass_max_us=1595
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=53 encode_mean_us=2156 instance_pack_mean_us=360 instance_pack_max_us=1288 instance_bind_mean_us=295 instance_kib_mean=38 draws_mean=35 instances_mean=561
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=combat frames=181 build_p95_ms=16.09 raster_p95_ms=18.66 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=89 cull_max_us=1168 flush_mean_us=2383 flush_max_us=10563
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=2798 ScenePass_max_us=11132 BloomPass_mean_us=1616 BloomPass_max_us=5422 DepthPrepass_mean_us=548 DepthPrepass_max_us=4020 ShadowPass_mean_us=381 ShadowPass_max_us=1208 SsaoBlurPass_mean_us=332 SsaoBlurPass_max_us=1606 SsaoPass_mean_us=241 SsaoPass_max_us=4003 ResolvePass_mean_us=179 ResolvePass_max_us=901
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=56 encode_mean_us=2221 instance_pack_mean_us=381 instance_pack_max_us=1433 instance_bind_mean_us=287 instance_kib_mean=38 draws_mean=36 instances_mean=561
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=10.61 raster_p95_ms=16.61 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=2.76 raster_p95_ms=17.73 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=5.76 raster_p95_ms=19.32 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=3.16 raster_p95_ms=18.10 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=2.91 raster_p95_ms=17.83 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=2.65 raster_p95_ms=18.29 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=3.20 raster_p95_ms=19.20 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=2.81 raster_p95_ms=18.34 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=2.08 raster_p95_ms=18.64 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=184 build_p95_ms=3.43 raster_p95_ms=18.62 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=2.76 raster_p95_ms=18.40 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=2.87 raster_p95_ms=18.60 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=185 build_p95_ms=5.62 raster_p95_ms=19.58 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=3.12 raster_p95_ms=17.90 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=186 build_p95_ms=11.26 raster_p95_ms=18.37 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=109 cull_max_us=1457 flush_mean_us=2419 flush_max_us=5473
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=2819 ScenePass_max_us=7837 BloomPass_mean_us=1922 BloomPass_max_us=13873 ShadowPass_mean_us=472 ShadowPass_max_us=1881 DepthPrepass_mean_us=471 DepthPrepass_max_us=2131 SsaoBlurPass_mean_us=369 SsaoBlurPass_max_us=1693 ResolvePass_mean_us=224 ResolvePass_max_us=1461 SsaoPass_mean_us=198 SsaoPass_max_us=982
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=108 encode_mean_us=2235 instance_pack_mean_us=416 instance_pack_max_us=2600 instance_bind_mean_us=295 instance_kib_mean=53 draws_mean=33 instances_mean=711
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=183 build_p95_ms=14.85 raster_p95_ms=14.80 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=124 cull_max_us=549 flush_mean_us=2889 flush_max_us=12565
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3317 ScenePass_max_us=12969 BloomPass_mean_us=2026 BloomPass_max_us=12030 DepthPrepass_mean_us=506 DepthPrepass_max_us=1522 ShadowPass_mean_us=443 ShadowPass_max_us=1796 SsaoBlurPass_mean_us=411 SsaoBlurPass_max_us=2197 SsaoPass_mean_us=252 SsaoPass_max_us=1916 ResolvePass_mean_us=233 ResolvePass_max_us=2128
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=139 encode_mean_us=2623 instance_pack_mean_us=459 instance_pack_max_us=1957 instance_bind_mean_us=348 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=184 build_p95_ms=12.46 raster_p95_ms=16.01 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=112 cull_max_us=840 flush_mean_us=2828 flush_max_us=31601
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3180 ScenePass_max_us=32110 BloomPass_mean_us=1636 BloomPass_max_us=7760 DepthPrepass_mean_us=518 DepthPrepass_max_us=2668 ShadowPass_mean_us=446 ShadowPass_max_us=1464 SsaoBlurPass_mean_us=348 SsaoBlurPass_max_us=1628 SsaoPass_mean_us=209 SsaoPass_max_us=973 ResolvePass_mean_us=152 ResolvePass_max_us=740
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=209 encode_mean_us=2516 instance_pack_mean_us=398 instance_pack_max_us=2347 instance_bind_mean_us=303 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=12.71 raster_p95_ms=15.34 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=106 cull_max_us=423 flush_mean_us=2576 flush_max_us=8363
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=2922 ScenePass_max_us=8590 BloomPass_mean_us=1753 BloomPass_max_us=9510 ShadowPass_mean_us=584 ShadowPass_max_us=8727 DepthPrepass_mean_us=511 DepthPrepass_max_us=1740 SsaoBlurPass_mean_us=333 SsaoBlurPass_max_us=1313 ResolvePass_mean_us=229 ResolvePass_max_us=2035 SsaoPass_mean_us=208 SsaoPass_max_us=1294
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=123 encode_mean_us=2340 instance_pack_mean_us=435 instance_pack_max_us=1303 instance_bind_mean_us=298 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=184 build_p95_ms=13.77 raster_p95_ms=16.00 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=102 cull_max_us=348 flush_mean_us=2711 flush_max_us=10423
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3052 ScenePass_max_us=10639 BloomPass_mean_us=1951 BloomPass_max_us=11307 DepthPrepass_mean_us=531 DepthPrepass_max_us=1688 ShadowPass_mean_us=472 ShadowPass_max_us=1688 SsaoBlurPass_mean_us=435 SsaoBlurPass_max_us=2657 SsaoPass_mean_us=274 SsaoPass_max_us=1704 ResolvePass_mean_us=198 ResolvePass_max_us=1176
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=140 encode_mean_us=2466 instance_pack_mean_us=435 instance_pack_max_us=1606 instance_bind_mean_us=403 instance_kib_mean=63 draws_mean=34 instances_mean=826
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=183 build_p95_ms=15.20 raster_p95_ms=16.55 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=241 cull_max_us=14771 flush_mean_us=2911 flush_max_us=7481
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3453 ScenePass_max_us=18025 BloomPass_mean_us=2127 BloomPass_max_us=7163 DepthPrepass_mean_us=602 DepthPrepass_max_us=2297 ShadowPass_mean_us=509 ShadowPass_max_us=2350 SsaoBlurPass_mean_us=442 SsaoBlurPass_max_us=1926 SsaoPass_mean_us=262 SsaoPass_max_us=1070 ResolvePass_mean_us=242 ResolvePass_max_us=1350
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=156 encode_mean_us=2631 instance_pack_mean_us=505 instance_pack_max_us=1740 instance_bind_mean_us=347 instance_kib_mean=61 draws_mean=33 instances_mean=799
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=18.02 raster_p95_ms=18.39 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=138 cull_max_us=650 flush_mean_us=3197 flush_max_us=10679
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4439 ScenePass_max_us=28368 BloomPass_mean_us=2229 BloomPass_max_us=10635 DepthPrepass_mean_us=664 DepthPrepass_max_us=1974 ShadowPass_mean_us=567 ShadowPass_max_us=2594 SsaoBlurPass_mean_us=451 SsaoBlurPass_max_us=1682 SsaoPass_mean_us=320 SsaoPass_max_us=1647 ResolvePass_mean_us=232 ResolvePass_max_us=1424
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=168 encode_mean_us=2933 instance_pack_mean_us=577 instance_pack_max_us=7888 instance_bind_mean_us=457 instance_kib_mean=62 draws_mean=33 instances_mean=807
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=183 build_p95_ms=26.34 raster_p95_ms=27.34 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=143 cull_max_us=669 flush_mean_us=2900 flush_max_us=8348
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5229 ScenePass_max_us=18107 BloomPass_mean_us=2072 BloomPass_max_us=7558 DepthPrepass_mean_us=851 DepthPrepass_max_us=20073 ShadowPass_mean_us=618 ShadowPass_max_us=7819 SsaoBlurPass_mean_us=455 SsaoBlurPass_max_us=2771 ResolvePass_mean_us=239 ResolvePass_max_us=1389 SsaoPass_mean_us=221 SsaoPass_max_us=1417
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=146 encode_mean_us=2614 instance_pack_mean_us=485 instance_pack_max_us=1569 instance_bind_mean_us=332 instance_kib_mean=66 draws_mean=35 instances_mean=881
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=185 build_p95_ms=18.83 raster_p95_ms=20.94 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=124 cull_max_us=864 flush_mean_us=2818 flush_max_us=11517
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5279 ScenePass_max_us=21188 BloomPass_mean_us=1837 BloomPass_max_us=5217 DepthPrepass_mean_us=718 DepthPrepass_max_us=10553 ShadowPass_mean_us=471 ShadowPass_max_us=1687 SsaoBlurPass_mean_us=424 SsaoBlurPass_max_us=1746 SsaoPass_mean_us=217 SsaoPass_max_us=962 ResolvePass_mean_us=201 ResolvePass_max_us=1333
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=102 encode_mean_us=2598 instance_pack_mean_us=447 instance_pack_max_us=1018 instance_bind_mean_us=383 instance_kib_mean=68 draws_mean=40 instances_mean=941
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=182 build_p95_ms=19.00 raster_p95_ms=20.02 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=182 build_p95_ms=22.63 raster_p95_ms=20.85 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=144 cull_max_us=1317 flush_mean_us=3053 flush_max_us=8997
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5732 ScenePass_max_us=22046 BloomPass_mean_us=2212 BloomPass_max_us=10275 DepthPrepass_mean_us=543 DepthPrepass_max_us=1682 ShadowPass_mean_us=506 ShadowPass_max_us=3317 SsaoBlurPass_mean_us=479 SsaoBlurPass_max_us=2798 SsaoPass_mean_us=289 SsaoPass_max_us=1764 ResolvePass_mean_us=259 ResolvePass_max_us=2683
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=82 encode_mean_us=2843 instance_pack_mean_us=511 instance_pack_max_us=2490 instance_bind_mean_us=405 instance_kib_mean=61 draws_mean=38 instances_mean=858
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=181 build_p95_ms=13.74 raster_p95_ms=15.78 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=89 cull_max_us=373 flush_mean_us=2258 flush_max_us=4938
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3978 ScenePass_max_us=24517 BloomPass_mean_us=1472 BloomPass_max_us=7230 DepthPrepass_mean_us=478 DepthPrepass_max_us=1467 ShadowPass_mean_us=459 ShadowPass_max_us=1287 SsaoBlurPass_mean_us=417 SsaoBlurPass_max_us=5403 SsaoPass_mean_us=221 SsaoPass_max_us=1402 ResolvePass_mean_us=185 ResolvePass_max_us=797
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=54 encode_mean_us=2109 instance_pack_mean_us=367 instance_pack_max_us=1190 instance_bind_mean_us=267 instance_kib_mean=54 draws_mean=35 instances_mean=770
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=combat frames=185 build_p95_ms=14.16 raster_p95_ms=16.94 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=100 cull_max_us=950 flush_mean_us=2536 flush_max_us=9861
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3656 ScenePass_max_us=11401 BloomPass_mean_us=1871 BloomPass_max_us=8833 ShadowPass_mean_us=506 ShadowPass_max_us=6804 DepthPrepass_mean_us=497 DepthPrepass_max_us=2478 SsaoBlurPass_mean_us=314 SsaoBlurPass_max_us=1163 ResolvePass_mean_us=236 ResolvePass_max_us=5532 SsaoPass_mean_us=229 SsaoPass_max_us=1035
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=57 encode_mean_us=2363 instance_pack_mean_us=412 instance_pack_max_us=1419 instance_bind_mean_us=302 instance_kib_mean=53 draws_mean=36 instances_mean=749
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=14.82 raster_p95_ms=17.22 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=93 cull_max_us=641 flush_mean_us=2368 flush_max_us=11988
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3676 ScenePass_max_us=14784 BloomPass_mean_us=1725 BloomPass_max_us=5846 ShadowPass_mean_us=475 ShadowPass_max_us=1651 DepthPrepass_mean_us=470 DepthPrepass_max_us=1538 SsaoBlurPass_mean_us=355 SsaoBlurPass_max_us=1626 SsaoPass_mean_us=255 SsaoPass_max_us=1053 ResolvePass_mean_us=234 ResolvePass_max_us=1313
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=63 encode_mean_us=2171 instance_pack_mean_us=370 instance_pack_max_us=1222 instance_bind_mean_us=263 instance_kib_mean=51 draws_mean=33 instances_mean=722
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=15.44 raster_p95_ms=15.45 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=97 cull_max_us=749 flush_mean_us=2228 flush_max_us=9057
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4008 ScenePass_max_us=12237 BloomPass_mean_us=1789 BloomPass_max_us=6710 DepthPrepass_mean_us=457 DepthPrepass_max_us=2167 ShadowPass_mean_us=457 ShadowPass_max_us=2133 SsaoBlurPass_mean_us=370 SsaoBlurPass_max_us=1521 SsaoPass_mean_us=220 SsaoPass_max_us=1600 ResolvePass_mean_us=220 ResolvePass_max_us=916
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=58 encode_mean_us=2057 instance_pack_mean_us=359 instance_pack_max_us=1501 instance_bind_mean_us=257 instance_kib_mean=46 draws_mean=31 instances_mean=670
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=181 build_p95_ms=16.15 raster_p95_ms=19.07 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=97 cull_max_us=657 flush_mean_us=2413 flush_max_us=10473
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4560 ScenePass_max_us=15497 BloomPass_mean_us=2196 BloomPass_max_us=12251 ShadowPass_mean_us=560 ShadowPass_max_us=3088 SsaoBlurPass_mean_us=518 SsaoBlurPass_max_us=2711 DepthPrepass_mean_us=509 DepthPrepass_max_us=2245 SsaoPass_mean_us=287 SsaoPass_max_us=2086 ResolvePass_mean_us=220 ResolvePass_max_us=1348
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=56 encode_mean_us=2259 instance_pack_mean_us=368 instance_pack_max_us=3157 instance_bind_mean_us=285 instance_kib_mean=43 draws_mean=29 instances_mean=620
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=184 build_p95_ms=22.14 raster_p95_ms=20.54 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=186 build_p95_ms=11.77 raster_p95_ms=19.01 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=184 build_p95_ms=4.53 raster_p95_ms=18.45 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=181 build_p95_ms=3.75 raster_p95_ms=17.79 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=181 build_p95_ms=3.74 raster_p95_ms=18.42 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=183 build_p95_ms=3.18 raster_p95_ms=17.94 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=4.40 raster_p95_ms=18.53 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=187 build_p95_ms=3.65 raster_p95_ms=18.32 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=3.75 raster_p95_ms=18.09 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=186 build_p95_ms=4.00 raster_p95_ms=18.10 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=181 build_p95_ms=3.56 raster_p95_ms=18.32 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=181 build_p95_ms=3.55 raster_p95_ms=17.82 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=3 quality=high phase=run frames=180 build_p95_ms=4.36 raster_p95_ms=17.59 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=185 build_p95_ms=13.32 raster_p95_ms=20.02 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=106 cull_max_us=702 flush_mean_us=2478 flush_max_us=8728
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3656 ScenePass_max_us=16093 BloomPass_mean_us=2557 BloomPass_max_us=11488 DepthPrepass_mean_us=670 DepthPrepass_max_us=12668 ShadowPass_mean_us=616 ShadowPass_max_us=2136 SsaoBlurPass_mean_us=509 SsaoBlurPass_max_us=3132 ResolvePass_mean_us=316 ResolvePass_max_us=1429 SsaoPass_mean_us=267 SsaoPass_max_us=1650
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=91 encode_mean_us=2253 instance_pack_mean_us=416 instance_pack_max_us=2126 instance_bind_mean_us=283 instance_kib_mean=47 draws_mean=28 instances_mean=664
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=181 build_p95_ms=16.27 raster_p95_ms=16.60 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=108 cull_max_us=552 flush_mean_us=2760 flush_max_us=8782
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3116 ScenePass_max_us=9171 BloomPass_mean_us=1792 BloomPass_max_us=9130 DepthPrepass_mean_us=578 DepthPrepass_max_us=2174 ShadowPass_mean_us=522 ShadowPass_max_us=2048 SsaoBlurPass_mean_us=399 SsaoBlurPass_max_us=1889 SsaoPass_mean_us=235 SsaoPass_max_us=1284 ResolvePass_mean_us=227 ResolvePass_max_us=2075
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=148 encode_mean_us=2492 instance_pack_mean_us=486 instance_pack_max_us=1727 instance_bind_mean_us=330 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=185 build_p95_ms=11.75 raster_p95_ms=14.16 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=109 cull_max_us=461 flush_mean_us=2608 flush_max_us=7946
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=2955 ScenePass_max_us=8346 BloomPass_mean_us=1819 BloomPass_max_us=8005 DepthPrepass_mean_us=556 DepthPrepass_max_us=2270 ShadowPass_mean_us=476 ShadowPass_max_us=2077 SsaoBlurPass_mean_us=369 SsaoBlurPass_max_us=1668 SsaoPass_mean_us=235 SsaoPass_max_us=1017 ResolvePass_mean_us=231 ResolvePass_max_us=2329
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=122 encode_mean_us=2363 instance_pack_mean_us=431 instance_pack_max_us=2795 instance_bind_mean_us=315 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=21.26 raster_p95_ms=15.66 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=132 cull_max_us=1047 flush_mean_us=3359 flush_max_us=26161
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3753 ScenePass_max_us=26581 BloomPass_mean_us=2159 BloomPass_max_us=11093 ShadowPass_mean_us=647 ShadowPass_max_us=12312 DepthPrepass_mean_us=606 DepthPrepass_max_us=2156 SsaoBlurPass_mean_us=442 SsaoBlurPass_max_us=2367 SsaoPass_mean_us=279 SsaoPass_max_us=1291 ResolvePass_mean_us=240 ResolvePass_max_us=2307
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=410 encode_mean_us=2844 instance_pack_mean_us=539 instance_pack_max_us=1568 instance_bind_mean_us=355 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=13.80 raster_p95_ms=17.20 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=116 cull_max_us=883 flush_mean_us=2817 flush_max_us=9680
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3265 ScenePass_max_us=10973 BloomPass_mean_us=1871 BloomPass_max_us=7577 DepthPrepass_mean_us=613 DepthPrepass_max_us=2448 ShadowPass_mean_us=533 ShadowPass_max_us=2307 SsaoBlurPass_mean_us=412 SsaoBlurPass_max_us=2554 ResolvePass_mean_us=246 ResolvePass_max_us=1244 SsaoPass_mean_us=219 SsaoPass_max_us=1421
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=136 encode_mean_us=2543 instance_pack_mean_us=500 instance_pack_max_us=1825 instance_bind_mean_us=331 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=186 build_p95_ms=15.92 raster_p95_ms=16.83 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=142 cull_max_us=889 flush_mean_us=3029 flush_max_us=10119
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3442 ScenePass_max_us=10521 BloomPass_mean_us=2082 BloomPass_max_us=8306 DepthPrepass_mean_us=585 DepthPrepass_max_us=2259 ShadowPass_mean_us=508 ShadowPass_max_us=1786 SsaoBlurPass_mean_us=437 SsaoBlurPass_max_us=2381 SsaoPass_mean_us=273 SsaoPass_max_us=1876 ResolvePass_mean_us=220 ResolvePass_max_us=1586
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=145 encode_mean_us=2779 instance_pack_mean_us=520 instance_pack_max_us=1805 instance_bind_mean_us=336 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=14.28 raster_p95_ms=15.54 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=111 cull_max_us=1008 flush_mean_us=2762 flush_max_us=13013
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3113 ScenePass_max_us=13370 BloomPass_mean_us=1887 BloomPass_max_us=11733 DepthPrepass_mean_us=581 DepthPrepass_max_us=1826 ShadowPass_mean_us=498 ShadowPass_max_us=1745 SsaoBlurPass_mean_us=348 SsaoBlurPass_max_us=1238 SsaoPass_mean_us=239 SsaoPass_max_us=1204 ResolvePass_mean_us=188 ResolvePass_max_us=980
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=147 encode_mean_us=2521 instance_pack_mean_us=444 instance_pack_max_us=1030 instance_bind_mean_us=321 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=12.92 raster_p95_ms=14.67 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=122 cull_max_us=670 flush_mean_us=2921 flush_max_us=13045
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3358 ScenePass_max_us=13281 BloomPass_mean_us=1923 BloomPass_max_us=9007 DepthPrepass_mean_us=524 DepthPrepass_max_us=1999 ShadowPass_mean_us=470 ShadowPass_max_us=2255 SsaoBlurPass_mean_us=364 SsaoBlurPass_max_us=1823 SsaoPass_mean_us=249 SsaoPass_max_us=1278 ResolvePass_mean_us=194 ResolvePass_max_us=784
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=234 encode_mean_us=2560 instance_pack_mean_us=460 instance_pack_max_us=1141 instance_bind_mean_us=330 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=13.94 raster_p95_ms=16.91 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=185 build_p95_ms=12.51 raster_p95_ms=15.15 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=116 cull_max_us=503 flush_mean_us=2824 flush_max_us=7718
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3236 ScenePass_max_us=10681 BloomPass_mean_us=1825 BloomPass_max_us=6944 DepthPrepass_mean_us=543 DepthPrepass_max_us=1952 ShadowPass_mean_us=483 ShadowPass_max_us=1845 SsaoBlurPass_mean_us=393 SsaoBlurPass_max_us=1728 ResolvePass_mean_us=348 ResolvePass_max_us=16788 SsaoPass_mean_us=237 SsaoPass_max_us=1054
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=135 encode_mean_us=2539 instance_pack_mean_us=463 instance_pack_max_us=1712 instance_bind_mean_us=350 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=18.07 raster_p95_ms=18.78 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=142 cull_max_us=684 flush_mean_us=3516 flush_max_us=18953
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3989 ScenePass_max_us=19350 BloomPass_mean_us=2458 BloomPass_max_us=12867 DepthPrepass_mean_us=697 DepthPrepass_max_us=2414 ShadowPass_mean_us=566 ShadowPass_max_us=2670 SsaoBlurPass_mean_us=465 SsaoBlurPass_max_us=2250 ResolvePass_mean_us=287 ResolvePass_max_us=2074 SsaoPass_mean_us=263 SsaoPass_max_us=1569
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=186 encode_mean_us=3207 instance_pack_mean_us=833 instance_pack_max_us=16220 instance_bind_mean_us=387 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=18.57 raster_p95_ms=20.92 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=165 cull_max_us=765 flush_mean_us=4086 flush_max_us=16115
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5811 ScenePass_max_us=21583 BloomPass_mean_us=2859 BloomPass_max_us=13304 DepthPrepass_mean_us=830 DepthPrepass_max_us=12341 ShadowPass_mean_us=713 ShadowPass_max_us=2780 SsaoBlurPass_mean_us=504 SsaoBlurPass_max_us=3339 SsaoPass_mean_us=342 SsaoPass_max_us=1828 ResolvePass_mean_us=274 ResolvePass_max_us=1470
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=179 encode_mean_us=3725 instance_pack_mean_us=712 instance_pack_max_us=2870 instance_bind_mean_us=474 instance_kib_mean=65 draws_mean=34 instances_mean=848
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=182 build_p95_ms=26.51 raster_p95_ms=23.90 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=128 cull_max_us=460 flush_mean_us=3056 flush_max_us=12457
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5693 ScenePass_max_us=19942 BloomPass_mean_us=2134 BloomPass_max_us=8242 ShadowPass_mean_us=630 ShadowPass_max_us=2293 DepthPrepass_mean_us=605 DepthPrepass_max_us=2512 SsaoBlurPass_mean_us=409 SsaoBlurPass_max_us=1635 SsaoPass_mean_us=248 SsaoPass_max_us=1161 ResolvePass_mean_us=194 ResolvePass_max_us=857
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=145 encode_mean_us=2810 instance_pack_mean_us=612 instance_pack_max_us=9517 instance_bind_mean_us=336 instance_kib_mean=68 draws_mean=36 instances_mean=906
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=22.38 raster_p95_ms=21.71 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=186 cull_max_us=5318 flush_mean_us=3322 flush_max_us=10493
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=6530 ScenePass_max_us=27792 BloomPass_mean_us=2415 BloomPass_max_us=9007 DepthPrepass_mean_us=761 DepthPrepass_max_us=6875 ShadowPass_mean_us=609 ShadowPass_max_us=2199 SsaoBlurPass_mean_us=486 SsaoBlurPass_max_us=2506 SsaoPass_mean_us=308 SsaoPass_max_us=1604 ResolvePass_mean_us=249 ResolvePass_max_us=2264
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=26.16 raster_p95_ms=21.99 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=111 encode_mean_us=3086 instance_pack_mean_us=586 instance_pack_max_us=2541 instance_bind_mean_us=373 instance_kib_mean=75 draws_mean=39 instances_mean=1032
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=16.06 raster_p95_ms=18.01 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=122 cull_max_us=698 flush_mean_us=2643 flush_max_us=8558
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4903 ScenePass_max_us=12656 BloomPass_mean_us=1667 BloomPass_max_us=6017 DepthPrepass_mean_us=581 DepthPrepass_max_us=1904 ShadowPass_mean_us=478 ShadowPass_max_us=1688 SsaoBlurPass_mean_us=341 SsaoBlurPass_max_us=1230 SsaoPass_mean_us=237 SsaoPass_max_us=1112 ResolvePass_mean_us=175 ResolvePass_max_us=842
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=76 encode_mean_us=2438 instance_pack_mean_us=434 instance_pack_max_us=2225 instance_bind_mean_us=319 instance_kib_mean=84 draws_mean=37 instances_mean=1150
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=15.16 raster_p95_ms=17.57 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=100 cull_max_us=931 flush_mean_us=2500 flush_max_us=7384
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4568 ScenePass_max_us=13582 BloomPass_mean_us=1861 BloomPass_max_us=8909 ShadowPass_mean_us=621 ShadowPass_max_us=11132 DepthPrepass_mean_us=538 DepthPrepass_max_us=2204 SsaoBlurPass_mean_us=399 SsaoBlurPass_max_us=1616 SsaoPass_mean_us=212 SsaoPass_max_us=956 ResolvePass_mean_us=211 ResolvePass_max_us=943
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=60 encode_mean_us=2339 instance_pack_mean_us=418 instance_pack_max_us=1816 instance_bind_mean_us=302 instance_kib_mean=78 draws_mean=35 instances_mean=1068
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=combat frames=186 build_p95_ms=17.03 raster_p95_ms=16.82 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=95 cull_max_us=827 flush_mean_us=2613 flush_max_us=8826
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3348 ScenePass_max_us=9389 BloomPass_mean_us=1888 BloomPass_max_us=10041 DepthPrepass_mean_us=544 DepthPrepass_max_us=1516 ShadowPass_mean_us=414 ShadowPass_max_us=1494 SsaoBlurPass_mean_us=377 SsaoBlurPass_max_us=1584 ResolvePass_mean_us=240 ResolvePass_max_us=1220 SsaoPass_mean_us=227 SsaoPass_max_us=962
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=69 encode_mean_us=2468 instance_pack_mean_us=456 instance_pack_max_us=1493 instance_bind_mean_us=350 instance_kib_mean=68 draws_mean=35 instances_mean=948
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=16.05 raster_p95_ms=17.90 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=85 cull_max_us=393 flush_mean_us=2296 flush_max_us=8728
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4144 ScenePass_max_us=11355 BloomPass_mean_us=2124 BloomPass_max_us=15872 DepthPrepass_mean_us=517 DepthPrepass_max_us=1861 ShadowPass_mean_us=454 ShadowPass_max_us=1212 SsaoBlurPass_mean_us=428 SsaoBlurPass_max_us=1941 SsaoPass_mean_us=278 SsaoPass_max_us=1350 ResolvePass_mean_us=228 ResolvePass_max_us=1022
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=49 encode_mean_us=2093 instance_pack_mean_us=374 instance_pack_max_us=1352 instance_bind_mean_us=253 instance_kib_mean=47 draws_mean=32 instances_mean=674
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=14.12 raster_p95_ms=14.69 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=93 cull_max_us=710 flush_mean_us=2323 flush_max_us=13156
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4305 ScenePass_max_us=15846 BloomPass_mean_us=2097 BloomPass_max_us=13449 SsaoBlurPass_mean_us=501 SsaoBlurPass_max_us=6199 ShadowPass_mean_us=498 ShadowPass_max_us=4449 DepthPrepass_mean_us=473 DepthPrepass_max_us=1601 SsaoPass_mean_us=259 SsaoPass_max_us=3480 ResolvePass_mean_us=257 ResolvePass_max_us=2581
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=72 encode_mean_us=2128 instance_pack_mean_us=415 instance_pack_max_us=4145 instance_bind_mean_us=250 instance_kib_mean=43 draws_mean=29 instances_mean=624
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=185 build_p95_ms=17.53 raster_p95_ms=17.13 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=186 build_p95_ms=14.18 raster_p95_ms=18.92 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=185 build_p95_ms=3.94 raster_p95_ms=18.88 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=182 build_p95_ms=4.35 raster_p95_ms=18.09 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=182 build_p95_ms=3.68 raster_p95_ms=17.92 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=185 build_p95_ms=3.31 raster_p95_ms=18.55 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=5.25 raster_p95_ms=18.79 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=184 build_p95_ms=3.56 raster_p95_ms=17.61 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=182 build_p95_ms=5.13 raster_p95_ms=19.23 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=5.90 raster_p95_ms=19.49 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=181 build_p95_ms=4.40 raster_p95_ms=18.18 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=187 build_p95_ms=3.88 raster_p95_ms=17.91 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=4.08 raster_p95_ms=18.48 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=5.90 raster_p95_ms=18.26 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=187 build_p95_ms=5.12 raster_p95_ms=18.18 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=3.68 raster_p95_ms=17.49 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=5.32 raster_p95_ms=18.39 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=4.10 raster_p95_ms=18.32 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=186 build_p95_ms=3.50 raster_p95_ms=18.36 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=181 build_p95_ms=4.90 raster_p95_ms=18.36 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=3.69 raster_p95_ms=18.60 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=182 build_p95_ms=3.43 raster_p95_ms=18.48 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=187 build_p95_ms=5.67 raster_p95_ms=18.41 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=182 build_p95_ms=3.62 raster_p95_ms=18.83 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=180 build_p95_ms=3.23 raster_p95_ms=18.31 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=181 build_p95_ms=4.15 raster_p95_ms=18.94 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=2 quality=high phase=run frames=183 build_p95_ms=4.11 raster_p95_ms=18.05 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=79 cull_max_us=782 flush_mean_us=1840 flush_max_us=8963
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3253 ScenePass_max_us=14507 BloomPass_mean_us=2127 BloomPass_max_us=6140 ShadowPass_mean_us=461 ShadowPass_max_us=1478 DepthPrepass_mean_us=455 DepthPrepass_max_us=1546 SsaoBlurPass_mean_us=405 SsaoBlurPass_max_us=1372 SsaoPass_mean_us=259 SsaoPass_max_us=1263 ResolvePass_mean_us=250 ResolvePass_max_us=1512
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=47 encode_mean_us=1712 instance_pack_mean_us=297 instance_pack_max_us=2047 instance_bind_mean_us=196 instance_kib_mean=41 draws_mean=25 instances_mean=600
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=4.55 raster_p95_ms=18.16 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=15.09 raster_p95_ms=19.25 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=211 cull_max_us=11622 flush_mean_us=3067 flush_max_us=11664
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3539 ScenePass_max_us=14136 BloomPass_mean_us=1947 BloomPass_max_us=6836 DepthPrepass_mean_us=548 DepthPrepass_max_us=1740 ShadowPass_mean_us=464 ShadowPass_max_us=1468 SsaoBlurPass_mean_us=452 SsaoBlurPass_max_us=2061 SsaoPass_mean_us=248 SsaoPass_max_us=1448 ResolvePass_mean_us=243 ResolvePass_max_us=1399
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=145 encode_mean_us=2781 instance_pack_mean_us=607 instance_pack_max_us=9197 instance_bind_mean_us=358 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=10.85 raster_p95_ms=15.55 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=107 cull_max_us=740 flush_mean_us=2666 flush_max_us=10033
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3014 ScenePass_max_us=11308 BloomPass_mean_us=1718 BloomPass_max_us=5506 DepthPrepass_mean_us=506 DepthPrepass_max_us=2756 ShadowPass_mean_us=420 ShadowPass_max_us=1685 SsaoBlurPass_mean_us=379 SsaoBlurPass_max_us=2414 SsaoPass_mean_us=205 SsaoPass_max_us=1835 ResolvePass_mean_us=205 ResolvePass_max_us=1208
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=141 encode_mean_us=2406 instance_pack_mean_us=497 instance_pack_max_us=7426 instance_bind_mean_us=297 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=15.44 raster_p95_ms=18.48 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=124 cull_max_us=589 flush_mean_us=2937 flush_max_us=14407
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3327 ScenePass_max_us=15502 BloomPass_mean_us=2037 BloomPass_max_us=8983 DepthPrepass_mean_us=528 DepthPrepass_max_us=1888 ShadowPass_mean_us=523 ShadowPass_max_us=2767 SsaoBlurPass_mean_us=413 SsaoBlurPass_max_us=2347 ResolvePass_mean_us=252 ResolvePass_max_us=1298 SsaoPass_mean_us=250 SsaoPass_max_us=1395
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=153 encode_mean_us=2694 instance_pack_mean_us=499 instance_pack_max_us=1263 instance_bind_mean_us=362 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=13.89 raster_p95_ms=18.84 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=113 cull_max_us=740 flush_mean_us=2831 flush_max_us=19925
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3178 ScenePass_max_us=21046 BloomPass_mean_us=1925 BloomPass_max_us=7038 DepthPrepass_mean_us=536 DepthPrepass_max_us=1698 ShadowPass_mean_us=417 ShadowPass_max_us=1663 SsaoBlurPass_mean_us=346 SsaoBlurPass_max_us=2118 ResolvePass_mean_us=227 ResolvePass_max_us=1770 SsaoPass_mean_us=211 SsaoPass_max_us=1330
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=142 encode_mean_us=2574 instance_pack_mean_us=452 instance_pack_max_us=1430 instance_bind_mean_us=319 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=184 build_p95_ms=12.62 raster_p95_ms=16.19 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=113 cull_max_us=638 flush_mean_us=3076 flush_max_us=16179
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3465 ScenePass_max_us=16504 BloomPass_mean_us=2073 BloomPass_max_us=8034 DepthPrepass_mean_us=622 DepthPrepass_max_us=1900 ShadowPass_mean_us=482 ShadowPass_max_us=1468 SsaoBlurPass_mean_us=401 SsaoBlurPass_max_us=1961 ResolvePass_mean_us=322 ResolvePass_max_us=3083 SsaoPass_mean_us=230 SsaoPass_max_us=1092
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=161 encode_mean_us=2791 instance_pack_mean_us=635 instance_pack_max_us=12844 instance_bind_mean_us=352 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=184 build_p95_ms=19.17 raster_p95_ms=19.82 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=162 cull_max_us=1532 flush_mean_us=3681 flush_max_us=15432
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4562 ScenePass_max_us=15710 BloomPass_mean_us=2500 BloomPass_max_us=9093 DepthPrepass_mean_us=676 DepthPrepass_max_us=2071 ShadowPass_mean_us=585 ShadowPass_max_us=1958 SsaoBlurPass_mean_us=476 SsaoBlurPass_max_us=2536 ResolvePass_mean_us=325 ResolvePass_max_us=1964 SsaoPass_mean_us=325 SsaoPass_max_us=1206
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=179 encode_mean_us=3319 instance_pack_mean_us=648 instance_pack_max_us=1548 instance_bind_mean_us=416 instance_kib_mean=62 draws_mean=34 instances_mean=810
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=24.35 raster_p95_ms=24.11 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=146 cull_max_us=547 flush_mean_us=3076 flush_max_us=12030
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=6806 ScenePass_max_us=21270 BloomPass_mean_us=2189 BloomPass_max_us=8275 DepthPrepass_mean_us=638 DepthPrepass_max_us=2319 ShadowPass_mean_us=634 ShadowPass_max_us=5051 SsaoBlurPass_mean_us=472 SsaoBlurPass_max_us=2198 SsaoPass_mean_us=266 SsaoPass_max_us=2791 ResolvePass_mean_us=260 ResolvePass_max_us=2372
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=149 encode_mean_us=2793 instance_pack_mean_us=537 instance_pack_max_us=2757 instance_bind_mean_us=398 instance_kib_mean=67 draws_mean=34 instances_mean=876
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=22.48 raster_p95_ms=22.80 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=20.95 raster_p95_ms=21.73 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=145 cull_max_us=1672 flush_mean_us=3439 flush_max_us=13234
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=6431 ScenePass_max_us=23079 BloomPass_mean_us=1996 BloomPass_max_us=6409 DepthPrepass_mean_us=673 DepthPrepass_max_us=2348 ShadowPass_mean_us=592 ShadowPass_max_us=2333 SsaoBlurPass_mean_us=408 SsaoBlurPass_max_us=2046 SsaoPass_mean_us=255 SsaoPass_max_us=1761 ResolvePass_mean_us=231 ResolvePass_max_us=1819
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=155 encode_mean_us=3212 instance_pack_mean_us=548 instance_pack_max_us=2955 instance_bind_mean_us=394 instance_kib_mean=71 draws_mean=41 instances_mean=978
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=23.77 raster_p95_ms=20.20 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=100 cull_max_us=516 flush_mean_us=2842 flush_max_us=10506
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5015 ScenePass_max_us=14439 BloomPass_mean_us=1560 BloomPass_max_us=6407 DepthPrepass_mean_us=622 DepthPrepass_max_us=7576 ShadowPass_mean_us=456 ShadowPass_max_us=1460 SsaoBlurPass_mean_us=416 SsaoBlurPass_max_us=1874 SsaoPass_mean_us=212 SsaoPass_max_us=1298 ResolvePass_mean_us=191 ResolvePass_max_us=1724
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=76 encode_mean_us=2593 instance_pack_mean_us=434 instance_pack_max_us=1171 instance_bind_mean_us=319 instance_kib_mean=86 draws_mean=38 instances_mean=1173
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=14.81 raster_p95_ms=15.78 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=89 cull_max_us=418 flush_mean_us=2500 flush_max_us=21370
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4501 ScenePass_max_us=26516 BloomPass_mean_us=1702 BloomPass_max_us=11161 DepthPrepass_mean_us=505 DepthPrepass_max_us=1713 ShadowPass_mean_us=475 ShadowPass_max_us=1647 SsaoBlurPass_mean_us=359 SsaoBlurPass_max_us=1185 SsaoPass_mean_us=232 SsaoPass_max_us=834 ResolvePass_mean_us=186 ResolvePass_max_us=1148
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=63 encode_mean_us=2347 instance_pack_mean_us=384 instance_pack_max_us=1264 instance_bind_mean_us=336 instance_kib_mean=79 draws_mean=35 instances_mean=1084
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=14.66 raster_p95_ms=16.61 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=93 cull_max_us=700 flush_mean_us=2836 flush_max_us=9011
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3984 ScenePass_max_us=13439 BloomPass_mean_us=2087 BloomPass_max_us=11324 DepthPrepass_mean_us=518 DepthPrepass_max_us=2364 ShadowPass_mean_us=454 ShadowPass_max_us=1692 SsaoBlurPass_mean_us=433 SsaoBlurPass_max_us=2277 ResolvePass_mean_us=295 ResolvePass_max_us=2702 SsaoPass_mean_us=244 SsaoPass_max_us=1852
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=64 encode_mean_us=2650 instance_pack_mean_us=486 instance_pack_max_us=2206 instance_bind_mean_us=339 instance_kib_mean=76 draws_mean=36 instances_mean=1052
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=186 build_p95_ms=18.83 raster_p95_ms=16.61 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=78 cull_max_us=472 flush_mean_us=2052 flush_max_us=4294
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3726 ScenePass_max_us=12239 BloomPass_mean_us=1720 BloomPass_max_us=20907 DepthPrepass_mean_us=441 DepthPrepass_max_us=1434 ShadowPass_mean_us=388 ShadowPass_max_us=1800 SsaoBlurPass_mean_us=345 SsaoBlurPass_max_us=1476 SsaoPass_mean_us=208 SsaoPass_max_us=770 ResolvePass_mean_us=200 ResolvePass_max_us=881
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=54 encode_mean_us=1911 instance_pack_mean_us=326 instance_pack_max_us=1107 instance_bind_mean_us=230 instance_kib_mean=49 draws_mean=32 instances_mean=704
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=13.39 raster_p95_ms=16.10 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=84 cull_max_us=644 flush_mean_us=2015 flush_max_us=4285
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3835 ScenePass_max_us=9926 BloomPass_mean_us=1620 BloomPass_max_us=6254 ShadowPass_mean_us=459 ShadowPass_max_us=3555 DepthPrepass_mean_us=439 DepthPrepass_max_us=1518 SsaoBlurPass_mean_us=329 SsaoBlurPass_max_us=1462 ResolvePass_mean_us=219 ResolvePass_max_us=1290 SsaoPass_mean_us=200 SsaoPass_max_us=851
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=48 encode_mean_us=1853 instance_pack_mean_us=312 instance_pack_max_us=878 instance_bind_mean_us=237 instance_kib_mean=45 draws_mean=31 instances_mean=649
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=14.13 raster_p95_ms=15.07 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=77 cull_max_us=591 flush_mean_us=1763 flush_max_us=7281
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3406 ScenePass_max_us=16098 BloomPass_mean_us=1866 BloomPass_max_us=9612 ShadowPass_mean_us=488 ShadowPass_max_us=3194 DepthPrepass_mean_us=464 DepthPrepass_max_us=1757 SsaoBlurPass_mean_us=404 SsaoBlurPass_max_us=2100 SsaoPass_mean_us=238 SsaoPass_max_us=983 ResolvePass_mean_us=225 ResolvePass_max_us=1750
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=37 encode_mean_us=1629 instance_pack_mean_us=288 instance_pack_max_us=2547 instance_bind_mean_us=195 instance_kib_mean=41 draws_mean=27 instances_mean=606
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=14.11 raster_p95_ms=14.74 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=11.32 raster_p95_ms=18.24 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=3.92 raster_p95_ms=18.36 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=5.30 raster_p95_ms=18.26 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=3.56 raster_p95_ms=17.86 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=3.83 raster_p95_ms=17.85 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=185 build_p95_ms=4.00 raster_p95_ms=17.68 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=4.35 raster_p95_ms=18.45 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=3.82 raster_p95_ms=18.08 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=186 build_p95_ms=4.50 raster_p95_ms=18.25 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=3.33 raster_p95_ms=18.36 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=4.60 raster_p95_ms=18.64 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=3.53 raster_p95_ms=18.24 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=185 build_p95_ms=3.85 raster_p95_ms=18.13 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=3.96 raster_p95_ms=18.42 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=4.37 raster_p95_ms=17.92 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=92 cull_max_us=685 flush_mean_us=2329 flush_max_us=8948
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3324 ScenePass_max_us=10805 BloomPass_mean_us=2044 BloomPass_max_us=10244 DepthPrepass_mean_us=566 DepthPrepass_max_us=2509 ShadowPass_mean_us=478 ShadowPass_max_us=2218 SsaoBlurPass_mean_us=461 SsaoBlurPass_max_us=2515 SsaoPass_mean_us=305 SsaoPass_max_us=1625 ResolvePass_mean_us=243 ResolvePass_max_us=1763
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=78 encode_mean_us=2139 instance_pack_mean_us=380 instance_pack_max_us=2698 instance_bind_mean_us=275 instance_kib_mean=48 draws_mean=29 instances_mean=676
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=183 build_p95_ms=14.16 raster_p95_ms=16.98 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=107 cull_max_us=565 flush_mean_us=2754 flush_max_us=12887
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3099 ScenePass_max_us=13182 BloomPass_mean_us=1852 BloomPass_max_us=10066 DepthPrepass_mean_us=616 DepthPrepass_max_us=11823 ShadowPass_mean_us=430 ShadowPass_max_us=1675 SsaoBlurPass_mean_us=381 SsaoBlurPass_max_us=1776 SsaoPass_mean_us=225 SsaoPass_max_us=979 ResolvePass_mean_us=197 ResolvePass_max_us=1255
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=210 encode_mean_us=2426 instance_pack_mean_us=528 instance_pack_max_us=11144 instance_bind_mean_us=308 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=12.22 raster_p95_ms=16.27 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=108 cull_max_us=562 flush_mean_us=2607 flush_max_us=10037
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=2946 ScenePass_max_us=10334 BloomPass_mean_us=1783 BloomPass_max_us=5783 DepthPrepass_mean_us=568 DepthPrepass_max_us=2142 ShadowPass_mean_us=426 ShadowPass_max_us=1223 SsaoBlurPass_mean_us=387 SsaoBlurPass_max_us=2902 SsaoPass_mean_us=247 SsaoPass_max_us=1580 ResolvePass_mean_us=195 ResolvePass_max_us=1112
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=137 encode_mean_us=2340 instance_pack_mean_us=480 instance_pack_max_us=7853 instance_bind_mean_us=302 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=13.63 raster_p95_ms=15.02 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=188 cull_max_us=9814 flush_mean_us=2707 flush_max_us=10959
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3125 ScenePass_max_us=13132 BloomPass_mean_us=1888 BloomPass_max_us=12459 DepthPrepass_mean_us=571 DepthPrepass_max_us=3780 ShadowPass_mean_us=568 ShadowPass_max_us=9294 SsaoBlurPass_mean_us=440 SsaoBlurPass_max_us=2527 SsaoPass_mean_us=266 SsaoPass_max_us=3079 ResolvePass_mean_us=203 ResolvePass_max_us=1090
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=145 encode_mean_us=2474 instance_pack_mean_us=458 instance_pack_max_us=2344 instance_bind_mean_us=318 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=15.36 raster_p95_ms=17.17 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=112 cull_max_us=517 flush_mean_us=2860 flush_max_us=10928
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3268 ScenePass_max_us=11121 BloomPass_mean_us=2035 BloomPass_max_us=8485 DepthPrepass_mean_us=631 DepthPrepass_max_us=9781 ShadowPass_mean_us=457 ShadowPass_max_us=1744 SsaoBlurPass_mean_us=416 SsaoBlurPass_max_us=3218 SsaoPass_mean_us=211 SsaoPass_max_us=791 ResolvePass_mean_us=195 ResolvePass_max_us=919
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=151 encode_mean_us=2552 instance_pack_mean_us=547 instance_pack_max_us=9531 instance_bind_mean_us=325 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=186 build_p95_ms=13.18 raster_p95_ms=16.10 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=187 cull_max_us=9654 flush_mean_us=2645 flush_max_us=6068
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3089 ScenePass_max_us=12295 BloomPass_mean_us=1767 BloomPass_max_us=6306 DepthPrepass_mean_us=586 DepthPrepass_max_us=8021 ShadowPass_mean_us=447 ShadowPass_max_us=1433 SsaoBlurPass_mean_us=366 SsaoBlurPass_max_us=1463 SsaoPass_mean_us=255 SsaoPass_max_us=1099 ResolvePass_mean_us=196 ResolvePass_max_us=1521
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=130 encode_mean_us=2387 instance_pack_mean_us=457 instance_pack_max_us=1282 instance_bind_mean_us=322 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=14.21 raster_p95_ms=15.49 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=122 cull_max_us=930 flush_mean_us=2819 flush_max_us=9593
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3221 ScenePass_max_us=9828 BloomPass_mean_us=1890 BloomPass_max_us=8292 DepthPrepass_mean_us=646 DepthPrepass_max_us=8077 ShadowPass_mean_us=482 ShadowPass_max_us=1702 SsaoBlurPass_mean_us=411 SsaoBlurPass_max_us=1604 ResolvePass_mean_us=263 ResolvePass_max_us=2404 SsaoPass_mean_us=247 SsaoPass_max_us=1160
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=164 encode_mean_us=2519 instance_pack_mean_us=475 instance_pack_max_us=1564 instance_bind_mean_us=326 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=186 build_p95_ms=19.00 raster_p95_ms=17.55 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=100 cull_max_us=515 flush_mean_us=3001 flush_max_us=14647
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3364 ScenePass_max_us=15036 BloomPass_mean_us=2061 BloomPass_max_us=10450 DepthPrepass_mean_us=534 DepthPrepass_max_us=2143 ShadowPass_mean_us=514 ShadowPass_max_us=3717 SsaoBlurPass_mean_us=356 SsaoBlurPass_max_us=1226 ResolvePass_mean_us=247 ResolvePass_max_us=2172 SsaoPass_mean_us=240 SsaoPass_max_us=1164
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=132 encode_mean_us=2735 instance_pack_mean_us=594 instance_pack_max_us=9838 instance_bind_mean_us=325 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=11.64 raster_p95_ms=14.68 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=114 cull_max_us=599 flush_mean_us=2653 flush_max_us=13431
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3003 ScenePass_max_us=13709 BloomPass_mean_us=1711 BloomPass_max_us=7804 DepthPrepass_mean_us=542 DepthPrepass_max_us=1724 ShadowPass_mean_us=413 ShadowPass_max_us=1375 SsaoBlurPass_mean_us=363 SsaoBlurPass_max_us=1329 SsaoPass_mean_us=204 SsaoPass_max_us=1119 ResolvePass_mean_us=157 ResolvePass_max_us=940
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=141 encode_mean_us=2382 instance_pack_mean_us=434 instance_pack_max_us=1168 instance_bind_mean_us=292 instance_kib_mean=61 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=11.63 raster_p95_ms=14.64 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=127 cull_max_us=1013 flush_mean_us=3049 flush_max_us=10231
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3463 ScenePass_max_us=10783 BloomPass_mean_us=2184 BloomPass_max_us=10970 DepthPrepass_mean_us=609 DepthPrepass_max_us=2903 ShadowPass_mean_us=491 ShadowPass_max_us=1570 SsaoBlurPass_mean_us=455 SsaoBlurPass_max_us=3306 SsaoPass_mean_us=266 SsaoPass_max_us=1484 ResolvePass_mean_us=243 ResolvePass_max_us=1723
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=137 encode_mean_us=2794 instance_pack_mean_us=587 instance_pack_max_us=8286 instance_bind_mean_us=369 instance_kib_mean=62 draws_mean=34 instances_mean=803
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=183 build_p95_ms=18.33 raster_p95_ms=18.74 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=15.51 raster_p95_ms=18.07 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=141 cull_max_us=1418 flush_mean_us=3360 flush_max_us=9556
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3862 ScenePass_max_us=9852 BloomPass_mean_us=2167 BloomPass_max_us=7105 DepthPrepass_mean_us=670 DepthPrepass_max_us=1981 ShadowPass_mean_us=599 ShadowPass_max_us=9195 SsaoBlurPass_mean_us=468 SsaoBlurPass_max_us=2765 ResolvePass_mean_us=318 ResolvePass_max_us=1420 SsaoPass_mean_us=277 SsaoPass_max_us=1285
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=166 encode_mean_us=3073 instance_pack_mean_us=623 instance_pack_max_us=1899 instance_bind_mean_us=396 instance_kib_mean=62 draws_mean=34 instances_mean=806
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=22.41 raster_p95_ms=22.03 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=147 cull_max_us=530 flush_mean_us=3398 flush_max_us=30814
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=6487 ScenePass_max_us=32939 BloomPass_mean_us=2198 BloomPass_max_us=8114 DepthPrepass_mean_us=758 DepthPrepass_max_us=9704 ShadowPass_mean_us=601 ShadowPass_max_us=1657 SsaoBlurPass_mean_us=446 SsaoBlurPass_max_us=2654 SsaoPass_mean_us=252 SsaoPass_max_us=1134 ResolvePass_mean_us=229 ResolvePass_max_us=1443
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=175 encode_mean_us=3093 instance_pack_mean_us=711 instance_pack_max_us=24438 instance_bind_mean_us=369 instance_kib_mean=68 draws_mean=33 instances_mean=888
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=23.85 raster_p95_ms=26.06 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=163 cull_max_us=707 flush_mean_us=3303 flush_max_us=8472
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=6456 ScenePass_max_us=28937 BloomPass_mean_us=2005 BloomPass_max_us=6323 DepthPrepass_mean_us=689 DepthPrepass_max_us=2045 ShadowPass_mean_us=601 ShadowPass_max_us=2154 SsaoBlurPass_mean_us=424 SsaoBlurPass_max_us=1909 ResolvePass_mean_us=272 ResolvePass_max_us=1620 SsaoPass_mean_us=266 SsaoPass_max_us=1766
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=177 encode_mean_us=2940 instance_pack_mean_us=528 instance_pack_max_us=1343 instance_bind_mean_us=387 instance_kib_mean=66 draws_mean=40 instances_mean=922
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=19.84 raster_p95_ms=20.18 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=119 cull_max_us=449 flush_mean_us=3015 flush_max_us=12871
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5696 ScenePass_max_us=18550 BloomPass_mean_us=1979 BloomPass_max_us=9357 DepthPrepass_mean_us=677 DepthPrepass_max_us=6111 ShadowPass_mean_us=532 ShadowPass_max_us=7500 SsaoBlurPass_mean_us=423 SsaoBlurPass_max_us=1925 ResolvePass_mean_us=263 ResolvePass_max_us=1436 SsaoPass_mean_us=259 SsaoPass_max_us=2378
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=140 encode_mean_us=2761 instance_pack_mean_us=522 instance_pack_max_us=3963 instance_bind_mean_us=361 instance_kib_mean=88 draws_mean=38 instances_mean=1201
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=183 build_p95_ms=18.82 raster_p95_ms=19.18 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=101 cull_max_us=392 flush_mean_us=2713 flush_max_us=11291
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5571 ScenePass_max_us=17021 BloomPass_mean_us=2138 BloomPass_max_us=7022 DepthPrepass_mean_us=589 DepthPrepass_max_us=5600 ShadowPass_mean_us=512 ShadowPass_max_us=4706 SsaoBlurPass_mean_us=446 SsaoBlurPass_max_us=3096 SsaoPass_mean_us=250 SsaoPass_max_us=1224 ResolvePass_mean_us=229 ResolvePass_max_us=1219
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=21.73 raster_p95_ms=19.86 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=63 encode_mean_us=2515 instance_pack_mean_us=477 instance_pack_max_us=2905 instance_bind_mean_us=336 instance_kib_mean=79 draws_mean=35 instances_mean=1087
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=combat frames=182 build_p95_ms=13.95 raster_p95_ms=14.44 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=77 cull_max_us=407 flush_mean_us=2524 flush_max_us=6899
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3564 ScenePass_max_us=8732 BloomPass_mean_us=1772 BloomPass_max_us=5883 DepthPrepass_mean_us=504 DepthPrepass_max_us=1333 ShadowPass_mean_us=441 ShadowPass_max_us=1519 SsaoBlurPass_mean_us=384 SsaoBlurPass_max_us=1146 ResolvePass_mean_us=214 ResolvePass_max_us=1036 SsaoPass_mean_us=212 SsaoPass_max_us=704
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=56 encode_mean_us=2353 instance_pack_mean_us=436 instance_pack_max_us=2454 instance_bind_mean_us=300 instance_kib_mean=76 draws_mean=36 instances_mean=1050
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=14.56 raster_p95_ms=15.16 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=94 cull_max_us=351 flush_mean_us=2322 flush_max_us=6000
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4131 ScenePass_max_us=8413 BloomPass_mean_us=1958 BloomPass_max_us=11064 DepthPrepass_mean_us=548 DepthPrepass_max_us=5873 ShadowPass_mean_us=435 ShadowPass_max_us=1367 SsaoBlurPass_mean_us=374 SsaoBlurPass_max_us=2325 SsaoPass_mean_us=241 SsaoPass_max_us=1550 ResolvePass_mean_us=211 ResolvePass_max_us=1236
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=61 encode_mean_us=2142 instance_pack_mean_us=374 instance_pack_max_us=1162 instance_bind_mean_us=277 instance_kib_mean=49 draws_mean=32 instances_mean=700
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=14.09 raster_p95_ms=15.79 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=80 cull_max_us=520 flush_mean_us=1970 flush_max_us=3660
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3812 ScenePass_max_us=12705 BloomPass_mean_us=1732 BloomPass_max_us=5812 ShadowPass_mean_us=481 ShadowPass_max_us=2810 DepthPrepass_mean_us=461 DepthPrepass_max_us=1331 SsaoBlurPass_mean_us=392 SsaoBlurPass_max_us=4691 SsaoPass_mean_us=240 SsaoPass_max_us=964 ResolvePass_mean_us=223 ResolvePass_max_us=1042
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=45 encode_mean_us=1820 instance_pack_mean_us=324 instance_pack_max_us=974 instance_bind_mean_us=229 instance_kib_mean=44 draws_mean=30 instances_mean=640
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=12.95 raster_p95_ms=15.13 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=67 cull_max_us=237 flush_mean_us=1767 flush_max_us=6806
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3533 ScenePass_max_us=11813 BloomPass_mean_us=1880 BloomPass_max_us=8087 DepthPrepass_mean_us=538 DepthPrepass_max_us=4314 ShadowPass_mean_us=454 ShadowPass_max_us=1086 SsaoBlurPass_mean_us=412 SsaoBlurPass_max_us=2490 SsaoPass_mean_us=247 SsaoPass_max_us=2078 ResolvePass_mean_us=211 ResolvePass_max_us=1043
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=39 encode_mean_us=1612 instance_pack_mean_us=275 instance_pack_max_us=1067 instance_bind_mean_us=188 instance_kib_mean=41 draws_mean=27 instances_mean=602
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=13.88 raster_p95_ms=19.67 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=4.51 raster_p95_ms=18.40 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=186 build_p95_ms=4.34 raster_p95_ms=18.62 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=5.73 raster_p95_ms=18.16 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=3.66 raster_p95_ms=18.12 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=3.61 raster_p95_ms=18.48 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=4.77 raster_p95_ms=18.25 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=4.66 raster_p95_ms=18.68 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=4.23 raster_p95_ms=18.25 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=3.49 raster_p95_ms=18.05 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=186 build_p95_ms=5.36 raster_p95_ms=18.66 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=3.85 raster_p95_ms=18.63 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=3.79 raster_p95_ms=18.40 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=6.10 raster_p95_ms=18.47 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=7.74 raster_p95_ms=20.56 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=196 cull_max_us=4264 flush_mean_us=4602 flush_max_us=20843
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=9171 ScenePass_max_us=55214 BloomPass_mean_us=3386 BloomPass_max_us=11476 DepthPrepass_mean_us=778 DepthPrepass_max_us=2134 ShadowPass_mean_us=709 ShadowPass_max_us=2961 SsaoBlurPass_mean_us=706 SsaoBlurPass_max_us=4042 ResolvePass_mean_us=407 ResolvePass_max_us=1980 SsaoPass_mean_us=324 SsaoPass_max_us=1543
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=192 encode_mean_us=4245 instance_pack_mean_us=731 instance_pack_max_us=2583 instance_bind_mean_us=702 instance_kib_mean=59 draws_mean=32 instances_mean=800
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=33.93 raster_p95_ms=41.81 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=184 build_p95_ms=33.99 raster_p95_ms=36.80 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=252 cull_max_us=6933 flush_mean_us=4652 flush_max_us=20495
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=8749 ScenePass_max_us=59122 BloomPass_mean_us=3472 BloomPass_max_us=14044 ShadowPass_mean_us=1137 ShadowPass_max_us=35472 DepthPrepass_mean_us=809 DepthPrepass_max_us=2189 SsaoBlurPass_mean_us=589 SsaoBlurPass_max_us=2686 ResolvePass_mean_us=406 ResolvePass_max_us=3764 SsaoPass_mean_us=403 SsaoPass_max_us=3980
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=165 encode_mean_us=4315 instance_pack_mean_us=827 instance_pack_max_us=6974 instance_bind_mean_us=558 instance_kib_mean=74 draws_mean=40 instances_mean=1027
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=185 build_p95_ms=23.44 raster_p95_ms=21.70 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=136 cull_max_us=754 flush_mean_us=3059 flush_max_us=9241
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5829 ScenePass_max_us=29520 BloomPass_mean_us=2234 BloomPass_max_us=11680 DepthPrepass_mean_us=592 DepthPrepass_max_us=3100 ShadowPass_mean_us=547 ShadowPass_max_us=6144 SsaoBlurPass_mean_us=421 SsaoBlurPass_max_us=2025 ResolvePass_mean_us=311 ResolvePass_max_us=2853 SsaoPass_mean_us=265 SsaoPass_max_us=1437
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=82 encode_mean_us=2861 instance_pack_mean_us=501 instance_pack_max_us=1729 instance_bind_mean_us=370 instance_kib_mean=83 draws_mean=36 instances_mean=1133
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=186 build_p95_ms=21.23 raster_p95_ms=20.53 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=90 cull_max_us=528 flush_mean_us=2701 flush_max_us=6119
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=4849 ScenePass_max_us=16737 BloomPass_mean_us=2069 BloomPass_max_us=6220 DepthPrepass_mean_us=730 DepthPrepass_max_us=2608 ShadowPass_mean_us=579 ShadowPass_max_us=1780 SsaoBlurPass_mean_us=476 SsaoBlurPass_max_us=3962 SsaoPass_mean_us=300 SsaoPass_max_us=2796 ResolvePass_mean_us=297 ResolvePass_max_us=2130
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=72 encode_mean_us=2495 instance_pack_mean_us=435 instance_pack_max_us=1132 instance_bind_mean_us=350 instance_kib_mean=77 draws_mean=35 instances_mean=1068
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=16.73 raster_p95_ms=20.59 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=103 cull_max_us=551 flush_mean_us=2721 flush_max_us=9626
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5145 ScenePass_max_us=21843 BloomPass_mean_us=2109 BloomPass_max_us=12990 DepthPrepass_mean_us=639 DepthPrepass_max_us=2834 ShadowPass_mean_us=459 ShadowPass_max_us=1237 SsaoBlurPass_mean_us=427 SsaoBlurPass_max_us=2167 ResolvePass_mean_us=274 ResolvePass_max_us=2160 SsaoPass_mean_us=260 SsaoPass_max_us=1646
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=62 encode_mean_us=2537 instance_pack_mean_us=481 instance_pack_max_us=2817 instance_bind_mean_us=330 instance_kib_mean=53 draws_mean=33 instances_mean=758
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=185 build_p95_ms=21.89 raster_p95_ms=18.68 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=94 cull_max_us=441 flush_mean_us=2480 flush_max_us=9840
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5149 ScenePass_max_us=15527 BloomPass_mean_us=1905 BloomPass_max_us=7124 ShadowPass_mean_us=550 ShadowPass_max_us=1880 DepthPrepass_mean_us=517 DepthPrepass_max_us=1824 SsaoBlurPass_mean_us=453 SsaoBlurPass_max_us=1900 ResolvePass_mean_us=307 ResolvePass_max_us=1909 SsaoPass_mean_us=259 SsaoPass_max_us=1772
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=16.20 raster_p95_ms=19.86 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=55 encode_mean_us=2297 instance_pack_mean_us=347 instance_pack_max_us=1721 instance_bind_mean_us=260 instance_kib_mean=44 draws_mean=30 instances_mean=644
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=185 build_p95_ms=15.29 raster_p95_ms=18.77 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=87 cull_max_us=458 flush_mean_us=1865 flush_max_us=3637
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=3881 ScenePass_max_us=12275 BloomPass_mean_us=1973 BloomPass_max_us=4612 ShadowPass_mean_us=615 ShadowPass_max_us=10182 DepthPrepass_mean_us=579 DepthPrepass_max_us=2409 SsaoBlurPass_mean_us=462 SsaoBlurPass_max_us=1994 SsaoPass_mean_us=248 SsaoPass_max_us=1311 ResolvePass_mean_us=213 ResolvePass_max_us=1219
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=41 encode_mean_us=1697 instance_pack_mean_us=285 instance_pack_max_us=1136 instance_bind_mean_us=191 instance_kib_mean=41 draws_mean=26 instances_mean=599
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=186 build_p95_ms=11.92 raster_p95_ms=19.94 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=4.32 raster_p95_ms=17.47 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=186 build_p95_ms=4.93 raster_p95_ms=19.68 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=7.28 raster_p95_ms=24.53 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=5.34 raster_p95_ms=18.88 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=3.87 raster_p95_ms=18.45 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=4.49 raster_p95_ms=18.48 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=3.62 raster_p95_ms=18.21 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=182 build_p95_ms=4.46 raster_p95_ms=18.26 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=3.75 raster_p95_ms=18.26 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=183 build_p95_ms=4.19 raster_p95_ms=18.09 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=186 build_p95_ms=3.74 raster_p95_ms=18.01 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=3.32 raster_p95_ms=18.54 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=181 build_p95_ms=3.88 raster_p95_ms=18.23 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=180 build_p95_ms=4.09 raster_p95_ms=18.20 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=4.37 raster_p95_ms=18.26 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=1 quality=high phase=run frames=187 build_p95_ms=6.07 raster_p95_ms=19.13 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=23.39 raster_p95_ms=30.57 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=259 cull_max_us=7430 flush_mean_us=5556 flush_max_us=64973
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=10977 ScenePass_max_us=69507 BloomPass_mean_us=3882 BloomPass_max_us=18541 DepthPrepass_mean_us=828 DepthPrepass_max_us=3252 ShadowPass_mean_us=739 ShadowPass_max_us=3294 SsaoBlurPass_mean_us=613 SsaoBlurPass_max_us=2507 ResolvePass_mean_us=447 ResolvePass_max_us=2769 SsaoPass_mean_us=356 SsaoPass_max_us=1463
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=189 encode_mean_us=5258 instance_pack_mean_us=899 instance_pack_max_us=5202 instance_bind_mean_us=888 instance_kib_mean=63 draws_mean=34 instances_mean=849
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=43.18 raster_p95_ms=39.01 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=34.14 raster_p95_ms=26.59 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=173 cull_max_us=1269 flush_mean_us=4794 flush_max_us=22310
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=9259 ScenePass_max_us=38591 BloomPass_mean_us=3195 BloomPass_max_us=9202 DepthPrepass_mean_us=958 DepthPrepass_max_us=9878 ShadowPass_mean_us=673 ShadowPass_max_us=2657 SsaoBlurPass_mean_us=663 SsaoBlurPass_max_us=3401 ResolvePass_mean_us=433 ResolvePass_max_us=3041 SsaoPass_mean_us=336 SsaoPass_max_us=1378
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=125 encode_mean_us=4410 instance_pack_mean_us=750 instance_pack_max_us=2502 instance_bind_mean_us=542 instance_kib_mean=64 draws_mean=39 instances_mean=897
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=30.11 raster_p95_ms=22.14 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=133 cull_max_us=959 flush_mean_us=3916 flush_max_us=17892
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=8102 ScenePass_max_us=38463 BloomPass_mean_us=3558 BloomPass_max_us=31342 DepthPrepass_mean_us=903 DepthPrepass_max_us=10819 ShadowPass_mean_us=746 ShadowPass_max_us=15905 SsaoBlurPass_mean_us=700 SsaoBlurPass_max_us=3663 ResolvePass_mean_us=453 ResolvePass_max_us=4053 SsaoPass_mean_us=349 SsaoPass_max_us=2038
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=110 encode_mean_us=3627 instance_pack_mean_us=695 instance_pack_max_us=4412 instance_bind_mean_us=492 instance_kib_mean=56 draws_mean=35 instances_mean=791
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=combat frames=183 build_p95_ms=29.73 raster_p95_ms=22.25 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=132 cull_max_us=2986 flush_mean_us=4089 flush_max_us=25494
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=5920 ScenePass_max_us=33469 BloomPass_mean_us=3125 BloomPass_max_us=11930 DepthPrepass_mean_us=768 DepthPrepass_max_us=11074 SsaoBlurPass_mean_us=701 SsaoBlurPass_max_us=5394 ShadowPass_mean_us=574 ShadowPass_max_us=1806 ResolvePass_mean_us=414 ResolvePass_max_us=3745 SsaoPass_mean_us=359 SsaoPass_max_us=3734
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=94 encode_mean_us=3870 instance_pack_mean_us=708 instance_pack_max_us=10613 instance_bind_mean_us=469 instance_kib_mean=52 draws_mean=34 instances_mean=739
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=26.01 raster_p95_ms=21.59 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=24.04 raster_p95_ms=21.98 fps_cap=60
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_DETAIL cull_mean_us=104 cull_max_us=485 flush_mean_us=2935 flush_max_us=8543
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE ScenePass_mean_us=6515 ScenePass_max_us=26475 BloomPass_mean_us=3289 BloomPass_max_us=59307 ShadowPass_mean_us=698 ShadowPass_max_us=11997 DepthPrepass_mean_us=651 DepthPrepass_max_us=2820 SsaoBlurPass_mean_us=486 SsaoBlurPass_max_us=1842 ResolvePass_mean_us=316 ResolvePass_max_us=2246 SsaoPass_mean_us=296 SsaoPass_max_us=1657
+I/flutter ( 9118): FLUTTER_SCENE_PROFILE_ENCODER sort_mean_us=64 encode_mean_us=2682 instance_pack_mean_us=540 instance_pack_max_us=5464 instance_bind_mean_us=349 instance_kib_mean=46 draws_mean=31 instances_mean=661
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=26.32 raster_p95_ms=21.20 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=27.83 raster_p95_ms=20.60 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=183 build_p95_ms=5.47 raster_p95_ms=17.49 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=5.62 raster_p95_ms=18.01 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=4.29 raster_p95_ms=18.34 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=186 build_p95_ms=4.67 raster_p95_ms=18.73 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=4.75 raster_p95_ms=18.02 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=4.74 raster_p95_ms=18.22 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=3.67 raster_p95_ms=18.20 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=183 build_p95_ms=4.20 raster_p95_ms=18.16 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=4.75 raster_p95_ms=18.84 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=3.73 raster_p95_ms=18.21 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=3.80 raster_p95_ms=18.58 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=5.16 raster_p95_ms=17.97 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=4.71 raster_p95_ms=18.05 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=4.07 raster_p95_ms=17.51 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=186 build_p95_ms=10.91 raster_p95_ms=29.48 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=7.73 raster_p95_ms=18.59 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=3.79 raster_p95_ms=18.03 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=5.41 raster_p95_ms=19.05 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=182 build_p95_ms=3.86 raster_p95_ms=17.82 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=3.17 raster_p95_ms=18.19 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=5.46 raster_p95_ms=19.16 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=5.88 raster_p95_ms=18.53 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=4.60 raster_p95_ms=18.21 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=5.78 raster_p95_ms=20.56 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=180 build_p95_ms=6.58 raster_p95_ms=19.87 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=183 build_p95_ms=4.25 raster_p95_ms=18.07 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=181 build_p95_ms=5.34 raster_p95_ms=18.23 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=185 build_p95_ms=5.34 raster_p95_ms=19.08 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=187 build_p95_ms=4.90 raster_p95_ms=18.73 fps_cap=60
+I/flutter ( 9118): RUNNER_PROFILE theme=0 quality=high phase=run frames=184 build_p95_ms=5.36 raster_p95_ms=18.00 fps_cap=60

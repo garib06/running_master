@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'audio/runner_audio_service.dart';
 import 'levels/level_definition.dart';
 import 'runner_art.dart';
 
@@ -35,6 +36,12 @@ class RunningMasterGame {
   double _countPulse = 0;
   bool _pausedFromReady = false;
   final RunnerUiNotifier ui = RunnerUiNotifier();
+  final ValueNotifier<RunnerState> stateListenable = ValueNotifier<RunnerState>(
+    RunnerState.home,
+  );
+  final ValueNotifier<int> coinsListenable = ValueNotifier<int>(0);
+  final ValueNotifier<double> progressListenable = ValueNotifier<double>(0);
+  final ValueNotifier<int> levelListenable = ValueNotifier<int>(1);
   RunnerState state = RunnerState.home;
   int level = 1;
   int coins = 0;
@@ -76,6 +83,7 @@ class RunningMasterGame {
   double _combatTimer = 0;
   int _encounterIndex = 0;
   bool _completionRecorded = false;
+  bool _captureCuePlayed = false;
   LevelDefinition? _definition;
   int? _battleLoss;
   int crowdChangeSerial = 0;
@@ -94,6 +102,8 @@ class RunningMasterGame {
   static const laneWidth = 3.25;
   static const obstacleAngularVelocity = 2.7;
   static const obstacleHalfWidth = 1.45;
+  static const double _fixedStep = 1 / 60;
+  static final double _laneLerpAlpha = 1 - math.exp(-_fixedStep * 7.8);
   LevelDefinition get definition =>
       _definition ??= LevelGenerator.create(level);
   double get distance {
@@ -112,7 +122,14 @@ class RunningMasterGame {
   double get animationTime => _visualElapsed;
   double get combatTime => _combatVisualTime;
   double get combatDuration => _combatVisualTime + math.max(0, _combatTimer);
+  double get combatProgress {
+    final total = combatDuration;
+    if (total <= 1e-4) return 0;
+    return (_combatVisualTime / total).clamp(0.0, 1.0);
+  }
+
   double get captureTime => _capture;
+  static const int castleCaptureRequirement = 3;
   int get lastGateDelta => _gateDelta;
   double get gateEffect => _gateEffect;
   double get countPulse => _countPulse;
@@ -120,7 +137,27 @@ class RunningMasterGame {
   int themeIndex = 0;
   final _themeRandom = math.Random();
 
-  void dispose() => ui.dispose();
+  bool _disposed = false;
+
+  void _syncListenables() {
+    if (_disposed) return;
+    if (stateListenable.value != state) stateListenable.value = state;
+    if (coinsListenable.value != coins) coinsListenable.value = coins;
+    if (progressListenable.value != progress) {
+      progressListenable.value = progress;
+    }
+    if (levelListenable.value != level) levelListenable.value = level;
+  }
+
+  void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    ui.dispose();
+    stateListenable.dispose();
+    coinsListenable.dispose();
+    progressListenable.dispose();
+    levelListenable.dispose();
+  }
 
   Future<void> loadProgress() async {
     final prefs = await SharedPreferences.getInstance();
@@ -141,6 +178,7 @@ class RunningMasterGame {
     armyUpgrade = math.max(0, prefs.getInt('running_master.army') ?? 0);
     incomeUpgrade = math.max(0, prefs.getInt('running_master.income') ?? 0);
     _definition = LevelGenerator.create(level);
+    _syncListenables();
     ui.refresh();
   }
 
@@ -158,6 +196,7 @@ class RunningMasterGame {
     await prefs.setInt('running_master.coins', coins);
     await prefs.setInt('running_master.army', armyUpgrade);
     await prefs.setInt('running_master.income', incomeUpgrade);
+    _syncListenables();
     ui.refresh();
     return true;
   }
@@ -174,6 +213,7 @@ class RunningMasterGame {
     _visualElapsed = 0;
     _combatVisualTime = 0;
     _capture = 0;
+    _captureCuePlayed = false;
     _opponent = null;
     _gateEffect = 0;
     _countPulse = 0;
@@ -184,26 +224,33 @@ class RunningMasterGame {
     lastReward = 0;
     hasSteered = false;
     state = autoStart ? RunnerState.running : RunnerState.ready;
+    _syncListenables();
     ui.refresh();
   }
 
   void pauseRun() {
     if (state == RunnerState.running || state == RunnerState.ready) {
       _pausedFromReady = state == RunnerState.ready;
+      _accumulator = 0;
       state = RunnerState.paused;
+      _syncListenables();
       ui.refresh();
     }
   }
 
   void resumeRun() {
     if (state == RunnerState.paused) {
+      _accumulator = 0;
       state = _pausedFromReady ? RunnerState.ready : RunnerState.running;
+      _syncListenables();
       ui.refresh();
     }
   }
 
   void goHome() {
+    _accumulator = 0;
     state = RunnerState.home;
+    _syncListenables();
     ui.refresh();
   }
 
@@ -226,6 +273,7 @@ class RunningMasterGame {
     if (viewportWidth <= 0) return;
     if (state == RunnerState.ready && dx.abs() > .1) {
       state = RunnerState.running;
+      _syncListenables();
       ui.refresh();
     }
     if (state != RunnerState.running) return;
@@ -235,17 +283,23 @@ class RunningMasterGame {
 
   double _accumulator = 0;
   void update(double dt) {
-    if (kDebugMode && dt > 0) frameRate += .10 * (1 / dt - frameRate);
+    if (dt <= 0) return;
+    final clampedDt = dt > .05 ? .05 : dt;
+    if (kDebugMode) frameRate += .10 * (1 / clampedDt - frameRate);
     if (state == RunnerState.ready ||
         state == RunnerState.victory ||
         state == RunnerState.defeat) {
-      _visualElapsed += dt.clamp(0.0, .05);
+      _visualElapsed += clampedDt;
     } else if (state == RunnerState.running) {
-      const step = 1 / 60;
-      _accumulator += dt.clamp(0.0, .05);
-      while (_accumulator >= step && state == RunnerState.running) {
-        _accumulator -= step;
-        _step(step);
+      _accumulator += clampedDt;
+      if (_accumulator > _fixedStep * 4) _accumulator = _fixedStep * 4;
+      var substeps = 0;
+      while (_accumulator >= _fixedStep &&
+          state == RunnerState.running &&
+          substeps < 4) {
+        _accumulator -= _fixedStep;
+        substeps++;
+        _step(_fixedStep);
       }
     }
   }
@@ -256,11 +310,21 @@ class RunningMasterGame {
     _countPulse = math.max(0, _countPulse - step);
     if (progress >= 1) {
       _capture += step;
-      if (_capture >= 3.0) _finish(true);
+      if (!_captureCuePlayed) {
+        _captureCuePlayed = true;
+        RunnerAudioService.instance.playCastleCaptureStart();
+      }
+      if (crowdCount < castleCaptureRequirement) {
+        // Give the arrival moment time to read, then fail clearly if too few
+        // runners made it to the castle entrance.
+        if (_capture >= 1.15) _finish(false);
+      } else if (_capture >= 3.0) {
+        _finish(true);
+      }
       return;
     }
     if (_combatTimer <= 0) _elapsed += step;
-    _lane += (_targetLane - _lane) * (1 - math.exp(-step * 7.8));
+    _lane += (_targetLane - _lane) * _laneLerpAlpha;
     progress = (_elapsed / _definition!.duration).clamp(0.0, 1.0);
     if (_combatTimer > 0) {
       _combatTimer -= step;
@@ -281,7 +345,7 @@ class RunningMasterGame {
     _hudTimer += step;
     if (_hudTimer >= .066) {
       _hudTimer = 0;
-      ui.refresh();
+      _syncListenables();
     }
   }
 
@@ -301,6 +365,8 @@ class RunningMasterGame {
                                 .cos(_visualElapsed * obstacleAngularVelocity)
                                 .abs() +
                         .42
+                  : event.kind == LevelEventKind.patrol
+                  ? 1.38
                   : .90)) {
         continue;
       }
@@ -312,6 +378,7 @@ class RunningMasterGame {
           _gateDelta = crowdCount - previous;
           _gateEffect = .35;
           if (_gateDelta > 0) _countPulse = .48;
+          RunnerAudioService.instance.playGate(positive: _gateDelta >= 0);
           if (crowdCount == 0) {
             _finish(false);
             return;
@@ -322,23 +389,40 @@ class RunningMasterGame {
           crowdCount = math.max(1, crowdCount - math.max(1, crowdCount ~/ 8));
           _recordCrowdChange(previous);
           break;
+        case LevelEventKind.patrol:
+          _opponent = event;
+          _combatVisualTime = 0;
+          _battleLoss = math.min(
+            math.max(0, crowdCount - 1),
+            math.max(1, event.value ~/ 2),
+          );
+          _combatTimer = .72 + math.min(.48, event.value * .05);
+          break;
         case LevelEventKind.coins:
           final amount = event.value * (1 + incomeUpgrade);
           coins += amount;
+          RunnerAudioService.instance.playCoin();
           break;
         case LevelEventKind.diamonds:
           diamonds += event.value;
+          RunnerAudioService.instance.playCoin();
           break;
         case LevelEventKind.enemy:
           _opponent = event;
           _combatVisualTime = 0;
-          _battleLoss = event.value;
+          _battleLoss = math.min(
+            math.max(0, crowdCount - castleCaptureRequirement),
+            event.value,
+          );
           _combatTimer = 1.5 + math.min(3.0, event.value / 20);
           break;
         case LevelEventKind.boss:
           _opponent = event;
           _combatVisualTime = 0;
-          _battleLoss = (event.value * 1.15).ceil();
+          _battleLoss = math.min(
+            math.max(0, crowdCount - castleCaptureRequirement),
+            (event.value * 1.15).ceil(),
+          );
           _combatTimer = 2.4 + math.min(3.0, event.value / 30);
           break;
       }
@@ -352,6 +436,9 @@ class RunningMasterGame {
       state = RunnerState.victory;
       lastReward = math.max(15, crowdCount * (1 + incomeUpgrade) + level * 2);
       coins += lastReward;
+      RunnerAudioService.instance.playCastleCaptured();
+      _syncListenables();
+      ui.refresh();
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt('running_master.coins', coins);
       await prefs.setInt('running_master.diamonds', diamonds);
@@ -362,7 +449,9 @@ class RunningMasterGame {
       );
     } else {
       state = RunnerState.defeat;
+      RunnerAudioService.instance.playDefeat();
+      _syncListenables();
+      ui.refresh();
     }
-    ui.refresh();
   }
 }

@@ -1,0 +1,68 @@
+﻿Applications Memory Usage (in Kilobytes):
+Uptime: 46185073 Realtime: 46185073
+
+** MEMINFO in pid 9118 [com.running.master] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    73105    73000       56       87    73840   106980    85912    16419
+  Dalvik Heap     7323     2040     5188       36     7924     6383     3192     3191
+ Dalvik Other     7443     2564       56        4    12592                           
+        Stack     1364     1364        0        0     1368                           
+       Ashmem       51        0        0        0      380                           
+    Other dev       27       12        4        0      316                           
+     .so mmap     6562      260     3184       29    30356                           
+    .jar mmap     6504        0     2444        0    39584                           
+    .apk mmap    18132      416    17380        0    19416                           
+    .ttf mmap     9893        0     9736        0    10088                           
+    .dex mmap       71        0       32        0      820                           
+    .oat mmap      104        0        0        0     1500                           
+    .art mmap    10073     4996     3844     3096    21240                           
+   Other mmap     7052        4     4376        0    10676                           
+      Unknown    61714    61656       20       16    62076                           
+        TOTAL   212686   146312    46320     3268   292176   113363    89104    19610
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    10880                          29164
+         Native Heap:    73000                          73840
+                Code:    33588                         111516
+               Stack:     1364                           1368
+            Graphics:        0                              0
+       Private Other:    73800
+              System:    20054
+             Unknown:                                   76288
+ 
+           TOTAL PSS:   212686            TOTAL RSS:   292176       TOTAL SWAP PSS:     3268
+ 
+ Objects
+               Views:        6         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       26        AssetManagers:        0
+       Local Binders:       22        Proxy Binders:       67
+       Parcel memory:       14         Parcel count:       37
+    Death Recipients:        2             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:      284
+  PAGECACHE_OVERFLOW:       88          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       24             40    83    21     4  /data/user/0/com.running.master/databases/anr_data.db
+         4       80             37     3    21     4  /data/user/0/com.running.master/databases/secmtp.db
+         4       20            110   121    39    18  /data/user/0/com.running.master/databases/secmtp_upload.db
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             83            22           105  /data/user/0/com.running.master/databases/anr_data.db
+              3            22            25  /data/user/0/com.running.master/databases/secmtp.db
+            121            40           161  /data/user/0/com.running.master/databases/secmtp_upload.db
+ 
+ Asset Allocations
+    : 1607K
+    : 155K
+    : 17K
+    : 3367K
+    : 4524K

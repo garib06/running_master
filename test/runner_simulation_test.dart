@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:running_master/game/audio/runner_audio_service.dart';
+import 'package:running_master/game/levels/level_definition.dart';
 import 'package:running_master/game/running_master_game.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,7 +54,13 @@ void main() {
   });
 
   test('crowd changes expose a stable timestamped event', () {
+    final firstGate = game.definition.events.firstWhere(
+      (e) => e.kind == LevelEventKind.gate,
+    );
+    final leftIsPositive =
+        firstGate.label.startsWith('+') || firstGate.label.startsWith('×');
     game.startRun(autoStart: true);
+    game.steer(leftIsPositive ? -120 : 120, 390);
     advance(235);
     expect(game.crowdChangeSerial, greaterThan(0));
     expect(game.crowdChangeDelta, greaterThan(0));
@@ -65,17 +73,50 @@ void main() {
   });
 
   test('left and right gates each apply once at the crossing', () {
+    final firstGate = game.definition.events.firstWhere(
+      (e) => e.kind == LevelEventKind.gate,
+    );
+    final expectedLeft = firstGate.applyChoice(10, alternate: false);
+    final expectedRight = firstGate.applyChoice(10, alternate: true);
+
     game.startRun();
     game.steer(-120, 390);
     advance(235);
-    expect(game.crowdCount, 60);
+    expect(game.crowdCount, expectedLeft);
     advance(15);
-    expect(game.crowdCount, 60);
+    expect(game.crowdCount, expectedLeft);
 
     game.startRun();
     game.steer(120, 390);
     advance(235);
-    expect(game.crowdCount, 30);
+    expect(game.crowdCount, expectedRight);
+  });
+
+  test('mid-track patrol enemy lane triggers skirmish combat when hit', () {
+    final patrol = game.definition.events.firstWhere(
+      (e) => e.kind == LevelEventKind.patrol,
+    );
+    game.startRun(autoStart: true);
+    var sawPatrolCombat = false;
+    final patrolLane = patrol.lane ?? 0.0;
+    game.steer(patrolLane * 390 * .33, 390);
+    for (var i = 0; i < 600 && game.state == RunnerState.running; i++) {
+      advance(1);
+      if (game.opponent?.kind == LevelEventKind.patrol) {
+        sawPatrolCombat = true;
+        break;
+      }
+    }
+    expect(sawPatrolCombat, isTrue);
+  });
+
+  test('audio service toggles and persists preference safely in test environment', () async {
+    await RunnerAudioService.instance.setSoundEnabled(false);
+    expect(RunnerAudioService.instance.soundEnabled, isFalse);
+    RunnerAudioService.instance.playBalloonPop();
+    await RunnerAudioService.instance.setSoundEnabled(true);
+    expect(RunnerAudioService.instance.soundEnabled, isTrue);
+    RunnerAudioService.instance.playBalloonPop(boss: true);
   });
 
   test('pause freezes world distance and returns to the correct state', () {

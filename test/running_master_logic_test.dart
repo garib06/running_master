@@ -49,11 +49,39 @@ void main() {
         ).applyTo(1000000),
         1000000,
       );
+      expect(
+        const LevelEvent(
+          at: 0,
+          kind: LevelEventKind.gate,
+          value: 18,
+          label: '+18',
+        ).applyTo(10),
+        28,
+      );
+      expect(
+        const LevelEvent(
+          at: 0,
+          kind: LevelEventKind.gate,
+          value: 0,
+          label: '×5',
+        ).applyTo(10),
+        50,
+      );
+      expect(
+        const LevelEvent(
+          at: 0,
+          kind: LevelEventKind.gate,
+          value: 0,
+          label: '-12',
+        ).applyTo(20),
+        8,
+      );
     });
   });
 
   group('level generation', () {
-    test('creates 100 valid deterministic level definitions', () {
+    test('creates 100 valid deterministic level definitions with patrol squads and varied random math', () {
+      final seenOps = <String>{};
       for (var id = 1; id <= 100; id++) {
         final first = LevelGenerator.create(id);
         final second = LevelGenerator.create(id);
@@ -69,7 +97,31 @@ void main() {
           ),
         );
         expect(first.bossLevel, id % 5 == 0);
+        expect(
+          first.events.where((e) => e.kind == LevelEventKind.hazard),
+          isEmpty,
+          reason: 'level $id should replace hazards with patrol squads',
+        );
+        expect(
+          first.events.where((e) => e.kind == LevelEventKind.patrol),
+          isNotEmpty,
+          reason: 'level $id should include patrol enemies between poles',
+        );
+        for (final gate in first.events.where((e) => e.kind == LevelEventKind.gate)) {
+          seenOps.add(gate.label);
+          seenOps.add(gate.altLabel!);
+          final hasPositive =
+              gate.label.startsWith('+') ||
+              gate.label.startsWith('×') ||
+              gate.altLabel!.startsWith('+') ||
+              gate.altLabel!.startsWith('×');
+          expect(hasPositive, isTrue, reason: 'level $id gate ${gate.label}/${gate.altLabel}');
+        }
       }
+      expect(seenOps.length, greaterThan(15));
+      expect(seenOps.any((l) => l.startsWith('×5') || l.startsWith('×4')), isTrue);
+      expect(seenOps.any((l) => l.startsWith('÷')), isTrue);
+      expect(seenOps.any((l) => l.startsWith('-')), isTrue);
     });
   });
 }
