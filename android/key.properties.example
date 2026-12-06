@@ -1,0 +1,4 @@
+storePassword=REPLACE_WITH_NEW_STORE_PASSWORD
+keyPassword=REPLACE_WITH_NEW_KEY_PASSWORD
+keyAlias=REPLACE_WITH_NEW_KEY_ALIAS
+storeFile=app/upload_keystore.jks

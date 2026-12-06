@@ -1,0 +1,19 @@
+{
+  "image": "jump-impact-source.png",
+  "width": 2172,
+  "height": 724,
+  "columns": 8,
+  "frameWidth": 271.5,
+  "frameHeight": 272,
+  "jump": {
+    "top": 124,
+    "frames": 8,
+    "secondsPerFrame": 0.04
+  },
+  "impact": {
+    "top": 394,
+    "frames": 8,
+    "secondsPerFrame": 0.055
+  },
+  "loop": false
+}

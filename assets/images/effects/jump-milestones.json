@@ -1,0 +1,67 @@
+{
+  "image": "jump-milestones-source.png",
+  "width": 1254,
+  "height": 1254,
+  "columns": 8,
+  "rows": 8,
+  "cellWidth": 156.75,
+  "cellHeight": 156.75,
+  "animations": [
+    {
+      "row": 0,
+      "name": "tap",
+      "frames": 8,
+      "secondsPerFrame": 0.05,
+      "loop": false
+    },
+    {
+      "row": 1,
+      "name": "pipe_pass",
+      "frames": 8,
+      "secondsPerFrame": 0.07,
+      "loop": false
+    },
+    {
+      "row": 2,
+      "name": "score_5",
+      "frames": 8,
+      "secondsPerFrame": 0.11,
+      "loop": false
+    },
+    {
+      "row": 3,
+      "name": "score_10",
+      "frames": 8,
+      "secondsPerFrame": 0.11,
+      "loop": false
+    },
+    {
+      "row": 4,
+      "name": "score_15",
+      "frames": 8,
+      "secondsPerFrame": 0.11,
+      "loop": false
+    },
+    {
+      "row": 5,
+      "name": "score_20",
+      "frames": 8,
+      "secondsPerFrame": 0.11,
+      "loop": false
+    },
+    {
+      "row": 6,
+      "name": "score_25",
+      "frames": 8,
+      "secondsPerFrame": 0.11,
+      "loop": false
+    },
+    {
+      "row": 7,
+      "name": "higher_multiple_of_5",
+      "frames": 8,
+      "secondsPerFrame": 0.11,
+      "loop": false
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "run": {
+    "file": "characters/Blue Runner Animation Sprite Sheet-7.png",
+    "rects": [
+      [
+        0,
+        0,
+        238,
+        238
+      ],
+      [
+        238,
+        0,
+        475,
+        238
+      ],
+      [
+        475,
+        0,
+        707,
+        238
+      ],
+      [
+        707,
+        0,
+        939,
+        238
+      ],
+      [
+        939,
+        0,
+        1162,
+        238
+      ],
+      [
+        1162,
+        0,
+        1374,
+        238
+      ]
+    ]
+  },
+  "idle": {
+    "file": "characters/Blue Runner Animation Sprite Sheet-7.png",
+    "rects": [
+      [
+        0,
+        238,
+        238,
+        481
+      ],
+      [
+        238,
+        238,
+        475,
+        481
+      ],
+      [
+        475,
+        238,
+        707,
+        481
+      ],
+      [
+        707,
+        238,
+        939,
+        481
+      ],
+      [
+        939,
+        238,
+        1162,
+        481
+      ],
+      [
+        1162,
+        238,
+        1374,
+        481
+      ]
+    ]
+  },
+  "attack": {
+    "file": "characters/Blue Runner Animation Sprite Sheet-7.png",
+    "rects": [
+      [
+        0,
+        481,
+        238,
+        725
+      ],
+      [
+        238,
+        481,
+        475,
+        725
+      ],
+      [
+        475,
+        481,
+        707,
+        725
+      ],
+      [
+        707,
+        481,
+        939,
+        725
+      ],
+      [
+        939,
+        481,
+        1162,
+        725
+      ],
+      [
+        1162,
+        481,
+        1374,
+        725
+      ]
+    ]
+  },
+  "fall": {
+    "file": "characters/Blue Runner Animation Sprite Sheet-7.png",
+    "rects": [
+      [
+        0,
+        725,
+        223,
+        936
+      ],
+      [
+        223,
+        725,
+        452,
+        936
+      ],
+      [
+        452,
+        725,
+        664,
+        936
+      ],
+      [
+        664,
+        725,
+        875,
+        936
+      ],
+      [
+        875,
+        725,
+        1093,
+        936
+      ],
+      [
+        1093,
+        725,
+        1374,
+        936
+      ]
+    ]
+  },
+  "cheer": {
+    "file": "characters/Blue Runner Animation Sprite Sheet-7.png",
+    "rects": [
+      [
+        0,
+        936,
+        238,
+        1145
+      ],
+      [
+        238,
+        936,
+        475,
+        1145
+      ],
+      [
+        475,
+        936,
+        707,
+        1145
+      ],
+      [
+        707,
+        936,
+        939,
+        1145
+      ],
+      [
+        939,
+        936,
+        1162,
+        1145
+      ],
+      [
+        1162,
+        936,
+        1374,
+        1145
+      ]
+    ]
+  },
+  "enemy": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        16,
+        267,
+        115,
+        398
+      ],
+      [
+        115,
+        267,
+        203,
+        398
+      ],
+      [
+        203,
+        267,
+        291,
+        398
+      ],
+      [
+        291,
+        267,
+        382,
+        398
+      ],
+      [
+        382,
+        267,
+        470,
+        398
+      ],
+      [
+        470,
+        267,
+        561,
+        398
+      ]
+    ]
+  },
+  "enemy_attack": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": []
+  },
+  "enemy_fall": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        566,
+        267,
+        648,
+        398
+      ],
+      [
+        648,
+        267,
+        728,
+        398
+      ],
+      [
+        728,
+        267,
+        802,
+        398
+      ],
+      [
+        802,
+        267,
+        885,
+        398
+      ]
+    ]
+  },
+  "boss": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        904,
+        250,
+        1019,
+        401
+      ],
+      [
+        1019,
+        250,
+        1143,
+        401
+      ],
+      [
+        1143,
+        250,
+        1272,
+        401
+      ],
+      [
+        1272,
+        250,
+        1440,
+        401
+      ]
+    ]
+  },
+  "spikes": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        654,
+        709,
+        827,
+        811
+      ]
+    ]
+  },
+  "coin": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        165,
+        835,
+        245,
+        920
+      ]
+    ]
+  },
+  "diamond": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        250,
+        835,
+        349,
+        929
+      ]
+    ]
+  },
+  "burst": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        1044,
+        830,
+        1168,
+        940
+      ]
+    ]
+  },
+  "confetti": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        1300,
+        827,
+        1445,
+        937
+      ]
+    ]
+  },
+  "castle_open": {
+    "file": "castel/ChatGPT Image Dec 5, 2026, 08_33_38 PM-2.png",
+    "rects": [
+      [
+        0,
+        0,
+        242,
+        264
+      ],
+      [
+        242,
+        0,
+        484,
+        264
+      ],
+      [
+        484,
+        0,
+        725,
+        264
+      ],
+      [
+        725,
+        0,
+        967,
+        264
+      ],
+      [
+        967,
+        0,
+        1209,
+        264
+      ],
+      [
+        1209,
+        0,
+        1448,
+        264
+      ]
+    ]
+  },
+  "portcullis": {
+    "file": "castel/ChatGPT Image Dec 5, 2026, 08_33_38 PM-2.png",
+    "rects": [
+      [
+        0,
+        264,
+        242,
+        536
+      ],
+      [
+        242,
+        264,
+        484,
+        536
+      ],
+      [
+        484,
+        264,
+        725,
+        536
+      ],
+      [
+        725,
+        264,
+        967,
+        536
+      ],
+      [
+        967,
+        264,
+        1209,
+        536
+      ],
+      [
+        1209,
+        264,
+        1448,
+        536
+      ]
+    ]
+  },
+  "castle_flag": {
+    "file": "castel/ChatGPT Image Dec 5, 2026, 08_33_38 PM-2.png",
+    "rects": [
+      [
+        0,
+        536,
+        242,
+        797
+      ],
+      [
+        242,
+        536,
+        484,
+        797
+      ],
+      [
+        484,
+        536,
+        725,
+        797
+      ],
+      [
+        725,
+        536,
+        967,
+        797
+      ],
+      [
+        967,
+        536,
+        1209,
+        797
+      ],
+      [
+        1209,
+        536,
+        1448,
+        797
+      ]
+    ]
+  },
+  "castle_win": {
+    "file": "castel/ChatGPT Image Dec 5, 2026, 08_33_38 PM-2.png",
+    "rects": [
+      [
+        0,
+        797,
+        242,
+        1085
+      ],
+      [
+        242,
+        797,
+        484,
+        1085
+      ],
+      [
+        484,
+        797,
+        725,
+        1085
+      ],
+      [
+        725,
+        797,
+        967,
+        1085
+      ],
+      [
+        967,
+        797,
+        1209,
+        1085
+      ],
+      [
+        1209,
+        797,
+        1448,
+        1085
+      ]
+    ]
+  },
+  "gate_post": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_32 PM-2.png",
+    "rects": [
+      [
+        11,
+        593,
+        38,
+        695
+      ]
+    ]
+  },
+  "flag": {
+    "file": "castel/ChatGPT Image Dec 5, 2026, 08_33_36 PM-1.png",
+    "rects": [
+      [
+        25,
+        800,
+        132,
+        940
+      ]
+    ]
+  },
+  "skin_classic": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        0,
+        0,
+        275,
+        383
+      ]
+    ]
+  },
+  "skin_red_knight": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        275,
+        0,
+        551,
+        383
+      ]
+    ]
+  },
+  "skin_green_knight": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        551,
+        0,
+        826,
+        383
+      ]
+    ]
+  },
+  "skin_gold_knight": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        826,
+        0,
+        1102,
+        383
+      ]
+    ]
+  },
+  "skin_ninja": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        1102,
+        0,
+        1374,
+        383
+      ]
+    ]
+  },
+  "skin_robot": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        0,
+        383,
+        275,
+        765
+      ]
+    ]
+  },
+  "skin_knight": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        275,
+        383,
+        551,
+        765
+      ]
+    ]
+  },
+  "skin_pirate": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        551,
+        383,
+        826,
+        765
+      ]
+    ]
+  },
+  "skin_astronaut": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        826,
+        383,
+        1102,
+        765
+      ]
+    ]
+  },
+  "skin_samurai": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        1102,
+        383,
+        1374,
+        765
+      ]
+    ]
+  },
+  "skin_viking": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        0,
+        765,
+        275,
+        1145
+      ]
+    ]
+  },
+  "skin_skeleton": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        275,
+        765,
+        551,
+        1145
+      ]
+    ]
+  },
+  "skin_ice": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        551,
+        765,
+        826,
+        1145
+      ]
+    ]
+  },
+  "skin_fire": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        826,
+        765,
+        1102,
+        1145
+      ]
+    ]
+  },
+  "skin_crystal": {
+    "file": "characters/Colorful 3D Runner Character Sheet-6.png",
+    "rects": [
+      [
+        1102,
+        765,
+        1374,
+        1145
+      ]
+    ]
+  },
+  "city": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        14,
+        14,
+        349,
+        525
+      ]
+    ]
+  },
+  "snow": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        376,
+        14,
+        712,
+        525
+      ]
+    ]
+  },
+  "desert": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        739,
+        14,
+        1074,
+        525
+      ]
+    ]
+  },
+  "tropical": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        1099,
+        14,
+        1434,
+        525
+      ]
+    ]
+  },
+  "sky": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        14,
+        552,
+        349,
+        1063
+      ]
+    ]
+  },
+  "royal": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        376,
+        552,
+        712,
+        1063
+      ]
+    ]
+  },
+  "neon": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        739,
+        552,
+        1074,
+        1063
+      ]
+    ]
+  },
+  "lava": {
+    "file": "background/ChatGPT Image Dec 5, 2026, 08_34_31 PM-1.png",
+    "rects": [
+      [
+        1099,
+        552,
+        1434,
+        1063
+      ]
+    ]
+  }
+}
