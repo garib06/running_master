@@ -5,11 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'game/audio/runner_audio_service.dart';
+import 'game/flame/runner_flame_view.dart';
 import 'game/performance/performance_manager.dart';
 import 'game/runner_art.dart';
 import 'game/running_master_game.dart';
-import 'game/scene/runner_scene_view.dart';
 import 'game/ui/game_widgets.dart';
+import 'game/world_theme.dart';
 import 'utils/play_referral_service.dart';
 import 'utils/topon_ads_service.dart';
 
@@ -76,16 +77,9 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
 
   bool showGame = false;
 
-  static const _homeBackdrops = [
-    '${RunnerArt.root}backgrounds/city-layer.jpg',
-    '${RunnerArt.root}backgrounds/desert.jpg',
-    '${RunnerArt.root}backgrounds/snow.jpg',
-    '${RunnerArt.root}backgrounds/tropical.jpg',
-    '${RunnerArt.root}backgrounds/royal.jpg',
-  ];
-
-  String _homeBackdropAsset(int worldNumber) =>
-      _homeBackdrops[(worldNumber - 1) % _homeBackdrops.length];
+  /// Home backdrop: the generated skyline of the next level's world.
+  static String _homeBackdropAsset(WorldTheme world) =>
+      '${RunnerArt.root}worlds/${world.id}/backdrop.jpg';
 
   void _syncHomeActive() {
     final next = !showGame && _openDialogs == 0 && _perf.appForeground.value;
@@ -112,13 +106,21 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
     _perf.attach();
     _perf.appForeground.addListener(_syncHomeActive);
     game.ui.addListener(_gameListener);
-    unawaited(game.loadProgress());
+    // Load progress, then decode and upload this level's world (and the
+    // next) while the player is still on the home screen.
+    unawaited(
+      game.loadProgress().then((_) {
+        unawaited(game.art.loadWorld(game.worldIndex));
+        unawaited(game.art.loadWorld(game.worldIndex + 1));
+      }),
+    );
+    unawaited(game.art.ready);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(RunnerAudioService.instance.init());
       unawaited(
         precacheImage(
-          const AssetImage('${RunnerArt.root}backgrounds/city-layer.jpg'),
+          AssetImage(_homeBackdropAsset(WorldTheme.forLevel(game.level))),
           context,
         ),
       );
@@ -154,15 +156,16 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final worldNumber = ((game.level - 1) ~/ 10) + 1;
+    final world = WorldTheme.forLevel(game.level);
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
           if (!showGame) ...[
             Image(
-              image: AssetImage(_homeBackdropAsset(worldNumber)),
+              image: AssetImage(_homeBackdropAsset(world)),
               fit: BoxFit.cover,
+              alignment: const Alignment(0, .35),
               gaplessPlayback: true,
             ),
             const DecoratedBox(
@@ -186,7 +189,7 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
                   child: ValueListenableBuilder<bool>(
                     valueListenable: _homeActive,
                     builder: (context, active, _) =>
-                        RunnerScenePortrait(game: game, active: active),
+                        RunnerSpritePortrait(game: game, active: active),
                   ),
                 ),
               ),
@@ -207,7 +210,6 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
   Widget _homeView() => SafeArea(
     child: LayoutBuilder(
       builder: (context, constraints) {
-        final worldNumber = ((game.level - 1) ~/ 10) + 1;
         final armyCost = 50 + game.armyUpgrade * 40;
         final incomeCost = 50 + game.incomeUpgrade * 40;
         final media = MediaQuery.of(context);
@@ -263,7 +265,8 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
                       GameBrandLogo(scale: logoScale),
                       SizedBox(height: tiny ? 4 : (compact ? 6 : 10)),
                       GameWorldLevelBadge(
-                        worldIndex: worldNumber,
+                        world: WorldTheme.forLevel(game.level),
+                        next: tiny ? null : WorldTheme.forLevel(game.level + 1),
                         level: game.level,
                         compact: compact,
                       ),
@@ -355,96 +358,155 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
     ),
   );
 
-  void _showCollection() => _openHomeDialog(() => showDialog<void>(
-    context: context,
-    builder: (context) => Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      child: GameModalCard(
-        title: 'RUNNER SKINS',
-        subtitle: 'Choose your squad color',
-        icon: Icons.workspace_premium_rounded,
-        accentColor: GamePalette.royalBlue,
-        child: StatefulBuilder(
-          builder: (context, update) => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final skin in RunningMasterGame.skinColors.entries)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(18),
-                      onTap: () {
-                        unawaited(game.selectSkin(skin.key));
-                        update(() {});
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 11,
-                        ),
-                        decoration: BoxDecoration(
-                          color: skin.key == game.selectedSkin
-                              ? const Color(0xffdcebff)
-                              : const Color(0xfff5f8ff),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: skin.key == game.selectedSkin
-                                ? GamePalette.royalBlue
-                                : const Color(0xffd6e3ff),
-                            width: 2,
+  void _showCollection() => _openHomeDialog(
+    () => showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: GameModalCard(
+          title: 'RUNNER SKINS',
+          subtitle: 'Choose your squad color',
+          icon: Icons.workspace_premium_rounded,
+          accentColor: GamePalette.royalBlue,
+          child: StatefulBuilder(
+            builder: (context, update) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final skin in RunningMasterGame.skinColors.entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(18),
+                        onTap: () {
+                          unawaited(game.selectSkin(skin.key));
+                          update(() {});
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 11,
                           ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 30,
-                              height: 30,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Color(0xff000000 | skin.value),
-                                border: Border.all(
-                                  color: Colors.white,
-                                  width: 2,
-                                ),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    color: Color(0x33081a4a),
-                                    blurRadius: 4,
-                                    offset: Offset(0, 2),
+                          decoration: BoxDecoration(
+                            color: skin.key == game.selectedSkin
+                                ? const Color(0xffdcebff)
+                                : const Color(0xfff5f8ff),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(
+                              color: skin.key == game.selectedSkin
+                                  ? GamePalette.royalBlue
+                                  : const Color(0xffd6e3ff),
+                              width: 2,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 30,
+                                height: 30,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Color(0xff000000 | skin.value),
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 2,
                                   ),
-                                ],
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x33081a4a),
+                                      blurRadius: 4,
+                                      offset: Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 12),
-                            Text(
-                              skin.key,
-                              style: const TextStyle(
-                                color: GamePalette.navyText,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
+                              const SizedBox(width: 12),
+                              Text(
+                                skin.key,
+                                style: const TextStyle(
+                                  color: GamePalette.navyText,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                            const Spacer(),
-                            if (skin.key == game.selectedSkin)
-                              const Icon(
-                                Icons.check_circle_rounded,
-                                color: GamePalette.royalBlue,
-                              ),
-                          ],
+                              const Spacer(),
+                              if (skin.key == game.selectedSkin)
+                                const Icon(
+                                  Icons.check_circle_rounded,
+                                  color: GamePalette.royalBlue,
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
+                const SizedBox(height: 8),
+                GameBigButton(
+                  label: 'DONE',
+                  icon: Icons.check_rounded,
+                  variant: GameButtonVariant.blue,
+                  height: 52,
+                  fontSize: 17,
+                  shimmer: false,
+                  onPressed: () => Navigator.pop(context),
                 ),
-              const SizedBox(height: 8),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  void _showKingdom() => _openHomeDialog(
+    () => showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: GameModalCard(
+          title: 'YOUR KINGDOM',
+          subtitle: '${game.level - 1} castles captured',
+          icon: Icons.castle_rounded,
+          accentColor: GamePalette.royalPurple,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                height: 165,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xff13245c), Color(0xff2c458c)],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xffc9dcff), width: 2),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: _castlePreview(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Next conquest: Level ${game.level}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: GamePalette.navyText,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 14),
               GameBigButton(
-                label: 'DONE',
-                icon: Icons.check_rounded,
-                variant: GameButtonVariant.blue,
+                label: 'CONTINUE',
+                icon: Icons.arrow_forward_rounded,
                 height: 52,
                 fontSize: 17,
                 shimmer: false,
@@ -455,216 +517,173 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
         ),
       ),
     ),
-  ));
+  );
 
-  void _showKingdom() => _openHomeDialog(() => showDialog<void>(
-    context: context,
-    builder: (context) => Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      child: GameModalCard(
-        title: 'YOUR KINGDOM',
-        subtitle: '${game.level - 1} castles captured',
-        icon: Icons.castle_rounded,
-        accentColor: GamePalette.royalPurple,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              height: 165,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xff13245c), Color(0xff2c458c)],
-                ),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xffc9dcff), width: 2),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: _castlePreview(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Next conquest: Level ${game.level}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: GamePalette.navyText,
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 14),
-            GameBigButton(
-              label: 'CONTINUE',
-              icon: Icons.arrow_forward_rounded,
-              height: 52,
-              fontSize: 17,
-              shimmer: false,
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
-    ),
-  ));
-
-  void _showReferral() => _openHomeDialog(() => showDialog<void>(
-    context: context,
-    builder: (context) => Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      child: GameModalCard(
-        title: 'INVITE FRIENDS',
-        subtitle: 'Challenge a friend to beat your level in Running Master.',
-        icon: Icons.groups_rounded,
-        accentColor: GamePalette.royalBlue,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            GameBigButton(
-              label: 'COPY INVITATION',
-              icon: Icons.copy_rounded,
-              height: 54,
-              fontSize: 17,
-              shimmer: false,
-              onPressed: () async {
-                await Clipboard.setData(
-                  ClipboardData(
-                    text:
-                        'I reached level ${game.level} in Running Master. Can you beat it?',
-                  ),
-                );
-                if (context.mounted) Navigator.pop(context);
-              },
-            ),
-            const SizedBox(height: 10),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text(
-                'CLOSE',
-                style: TextStyle(
-                  color: GamePalette.navyText,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  ));
-
-  void _showHelp() => _openHomeDialog(() => showDialog<void>(
-    context: context,
-    builder: (context) => Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      child: GameModalCard(
-        title: 'SETTINGS',
-        icon: Icons.settings_rounded,
-        accentColor: GamePalette.royalBlue,
-        child: StatefulBuilder(
-          builder: (context, update) => Column(
+  void _showReferral() => _openHomeDialog(
+    () => showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: GameModalCard(
+          title: 'INVITE FRIENDS',
+          subtitle: 'Challenge a friend to beat your level in Running Master.',
+          icon: Icons.groups_rounded,
+          accentColor: GamePalette.royalBlue,
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: BoxDecoration(
-                  color: const Color(0xfff4f8ff),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: const Color(0xffcfe0ff),
-                    width: 1.5,
-                  ),
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<RunnerGraphics>(
-                    isExpanded: true,
-                    value: game.graphics,
-                    items: [
-                      for (final mode in RunnerGraphics.values)
-                        DropdownMenuItem(
-                          value: mode,
-                          child: Text(
-                            'Graphics: ${mode.name.toUpperCase()}',
-                            style: const TextStyle(
-                              color: GamePalette.navyText,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                    ],
-                    onChanged: (mode) {
-                      if (mode == null) return;
-                      unawaited(game.setGraphics(mode));
-                      update(() {});
-                    },
-                  ),
-                ),
+              GameBigButton(
+                label: 'COPY INVITATION',
+                icon: Icons.copy_rounded,
+                height: 54,
+                fontSize: 17,
+                shimmer: false,
+                onPressed: () async {
+                  await Clipboard.setData(
+                    ClipboardData(
+                      text:
+                          'I reached level ${game.level} in Running Master. Can you beat it?',
+                    ),
+                  );
+                  if (context.mounted) Navigator.pop(context);
+                },
               ),
               const SizedBox(height: 10),
-              ValueListenableBuilder<bool>(
-                valueListenable: RunnerAudioService.instance.soundEnabledListenable,
-                builder: (context, enabled, _) => Material(
-                  color: const Color(0xfff4f8ff),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: const BorderSide(
-                      color: Color(0xffcfe0ff),
-                      width: 1.5,
-                    ),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: SwitchListTile.adaptive(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14),
-                    title: const Text(
-                      'Sound Effects (Pop & Coins)',
-                      style: TextStyle(
-                        color: GamePalette.navyText,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14.5,
-                      ),
-                    ),
-                    value: enabled,
-                    onChanged: (value) {
-                      unawaited(RunnerAudioService.instance.setSoundEnabled(value));
-                      if (value) RunnerAudioService.instance.playButton();
-                    },
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Drag left and right to steer. Choose math gates to grow your army, swarm & pop patrol squads, and conquer the castle.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xff4a6494),
-                  fontSize: 14.5,
-                  height: 1.35,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 16),
-              GameBigButton(
-                label: 'LET’S RUN',
-                icon: Icons.play_arrow_rounded,
-                height: 54,
-                fontSize: 18,
-                shimmer: false,
+              TextButton(
                 onPressed: () => Navigator.pop(context),
+                child: const Text(
+                  'CLOSE',
+                  style: TextStyle(
+                    color: GamePalette.navyText,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
             ],
           ),
         ),
       ),
     ),
-  ));
+  );
+
+  void _showHelp() => _openHomeDialog(
+    () => showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: GameModalCard(
+          title: 'SETTINGS',
+          icon: Icons.settings_rounded,
+          accentColor: GamePalette.royalBlue,
+          child: StatefulBuilder(
+            builder: (context, update) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xfff4f8ff),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: const Color(0xffcfe0ff),
+                      width: 1.5,
+                    ),
+                  ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<RunnerGraphics>(
+                      isExpanded: true,
+                      value: game.graphics,
+                      items: [
+                        for (final mode in RunnerGraphics.values)
+                          DropdownMenuItem(
+                            value: mode,
+                            child: Text(
+                              'Graphics: ${mode.name.toUpperCase()}',
+                              style: const TextStyle(
+                                color: GamePalette.navyText,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                      ],
+                      onChanged: (mode) {
+                        if (mode == null) return;
+                        unawaited(game.setGraphics(mode));
+                        update(() {});
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ValueListenableBuilder<bool>(
+                  valueListenable:
+                      RunnerAudioService.instance.soundEnabledListenable,
+                  builder: (context, enabled, _) => Material(
+                    color: const Color(0xfff4f8ff),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: const BorderSide(
+                        color: Color(0xffcfe0ff),
+                        width: 1.5,
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: SwitchListTile.adaptive(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                      ),
+                      title: const Text(
+                        'Sound Effects (Pop & Coins)',
+                        style: TextStyle(
+                          color: GamePalette.navyText,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14.5,
+                        ),
+                      ),
+                      value: enabled,
+                      onChanged: (value) {
+                        unawaited(
+                          RunnerAudioService.instance.setSoundEnabled(value),
+                        );
+                        if (value) RunnerAudioService.instance.playButton();
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Drag left and right to steer. Choose math gates to grow your army, swarm & pop patrol squads, and conquer the castle.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Color(0xff4a6494),
+                    fontSize: 14.5,
+                    height: 1.35,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                GameBigButton(
+                  label: 'LET’S RUN',
+                  icon: Icons.play_arrow_rounded,
+                  height: 54,
+                  fontSize: 18,
+                  shimmer: false,
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 
   Future<void> _upgrade(bool army) async {
     final ok = await game.buyUpgrade(army: army);
@@ -673,9 +692,7 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
       SnackBar(
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        backgroundColor: ok
-            ? GamePalette.navyText
-            : const Color(0xffb42346),
+        backgroundColor: ok ? GamePalette.navyText : const Color(0xffb42346),
         content: Text(
           ok
               ? (army ? 'Starting army upgraded!' : 'Coin income upgraded!')
@@ -699,21 +716,22 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
       RepaintBoundary(
         child: ValueListenableBuilder<bool>(
           valueListenable: _perf.appForeground,
-          builder: (context, foreground, _) => ValueListenableBuilder<RunnerState>(
-            valueListenable: game.stateListenable,
-            builder: (context, state, _) {
-              final sceneActive =
-                  foreground &&
-                  state != RunnerState.paused &&
-                  state != RunnerState.defeat &&
-                  state != RunnerState.victory;
-              return RunnerSceneView(
-                game: game,
-                onExit: _exitRun,
-                active: sceneActive,
-              );
-            },
-          ),
+          builder: (context, foreground, _) =>
+              ValueListenableBuilder<RunnerState>(
+                valueListenable: game.stateListenable,
+                builder: (context, state, _) {
+                  final sceneActive =
+                      foreground &&
+                      state != RunnerState.paused &&
+                      state != RunnerState.defeat &&
+                      state != RunnerState.victory;
+                  return RunnerFlameView(
+                    game: game,
+                    onExit: _exitRun,
+                    active: sceneActive,
+                  );
+                },
+              ),
         ),
       ),
       ValueListenableBuilder<RunnerState>(
@@ -728,17 +746,16 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
             alignment: Alignment.topCenter,
             child: ValueListenableBuilder<int>(
               valueListenable: game.levelListenable,
+              // Progress is listened to inside the HUD by the track alone,
+              // so per-frame ticks don't rebuild the level/coin/pause row.
               builder: (context, level, _) => ValueListenableBuilder<int>(
                 valueListenable: game.coinsListenable,
-                builder: (context, coins, _) => ValueListenableBuilder<double>(
-                  valueListenable: game.progressListenable,
-                  builder: (context, progress, _) => GameProgressHud(
-                    level: level,
-                    coins: coins,
-                    progress: progress,
-                    onPause: game.pauseRun,
-                    onLevelLongPress: kDebugMode ? _showCalibration : null,
-                  ),
+                builder: (context, coins, _) => GameProgressHud(
+                  level: level,
+                  coins: coins,
+                  progress: game.progressListenable,
+                  onPause: game.pauseRun,
+                  onLevelLongPress: kDebugMode ? _showCalibration : null,
                 ),
               ),
             ),
@@ -761,7 +778,7 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
                       vertical: 11,
                     ),
                     decoration: glossyBoxDecoration(
-                      GamePalette.royalBlue,
+                      WorldTheme.forLevel(game.level).accent,
                       radius: 28,
                       elevation: 4,
                     ),
@@ -971,5 +988,5 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
     });
   }
 
-  Widget _castlePreview() => RunnerScenePortrait(game: game, castle: true);
+  Widget _castlePreview() => RunnerSpritePortrait(game: game, castle: true);
 }

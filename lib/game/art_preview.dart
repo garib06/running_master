@@ -73,7 +73,7 @@ class _ArtPreviewState extends State<ArtPreview>
                 children: [
                   if (surface == 2)
                     Image.asset(
-                      '${RunnerArt.root}${art.backgrounds[0]}',
+                      '${RunnerArt.root}${art.worlds.first.backdrop}',
                       fit: BoxFit.cover,
                     )
                   else

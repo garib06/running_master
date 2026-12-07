@@ -107,7 +107,9 @@ void main() {
           isNotEmpty,
           reason: 'level $id should include patrol enemies between poles',
         );
-        for (final gate in first.events.where((e) => e.kind == LevelEventKind.gate)) {
+        for (final gate in first.events.where(
+          (e) => e.kind == LevelEventKind.gate,
+        )) {
           seenOps.add(gate.label);
           seenOps.add(gate.altLabel!);
           final hasPositive =
@@ -115,11 +117,18 @@ void main() {
               gate.label.startsWith('×') ||
               gate.altLabel!.startsWith('+') ||
               gate.altLabel!.startsWith('×');
-          expect(hasPositive, isTrue, reason: 'level $id gate ${gate.label}/${gate.altLabel}');
+          expect(
+            hasPositive,
+            isTrue,
+            reason: 'level $id gate ${gate.label}/${gate.altLabel}',
+          );
         }
       }
       expect(seenOps.length, greaterThan(15));
-      expect(seenOps.any((l) => l.startsWith('×5') || l.startsWith('×4')), isTrue);
+      expect(
+        seenOps.any((l) => l.startsWith('×5') || l.startsWith('×4')),
+        isTrue,
+      );
       expect(seenOps.any((l) => l.startsWith('÷')), isTrue);
       expect(seenOps.any((l) => l.startsWith('-')), isTrue);
     });

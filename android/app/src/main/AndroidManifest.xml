@@ -7,13 +7,6 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <uses-library android:name="org.apache.http.legacy" android:required="false" />
-        <!-- Flutter Scene renders through Flutter GPU and Impeller. -->
-        <meta-data
-            android:name="io.flutter.embedding.android.EnableImpeller"
-            android:value="true" />
-        <meta-data
-            android:name="io.flutter.embedding.android.EnableFlutterGPU"
-            android:value="true" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

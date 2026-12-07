@@ -3,24 +3,20 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_scene/scene.dart';
-
-import '../scene/runner_geometry.dart';
 
 /// Device-aware frame pacing, memory-pressure cleanup, and runtime performance
 /// diagnostics without altering visual quality settings.
 class RunnerPerformanceManager {
   RunnerPerformanceManager._();
 
-  static final RunnerPerformanceManager instance =
-      RunnerPerformanceManager._();
+  static final RunnerPerformanceManager instance = RunnerPerformanceManager._();
 
-  /// Target frame rate cap fed to [SceneView.maxFrameRate].
+  /// Target frame rate cap for frame-pacing diagnostics.
   ///
   /// Starts at 60 FPS and steps down cleanly to an integer divisor (30 FPS)
   /// only if the device sustains severe frame overruns across multiple
   /// measurement windows, preventing uneven frame pacing and thermal throttling
-  /// without changing visual quality, shadows, shaders, or crowd counts.
+  /// without changing visual quality or crowd counts.
   final ValueNotifier<double> targetFrameRate = ValueNotifier<double>(60.0);
 
   /// Whether the host application is actively resumed in the foreground.
@@ -78,7 +74,6 @@ class RunnerPerformanceManager {
 
   void handleMemoryPressure() {
     _memoryPressureCount++;
-    RunnerResourceCache.trimTransientCaches();
     PaintingBinding.instance.imageCache.clearLiveImages();
   }
 
@@ -116,13 +111,13 @@ class RunnerPerformanceManager {
         if (slowRatio >= 0.65) {
           _consecutiveSlowWindows++;
           _consecutiveFastWindows = 0;
-          if (_consecutiveSlowWindows >= 2 && targetFrameRate.value > 30.0) {
+          if (_consecutiveSlowWindows >= 3 && targetFrameRate.value > 30.0) {
             targetFrameRate.value = 30.0;
           }
         } else if (fastRatio >= 0.85) {
           _consecutiveFastWindows++;
           _consecutiveSlowWindows = 0;
-          if (_consecutiveFastWindows >= 4 && targetFrameRate.value < 60.0) {
+          if (_consecutiveFastWindows >= 2 && targetFrameRate.value < 60.0) {
             targetFrameRate.value = 60.0;
           }
         } else {
@@ -136,15 +131,14 @@ class RunnerPerformanceManager {
     }
   }
 
-  /// Queries runtime device / Flutter Scene GPU readiness safely across OEMs.
+  /// Queries runtime device compatibility safely across OEMs.
   static Future<RunnerDeviceCompatibility> probeCompatibility() async {
-    final ready = Scene.isReadyToRender;
     final operatingSystem = Platform.operatingSystem;
     final processors = Platform.numberOfProcessors;
     return RunnerDeviceCompatibility(
       operatingSystem: operatingSystem,
       processorCount: processors,
-      sceneReady: ready,
+      sceneReady: true,
     );
   }
 }

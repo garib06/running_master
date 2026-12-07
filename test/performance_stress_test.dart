@@ -2,10 +2,11 @@ import 'dart:ui' show FrameTiming;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:running_master/game/flame/runner_flame_view.dart';
 import 'package:running_master/game/levels/level_definition.dart';
 import 'package:running_master/game/performance/performance_manager.dart';
 import 'package:running_master/game/running_master_game.dart';
-import 'package:running_master/game/scene/runner_geometry.dart';
+import 'package:running_master/game/ui/game_widgets.dart';
 import 'package:running_master/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -69,7 +70,11 @@ void main() {
       game.steer(-120, 390);
       final dt = 1.0 / fps;
       final totalTicks = fps * 50;
-      for (var i = 0; i < totalTicks && game.state == RunnerState.running; i++) {
+      for (
+        var i = 0;
+        i < totalTicks && game.state == RunnerState.running;
+        i++
+      ) {
         game.update(dt);
       }
       final snapshot = (
@@ -89,6 +94,98 @@ void main() {
       expect(result, base60, reason: 'Mismatch at $fps FPS');
     }
   });
+
+  test('contact-edge engagements fire at identical progress at 30, 60, 90, 120 FPS', () async {
+    Future<List<String>> engagementsAt(int fps, int level) async {
+      SharedPreferences.setMockInitialValues({
+        'running_master.level': level,
+        'running_master.army': 4,
+      });
+      final game = RunningMasterGame();
+      await game.loadProgress();
+      game.startRun(autoStart: true);
+      game.steer(40, 390);
+      final log = <String>[];
+      LevelEvent? last;
+      final dt = 1.0 / fps;
+      for (var i = 0; i < fps * 50 && game.state == RunnerState.running; i++) {
+        game.update(dt);
+        final opp = game.opponent;
+        if (opp != null && !identical(opp, last)) {
+          log.add(
+            '${opp.kind.name}@${opp.at}:${game.progress.toStringAsFixed(9)}:${game.crowdCount}',
+          );
+        }
+        last = opp;
+      }
+      log.add('${game.state.name}:${game.crowdCount}:${game.coins}');
+      game.dispose();
+      return log;
+    }
+
+    for (final level in [3, 5]) {
+      final base = await engagementsAt(60, level);
+      expect(base.length, greaterThan(1));
+      for (final fps in [30, 90, 120]) {
+        expect(
+          await engagementsAt(fps, level),
+          base,
+          reason: 'Level $level mismatch at $fps FPS',
+        );
+      }
+    }
+  });
+
+  testWidgets(
+    'Home -> Skins -> Play -> Pause -> Resume -> Home -> Play again stays stable',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(const RunningMasterApp());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 80));
+
+      await tester.tap(find.text('SKINS'));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Gold'));
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tap(find.text('DONE'));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      final RunningMasterGame game = tester
+          .widget<RunnerSpritePortrait>(find.byType(RunnerSpritePortrait))
+          .game;
+      expect(game.selectedSkin, 'Gold');
+
+      for (var round = 0; round < 2; round++) {
+        await tester.tap(find.textContaining('PLAY LEVEL'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(game.state, RunnerState.running);
+
+        await tester.tap(find.byType(GamePauseButton));
+        await tester.pump();
+        expect(find.text('PAUSED'), findsOneWidget);
+        await tester.tap(find.text('RESUME'));
+        await tester.pump(const Duration(milliseconds: 80));
+        expect(game.state, RunnerState.running);
+
+        await tester.tap(find.byType(GamePauseButton));
+        await tester.pump();
+        await tester.tap(find.text('HOME'));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(game.state, RunnerState.home);
+        expect(game.opponent, isNull);
+        expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   test('20 consecutive level restarts and pause/background interruptions remain clean and bounded', () async {
     final game = RunningMasterGame();
@@ -151,15 +248,28 @@ void main() {
 
     expect(mgr.targetFrameRate.value, 60.0);
 
-    // 2 consecutive slow windows of 120 frames at 28ms trigger 30 FPS divisor.
+    // A one-off pair of slow windows no longer locks the game at 30 FPS...
     mgr.onAppLifecycleChanged(true);
     mgr.setSamplingActive(true);
-    mgr.recordFrameTimingsForTest(List<FrameTiming>.filled(240, fakeTiming(28000)));
+    mgr.recordFrameTimingsForTest(
+      List<FrameTiming>.filled(240, fakeTiming(28000)),
+    );
+    expect(mgr.targetFrameRate.value, 60.0);
+    // ...3 consecutive slow windows of 120 frames at 28ms do.
+    mgr.recordFrameTimingsForTest(
+      List<FrameTiming>.filled(120, fakeTiming(28000)),
+    );
     expect(mgr.targetFrameRate.value, 30.0);
     expect(mgr.isReducedDivisor, isTrue);
 
-    // 4 consecutive fast windows of 120 frames at 8ms recover cleanly to 60 FPS.
-    mgr.recordFrameTimingsForTest(List<FrameTiming>.filled(480, fakeTiming(8000)));
+    // 2 consecutive fast windows of 120 frames at 8ms recover to 60 FPS.
+    mgr.recordFrameTimingsForTest(
+      List<FrameTiming>.filled(120, fakeTiming(8000)),
+    );
+    expect(mgr.targetFrameRate.value, 30.0);
+    mgr.recordFrameTimingsForTest(
+      List<FrameTiming>.filled(120, fakeTiming(8000)),
+    );
     expect(mgr.targetFrameRate.value, 60.0);
     expect(mgr.isReducedDivisor, isFalse);
 
@@ -167,7 +277,6 @@ void main() {
     expect(mgr.appForeground.value, isFalse);
     mgr.handleMemoryPressure();
     expect(mgr.memoryPressureCount, greaterThan(0));
-    RunnerResourceCache.trimTransientCaches();
     mgr.onAppLifecycleChanged(true);
     expect(mgr.appForeground.value, isTrue);
   });
@@ -200,57 +309,88 @@ void main() {
     expect(game.state, RunnerState.victory);
   });
 
-  testWidgets('Home screen fits single non-scrolling viewport across device sizes without overflow', (tester) async {
-    const viewports = [
-      Size(320, 568),
-      Size(360, 640),
-      Size(390, 844),
-      Size(412, 915),
-      Size(768, 1024),
-    ];
+  testWidgets(
+    'Home screen fits single non-scrolling viewport across device sizes without overflow',
+    (tester) async {
+      const viewports = [
+        Size(320, 568),
+        Size(360, 640),
+        Size(390, 844),
+        Size(412, 915),
+        Size(768, 1024),
+      ];
 
-    for (final size in viewports) {
-      tester.view.physicalSize = size;
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
+      for (final size in viewports) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
-      await tester.pumpWidget(
-        MediaQuery(
-          data: MediaQueryData(
-            size: size,
-            textScaler: const TextScaler.linear(1.15),
+        await tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(
+              size: size,
+              textScaler: const TextScaler.linear(1.15),
+            ),
+            child: const RunningMasterApp(),
           ),
-          child: const RunningMasterApp(),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
 
-      expect(tester.takeException(), isNull, reason: 'Overflow on $size');
-      expect(find.byType(Scrollable), findsNothing, reason: 'Home scrolled on $size');
+        expect(tester.takeException(), isNull, reason: 'Overflow on $size');
+        expect(
+          find.byType(Scrollable),
+          findsNothing,
+          reason: 'Home scrolled on $size',
+        );
 
-      expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
-      expect(find.text('ARMY'), findsOneWidget);
-      expect(find.text('INCOME'), findsOneWidget);
-      expect(find.text('SKINS'), findsOneWidget);
-      expect(find.text('KINGDOM'), findsOneWidget);
-      expect(find.text('REFERRAL'), findsOneWidget);
+        expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
+        expect(find.text('ARMY'), findsOneWidget);
+        expect(find.text('INCOME'), findsOneWidget);
+        expect(find.text('SKINS'), findsOneWidget);
+        expect(find.text('KINGDOM'), findsOneWidget);
+        expect(find.text('REFERRAL'), findsOneWidget);
 
-      // Verify all Home UI bounds fit comfortably inside the physical viewport.
-      for (final label in ['ARMY', 'INCOME', 'SKINS', 'KINGDOM', 'REFERRAL']) {
-        final rect = tester.getRect(find.text(label));
-        expect(rect.top, greaterThanOrEqualTo(0), reason: '$label clipped top on $size');
-        expect(rect.bottom, lessThanOrEqualTo(size.height), reason: '$label clipped bottom on $size');
-        expect(rect.left, greaterThanOrEqualTo(0), reason: '$label clipped left on $size');
-        expect(rect.right, lessThanOrEqualTo(size.width), reason: '$label clipped right on $size');
+        // Verify all Home UI bounds fit comfortably inside the physical viewport.
+        for (final label in [
+          'ARMY',
+          'INCOME',
+          'SKINS',
+          'KINGDOM',
+          'REFERRAL',
+        ]) {
+          final rect = tester.getRect(find.text(label));
+          expect(
+            rect.top,
+            greaterThanOrEqualTo(0),
+            reason: '$label clipped top on $size',
+          );
+          expect(
+            rect.bottom,
+            lessThanOrEqualTo(size.height),
+            reason: '$label clipped bottom on $size',
+          );
+          expect(
+            rect.left,
+            greaterThanOrEqualTo(0),
+            reason: '$label clipped left on $size',
+          );
+          expect(
+            rect.right,
+            lessThanOrEqualTo(size.width),
+            reason: '$label clipped right on $size',
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
-  testWidgets('Settings dialog exposes SFX toggle without overflow', (tester) async {
+  testWidgets('Settings dialog exposes SFX toggle without overflow', (
+    tester,
+  ) async {
     const size = Size(390, 844);
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;

@@ -39,8 +39,8 @@ dependencies:
   flame_audio: ^2.12.2
   secmtp_sdk: 1.0.18
   play_install_referrer: ^0.6.0
-  flutter_scene: ^0.24.6
   vector_math: ^2.4.3
+  flutter_soloud: ^5.5.2
 
 dev_dependencies:
   flutter_test:
@@ -77,7 +77,14 @@ flutter:
     - assets/images/characters/
     - assets/audio/sfx/
     - assets/generated/atlases/
-    - assets/generated/backgrounds/
+    - assets/generated/worlds/city/
+    - assets/generated/worlds/snow/
+    - assets/generated/worlds/desert/
+    - assets/generated/worlds/tropical/
+    - assets/generated/worlds/sky/
+    - assets/generated/worlds/royal/
+    - assets/generated/worlds/neon/
+    - assets/generated/worlds/lava/
     - assets/generated/metadata/
 
   # To add assets to your application, add an assets section, like this:

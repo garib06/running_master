@@ -1,11 +1,14 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio/runner_audio_service.dart';
+import 'crowd_formation.dart';
 import 'levels/level_definition.dart';
 import 'runner_art.dart';
+import 'world_theme.dart';
 
 enum RunnerGraphics { automatic, low, medium, high }
 
@@ -40,6 +43,13 @@ class RunningMasterGame {
     RunnerState.home,
   );
   final ValueNotifier<int> coinsListenable = ValueNotifier<int>(0);
+
+  /// Resolution of [progressListenable]: progress is published in
+  /// 1/[progressSteps] increments so the HUD isn't notified every frame.
+  static const int progressSteps = 240;
+
+  /// Run progress for the HUD, rounded to 1/[progressSteps]. Use [progress]
+  /// for exact gameplay values.
   final ValueNotifier<double> progressListenable = ValueNotifier<double>(0);
   final ValueNotifier<int> levelListenable = ValueNotifier<int>(1);
   RunnerState state = RunnerState.home;
@@ -67,6 +77,7 @@ class RunningMasterGame {
   Future<void> selectSkin(String name) async {
     if (!skinColors.containsKey(name)) return;
     selectedSkin = name;
+    ui.refresh();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('running_master.selected_skin', name);
   }
@@ -85,10 +96,26 @@ class RunningMasterGame {
   bool _completionRecorded = false;
   bool _captureCuePlayed = false;
   LevelDefinition? _definition;
-  int? _battleLoss;
+  // 1-for-1 combat: each kill removes one runner and one enemy together.
+  int _combatKills = 0;
+  int _killsDone = 0;
+  int _enemyStart = 0;
+  int _crowdAtEngage = 0;
+  double _killStart = 0;
+  double _killSpan = 1;
   int crowdChangeSerial = 0;
   int crowdChangeDelta = 0;
   double crowdChangeTime = 0;
+
+  /// Per-event resolution: `NaN` while pending, otherwise the progress at
+  /// which the event was applied, collected, passed, or engaged.
+  List<double> _resolvedAt = const [];
+  List<bool> _engaged = const [];
+
+  /// Pickup / impact cues consumed by the renderer for juice effects.
+  int pickupSerial = 0;
+  int lastPickupIndex = -1;
+  int hazardHitSerial = 0;
 
   void _recordCrowdChange(int previous) {
     if (previous == crowdCount) return;
@@ -116,11 +143,46 @@ class RunningMasterGame {
   }
 
   double get trackLength => definition.duration * worldSpeed;
+
+  /// Depth of the crowd's leading row relative to the logical crowd position.
+  double get crowdLeadDepth =>
+      CrowdFormation.playerLeadDepth(crowdCount, spacing: spacingScale);
+
+  bool isEventResolved(int index) =>
+      index < _resolvedAt.length && !_resolvedAt[index].isNaN;
+
+  double eventResolvedProgress(int index) =>
+      index < _resolvedAt.length ? _resolvedAt[index] : double.nan;
+
+  /// True when the crowd actually interacted with the event: crossed the gate,
+  /// collected the pickup, hit the hazard, or fought the squad. Missed
+  /// pickups and side-passed patrols stay `false` and remain on the road.
+  bool wasEventEngaged(int index) => index < _engaged.length && _engaged[index];
+
+  void _resetEventState() {
+    final count = definition.events.length;
+    _resolvedAt = List<double>.filled(count, double.nan);
+    _engaged = List<bool>.filled(count, false);
+  }
+
+  void _resolve(int index, {bool engaged = false}) {
+    _resolvedAt[index] = progress;
+    _engaged[index] = engaged;
+  }
+
   double get crowdX => _lane * laneWidth;
   LevelEvent? get opponent => _opponent;
   int get encounterIndex => _encounterIndex;
   double get animationTime => _visualElapsed;
   double get combatTime => _combatVisualTime;
+
+  /// Enemies still standing in the current fight (live tick-down).
+  int get opponentRemaining =>
+      _opponent == null ? 0 : math.max(0, _enemyStart - _killsDone);
+
+  /// Runner/enemy pairs traded so far in the current fight, and in total.
+  int get combatKillsDone => _killsDone;
+  int get combatKillsTotal => _combatKills;
   double get combatDuration => _combatVisualTime + math.max(0, _combatTimer);
   double get combatProgress {
     final total = combatDuration;
@@ -134,8 +196,14 @@ class RunningMasterGame {
   double get gateEffect => _gateEffect;
   double get countPulse => _countPulse;
   int runSerial = 0;
-  int themeIndex = 0;
-  final _themeRandom = math.Random();
+
+  /// World (backdrop, road, scenery) of the current level: a new world each
+  /// level, the same world when a level is retried.
+  int get worldIndex => WorldTheme.indexForLevel(level);
+  WorldTheme get world => WorldTheme.forLevel(level);
+
+  /// Kept for telemetry logs.
+  int get themeIndex => worldIndex;
 
   bool _disposed = false;
 
@@ -143,8 +211,11 @@ class RunningMasterGame {
     if (_disposed) return;
     if (stateListenable.value != state) stateListenable.value = state;
     if (coinsListenable.value != coins) coinsListenable.value = coins;
-    if (progressListenable.value != progress) {
-      progressListenable.value = progress;
+    // The HUD only needs ~1/240 resolution; publishing the raw value would
+    // notify listeners (and repaint the progress bar) every frame.
+    final published = (progress * progressSteps).round() / progressSteps;
+    if (progressListenable.value != published) {
+      progressListenable.value = published;
     }
     if (levelListenable.value != level) levelListenable.value = level;
   }
@@ -152,6 +223,7 @@ class RunningMasterGame {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
+    art.images.clearCache();
     ui.dispose();
     stateListenable.dispose();
     coinsListenable.dispose();
@@ -203,7 +275,9 @@ class RunningMasterGame {
 
   void startRun({bool autoStart = false}) {
     runSerial++;
-    themeIndex = (themeIndex + 1 + _themeRandom.nextInt(3)) % 4;
+    // Load this level's world and warm up the next one.
+    unawaited(art.loadWorld(worldIndex));
+    unawaited(art.loadWorld(WorldTheme.indexForLevel(level + 1)));
     _accumulator = 0;
     _definition ??= LevelGenerator.create(level);
     crowdCount = 10 + armyUpgrade * 2;
@@ -219,6 +293,8 @@ class RunningMasterGame {
     _countPulse = 0;
     _combatTimer = 0;
     _encounterIndex = 0;
+    _resetEventState();
+    _resetCombat();
     _completionRecorded = false;
     progress = 0;
     lastReward = 0;
@@ -249,6 +325,11 @@ class RunningMasterGame {
 
   void goHome() {
     _accumulator = 0;
+    // Leaving mid-fight drops the encounter so nothing resumes half-resolved.
+    _opponent = null;
+    _combatTimer = 0;
+    _combatVisualTime = 0;
+    _resetCombat();
     state = RunnerState.home;
     _syncListenables();
     ui.refresh();
@@ -329,12 +410,25 @@ class RunningMasterGame {
     if (_combatTimer > 0) {
       _combatTimer -= step;
       _combatVisualTime += step;
+      _tradeKills(
+        _combatTimer <= 0
+            ? _combatKills
+            : (_combatKills *
+                      ((_combatVisualTime - _killStart) / _killSpan).clamp(
+                        0.0,
+                        1.0,
+                      ))
+                  .floor(),
+      );
+      if (crowdCount <= 0 && _combatTimer > .35) {
+        // Last runner fell: hold a short beat on the clash, then end.
+        _combatTimer = .35;
+      }
       if (_combatTimer <= 0) {
-        final previous = crowdCount;
-        crowdCount = math.max(0, crowdCount - (_battleLoss ?? 0));
-        _recordCrowdChange(previous);
-        _battleLoss = null;
+        _recordCrowdChange(_crowdAtEngage);
         _opponent = null;
+        _combatKills = 0;
+        _killsDone = 0;
         if (crowdCount <= 0) {
           _finish(false);
           return;
@@ -351,12 +445,45 @@ class RunningMasterGame {
 
   void _applyEvents() {
     final events = _definition!.events;
-    while (_encounterIndex < events.length &&
-        events[_encounterIndex].at <= progress) {
-      final event = events[_encounterIndex++];
-      if (event.kind != LevelEventKind.gate &&
-          event.kind != LevelEventKind.enemy &&
-          event.kind != LevelEventKind.boss &&
+    if (_resolvedAt.length != events.length) _resetEventState();
+    final spacing = spacingScale;
+    // Every event is reached by the crowd's *leading* row, not its rear: gates,
+    // pickups and hazards apply when the front runners touch them, and squads
+    // engage the instant the two front edges meet.
+    final lead = CrowdFormation.playerLeadDepth(crowdCount, spacing: spacing);
+    final scanLimit =
+        progress + lead + CrowdFormation.maxEnemyInset(spacing: spacing);
+    for (var i = _encounterIndex; i < events.length; i++) {
+      if (_opponent != null || state != RunnerState.running) break;
+      if (!_resolvedAt[i].isNaN) continue;
+      final event = events[i];
+      if (event.at > scanLimit) break;
+
+      if (CrowdFormation.isCombat(event.kind)) {
+        final contactAt =
+            event.at -
+            CrowdFormation.contactLead(crowdCount, event, spacing: spacing);
+        if (progress < contactAt) continue;
+        if (event.kind == LevelEventKind.patrol &&
+            !CrowdFormation.patrolOverlaps(
+              _lane,
+              crowdCount,
+              event,
+              spacing: spacing,
+            )) {
+          // Side-by-side pass: the patrol stays engageable (steering into it
+          // still triggers a clash) until the crowd's rear clears its back row.
+          if (progress >= event.at - CrowdFormation.rearDepth) _resolve(i);
+          continue;
+        }
+        _resolve(i, engaged: true);
+        _engage(event);
+        break;
+      }
+
+      if (progress < event.at - lead) continue;
+      final missed =
+          event.kind != LevelEventKind.gate &&
           event.lane != null &&
           (event.lane! - _lane).abs() * laneWidth >
               (event.kind == LevelEventKind.hazard
@@ -365,11 +492,9 @@ class RunningMasterGame {
                                 .cos(_visualElapsed * obstacleAngularVelocity)
                                 .abs() +
                         .42
-                  : event.kind == LevelEventKind.patrol
-                  ? 1.38
-                  : .90)) {
-        continue;
-      }
+                  : .90);
+      _resolve(i, engaged: !missed);
+      if (missed) continue;
       switch (event.kind) {
         case LevelEventKind.gate:
           final previous = crowdCount;
@@ -385,48 +510,93 @@ class RunningMasterGame {
           }
           break;
         case LevelEventKind.hazard:
+          // Only the runners the obstacle actually sweeps through fall.
           final previous = crowdCount;
-          crowdCount = math.max(1, crowdCount - math.max(1, crowdCount ~/ 8));
-          _recordCrowdChange(previous);
-          break;
-        case LevelEventKind.patrol:
-          _opponent = event;
-          _combatVisualTime = 0;
-          _battleLoss = math.min(
-            math.max(0, crowdCount - 1),
-            math.max(1, event.value ~/ 2),
+          final reach =
+              (obstacleHalfWidth *
+                      math.cos(_visualElapsed * obstacleAngularVelocity).abs() +
+                  .25) /
+              laneWidth;
+          final loss = CrowdFormation.hazardLoss(
+            crowdCount,
+            _lane,
+            event.lane ?? 0.0,
+            reach,
+            spacing: spacing,
           );
-          _combatTimer = .72 + math.min(.48, event.value * .05);
+          crowdCount = math.max(0, crowdCount - math.max(1, loss));
+          _recordCrowdChange(previous);
+          hazardHitSerial++;
+          if (crowdCount == 0) {
+            _finish(false);
+            return;
+          }
           break;
         case LevelEventKind.coins:
           final amount = event.value * (1 + incomeUpgrade);
           coins += amount;
+          pickupSerial++;
+          lastPickupIndex = i;
           RunnerAudioService.instance.playCoin();
           break;
         case LevelEventKind.diamonds:
           diamonds += event.value;
+          pickupSerial++;
+          lastPickupIndex = i;
           RunnerAudioService.instance.playCoin();
           break;
+        case LevelEventKind.patrol:
         case LevelEventKind.enemy:
-          _opponent = event;
-          _combatVisualTime = 0;
-          _battleLoss = math.min(
-            math.max(0, crowdCount - castleCaptureRequirement),
-            event.value,
-          );
-          _combatTimer = 1.5 + math.min(3.0, event.value / 20);
-          break;
         case LevelEventKind.boss:
-          _opponent = event;
-          _combatVisualTime = 0;
-          _battleLoss = math.min(
-            math.max(0, crowdCount - castleCaptureRequirement),
-            (event.value * 1.15).ceil(),
-          );
-          _combatTimer = 2.4 + math.min(3.0, event.value / 30);
           break;
       }
     }
+    while (_encounterIndex < events.length &&
+        !_resolvedAt[_encounterIndex].isNaN) {
+      _encounterIndex++;
+    }
+  }
+
+  void _resetCombat() {
+    _combatKills = 0;
+    _killsDone = 0;
+    _enemyStart = 0;
+    _crowdAtEngage = 0;
+  }
+
+  /// Advances the fight to [due] traded pairs: one runner and one enemy fall
+  /// per pair, so both counters tick down together.
+  void _tradeKills(int due) {
+    final target = math.min(due, _combatKills);
+    if (target <= _killsDone) return;
+    final delta = target - _killsDone;
+    _killsDone = target;
+    crowdCount = math.max(0, crowdCount - delta);
+  }
+
+  /// 1-for-1 combat: the crowd and the squad cancel out unit for unit. If
+  /// the squad is at least as large as the crowd, the crowd is wiped out.
+  void _engage(LevelEvent event) {
+    _opponent = event;
+    _combatVisualTime = 0;
+    _enemyStart = event.value;
+    _crowdAtEngage = crowdCount;
+    _combatKills = math.min(crowdCount, event.value);
+    _killsDone = 0;
+    // Closing beat before the first pair clashes, then a steady trade rate
+    // (big fights trade faster per pair so they never drag).
+    _killStart = .18;
+    final perKill = switch (event.kind) {
+      LevelEventKind.boss => .055,
+      LevelEventKind.patrol => .07,
+      _ => .04,
+    };
+    final maxSpan = event.kind == LevelEventKind.boss ? 3.0 : 2.4;
+    _killSpan = (math.sqrt(_combatKills.toDouble()) * perKill * 4).clamp(
+      .25,
+      maxSpan,
+    );
+    _combatTimer = _killStart + _killSpan + .32;
   }
 
   void _finish(bool won) async {

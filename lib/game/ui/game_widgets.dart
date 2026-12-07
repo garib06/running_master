@@ -1,7 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart'
+    show ValueListenable, visibleForTesting;
 import 'package:material_ui/material_ui.dart';
+
+import '../world_theme.dart';
 
 /// Shared color palette for Running Master's glossy blue/gold/purple UI.
 class GamePalette {
@@ -137,7 +141,12 @@ class _CoinPainter extends CustomPainter {
     );
   }
 
-  void _drawStar(Canvas canvas, Offset center, double outerRadius, Paint paint) {
+  void _drawStar(
+    Canvas canvas,
+    Offset center,
+    double outerRadius,
+    Paint paint,
+  ) {
     final innerRadius = outerRadius * .46;
     final path = Path();
     for (var i = 0; i < 10; i++) {
@@ -161,6 +170,29 @@ class _CoinPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
+/// Decoration for in-game HUD chips: a solid, darker copy of the chip offset
+/// downwards instead of a blurred [BoxShadow]. A zero-blur shadow is drawn as
+/// a plain rounded rect, so the HUD stays cheap to raster while the game runs.
+/// Home and menu widgets keep their soft glossy shadows.
+BoxDecoration _hudChipDecoration(
+  Color shadowColor, {
+  required Gradient gradient,
+  required Color borderColor,
+  BoxShape shape = BoxShape.rectangle,
+  double radius = 24,
+  double depth = 3,
+}) {
+  return BoxDecoration(
+    shape: shape,
+    gradient: gradient,
+    borderRadius: shape == BoxShape.circle
+        ? null
+        : BorderRadius.circular(radius),
+    border: Border.all(color: borderColor, width: 2),
+    boxShadow: [BoxShadow(color: shadowColor, offset: Offset(0, depth))],
+  );
+}
+
 /// Top-left glossy white `LEVEL X` pill badge.
 class GameLevelPill extends StatelessWidget {
   const GameLevelPill({super.key, required this.level});
@@ -169,37 +201,73 @@ class GameLevelPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final world = WorldTheme.forLevel(level);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.fromLTRB(6, 5, 16, 5),
+      decoration: _hudChipDecoration(
+        Color.lerp(world.accent, const Color(0xff122668), .45)!,
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xffffffff), Color(0xffeaf2ff)],
+          colors: [Color(0xffffffff), Color(0xffe6eeff)],
         ),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x55122668),
-            offset: Offset(0, 4),
-            blurRadius: 8,
+        borderColor: Colors.white,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(world.accent, Colors.white, .2)!,
+                  Color.lerp(world.accent, Colors.black, .2)!,
+                ],
+              ),
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              '${WorldTheme.indexForLevel(level) + 1}',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
           ),
-          BoxShadow(
-            color: Color(0x664c9dff),
-            spreadRadius: 1,
-            blurRadius: 10,
+          const SizedBox(width: 8),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                world.name.toUpperCase(),
+                style: TextStyle(
+                  color: Color.lerp(world.accent, GamePalette.navyText, .35),
+                  fontSize: 9.5,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: .9,
+                  height: 1.1,
+                ),
+              ),
+              Text(
+                'LEVEL $level',
+                style: const TextStyle(
+                  color: GamePalette.navyText,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: .4,
+                  height: 1.1,
+                ),
+              ),
+            ],
           ),
         ],
-      ),
-      child: Text(
-        'LEVEL $level',
-        style: const TextStyle(
-          color: GamePalette.navyText,
-          fontSize: 17,
-          fontWeight: FontWeight.w900,
-          letterSpacing: .4,
-        ),
       ),
     );
   }
@@ -217,6 +285,7 @@ class GameCoinPill extends StatelessWidget {
     this.iconSize = 26,
     this.horizontalPadding = 10,
     this.onTap,
+    this.hud = false,
   });
 
   final int amount;
@@ -228,50 +297,57 @@ class GameCoinPill extends StatelessWidget {
   final double horizontalPadding;
   final VoidCallback? onTap;
 
+  /// In-game HUD style: solid offset shadow instead of blurred glows, so the
+  /// pill is cheap to raster over the running scene.
+  final bool hud;
+
   @override
   Widget build(BuildContext context) {
+    final gradient = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: affordable
+          ? const [
+              Color(0xfffffa9e),
+              GamePalette.goldBright,
+              GamePalette.goldMid,
+              GamePalette.goldDeep,
+            ]
+          : const [Color(0xffe2d6aa), Color(0xffcbb77c), Color(0xffb49b5d)],
+      stops: affordable ? const [0, .18, .55, 1] : const [0, .5, 1],
+    );
+    final borderColor = affordable
+        ? const Color(0xfffff7be)
+        : const Color(0xffdfd2a8);
     final pill = Container(
       height: height,
       padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: 6),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: affordable
-              ? const [
-                  Color(0xfffffa9e),
-                  GamePalette.goldBright,
-                  GamePalette.goldMid,
-                  GamePalette.goldDeep,
-                ]
-              : const [
-                  Color(0xffe2d6aa),
-                  Color(0xffcbb77c),
-                  Color(0xffb49b5d),
-                ],
-          stops: affordable ? const [0, .18, .55, 1] : const [0, .5, 1],
-        ),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: affordable ? const Color(0xfffff7be) : const Color(0xffdfd2a8),
-          width: 2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: affordable
-                ? const Color(0x666a3c00)
-                : const Color(0x442a2240),
-            offset: const Offset(0, 3.5),
-            blurRadius: 5,
-          ),
-          if (affordable)
-            const BoxShadow(
-              color: Color(0x44ffd94a),
-              blurRadius: 10,
-              spreadRadius: .5,
+      decoration: hud
+          ? _hudChipDecoration(
+              affordable ? GamePalette.goldLip : const Color(0xff8a7a52),
+              gradient: gradient,
+              borderColor: borderColor,
+            )
+          : BoxDecoration(
+              gradient: gradient,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: borderColor, width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: affordable
+                      ? const Color(0x666a3c00)
+                      : const Color(0x442a2240),
+                  offset: const Offset(0, 3.5),
+                  blurRadius: 5,
+                ),
+                if (affordable)
+                  const BoxShadow(
+                    color: Color(0x44ffd94a),
+                    blurRadius: 10,
+                    spreadRadius: .5,
+                  ),
+              ],
             ),
-        ],
-      ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Row(
@@ -349,30 +425,20 @@ class GamePauseButton extends StatelessWidget {
         child: Container(
           width: 42,
           height: 42,
-          decoration: BoxDecoration(
+          decoration: _hudChipDecoration(
+            const Color(0xff8b9cc8),
             shape: BoxShape.circle,
             gradient: const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [Color(0xffffffff), Color(0xffdfeaff)],
             ),
-            border: Border.all(color: Colors.white, width: 2),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x55122668),
-                offset: Offset(0, 4),
-                blurRadius: 8,
-              ),
-            ],
+            borderColor: Colors.white,
           ),
           child: const Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                _PauseBar(),
-                SizedBox(width: 4),
-                _PauseBar(),
-              ],
+              children: [_PauseBar(), SizedBox(width: 4), _PauseBar()],
             ),
           ),
         ),
@@ -395,7 +461,11 @@ class _PauseBar extends StatelessWidget {
   );
 }
 
-/// Gameplay top HUD bar with level pill, coins, pause, and green progress track.
+/// Gameplay top HUD: level pill, coins and pause on top, progress track below.
+///
+/// Only the progress track listens to [progress], and the top row and the
+/// track each sit in their own [RepaintBoundary], so a progress tick neither
+/// rebuilds nor re-rasters the chips.
 class GameProgressHud extends StatelessWidget {
   const GameProgressHud({
     super.key,
@@ -408,12 +478,13 @@ class GameProgressHud extends StatelessWidget {
 
   final int level;
   final int coins;
-  final double progress;
+  final ValueListenable<double> progress;
   final VoidCallback onPause;
   final VoidCallback? onLevelLongPress;
 
   @override
   Widget build(BuildContext context) {
+    final world = WorldTheme.forLevel(level);
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -421,92 +492,243 @@ class GameProgressHud extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              children: [
-                GestureDetector(
-                  onLongPress: onLevelLongPress,
-                  child: GameLevelPill(level: level),
-                ),
-                const Spacer(),
-                GameCoinPill(amount: coins),
-                const SizedBox(width: 8),
-                GamePauseButton(onPressed: onPause),
-              ],
+            RepaintBoundary(
+              child: GameHudTopRow(
+                level: level,
+                coins: coins,
+                onPause: onPause,
+                onLevelLongPress: onLevelLongPress,
+              ),
             ),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    height: 15,
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: const Color(0xff0d2357),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.white, width: 2),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x5508194a),
-                          offset: Offset(0, 3),
-                          blurRadius: 6,
-                        ),
-                      ],
-                    ),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final clamped = progress.clamp(0.0, 1.0);
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 90),
-                            width: math.max(
-                              clamped > 0 ? 10.0 : 0.0,
-                              constraints.maxWidth * clamped,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(7),
-                              gradient: const LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  Color(0xffc9ff6b),
-                                  GamePalette.limeStart,
-                                  GamePalette.limeEnd,
-                                ],
-                              ),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x887cff14),
-                                  blurRadius: 6,
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 7),
-                const Icon(
-                  Icons.sports_score_rounded,
-                  color: Colors.white,
-                  size: 25,
-                  shadows: [
-                    Shadow(
-                      color: Color(0xff0b1c4d),
-                      offset: Offset(0, 2),
-                      blurRadius: 4,
-                    ),
-                  ],
-                ),
-              ],
+            RepaintBoundary(
+              child: ValueListenableBuilder<double>(
+                valueListenable: progress,
+                builder: (context, value, _) =>
+                    _ProgressTrack(progress: value, world: world),
+              ),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Top row of the gameplay HUD. Depends only on level and coins.
+class GameHudTopRow extends StatelessWidget {
+  const GameHudTopRow({
+    super.key,
+    required this.level,
+    required this.coins,
+    required this.onPause,
+    this.onLevelLongPress,
+  });
+
+  final int level;
+  final int coins;
+  final VoidCallback onPause;
+  final VoidCallback? onLevelLongPress;
+
+  /// Number of times [build] has run; lets tests assert that progress ticks
+  /// don't rebuild the top row.
+  @visibleForTesting
+  static int debugBuildCount = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    assert(() {
+      debugBuildCount++;
+      return true;
+    }());
+    return Row(
+      children: [
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: GestureDetector(
+              onLongPress: onLevelLongPress,
+              child: GameLevelPill(level: level),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        GameCoinPill(amount: coins, hud: true),
+        const SizedBox(width: 8),
+        GamePauseButton(onPressed: onPause),
+      ],
+    );
+  }
+}
+
+/// Glossy level progress bar in the world's colours with a runner marker
+/// riding the fill and a castle chip at the finish, painted in one pass.
+class _ProgressTrack extends StatelessWidget {
+  const _ProgressTrack({required this.progress, required this.world});
+
+  final double progress;
+  final WorldTheme world;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: _ProgressTrackPainter.height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _ProgressTrackPainter(
+          progress: progress.clamp(0.0, 1.0),
+          world: world,
+        ),
+      ),
+    );
+  }
+}
+
+class _ProgressTrackPainter extends CustomPainter {
+  _ProgressTrackPainter({required this.progress, required this.world});
+
+  static const height = 30.0;
+  static const _flag = 30.0;
+  static const _shadow = Color(0x66081a4a);
+
+  final double progress;
+  final WorldTheme world;
+
+  static final TextPainter _runnerIcon = _iconPainter(
+    Icons.directions_run_rounded,
+    13,
+    Colors.white,
+  );
+  static final TextPainter _castleIcon = _iconPainter(
+    Icons.castle_rounded,
+    17,
+    GamePalette.navyText,
+  );
+
+  static TextPainter _iconPainter(IconData icon, double size, Color color) {
+    return TextPainter(
+      textDirection: TextDirection.ltr,
+      text: TextSpan(
+        text: String.fromCharCode(icon.codePoint),
+        style: TextStyle(
+          inherit: false,
+          color: color,
+          fontSize: size,
+          fontFamily: icon.fontFamily,
+          package: icon.fontPackage,
+          height: 1,
+        ),
+      ),
+    )..layout();
+  }
+
+  static void _paintIcon(Canvas canvas, TextPainter icon, Offset center) {
+    icon.paint(canvas, center - Offset(icon.width / 2, icon.height / 2));
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final trackW = math.max(0.0, size.width - _flag - 4);
+    const midY = height / 2;
+
+    // Track: dark rounded bar with a white border and a solid drop shadow.
+    final track = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, 6, trackW, 18),
+      const Radius.circular(10),
+    );
+    canvas.drawRRect(
+      track.shift(const Offset(0, 3)),
+      Paint()..color = const Color(0x5508194a),
+    );
+    canvas.drawRRect(track, Paint()..color = const Color(0xcc0d1a45));
+    canvas.drawRRect(
+      track.deflate(1),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = Colors.white,
+    );
+
+    // Fill inside border (2) + padding (2).
+    final innerW = math.max(0.0, trackW - 8);
+    final fillW = math
+        .max(progress > 0 ? 14.0 : 0.0, innerW * progress)
+        .clamp(0.0, innerW)
+        .toDouble();
+    if (fillW > 0) {
+      final fillRect = Rect.fromLTWH(4, 10, fillW, 10);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(fillRect, const Radius.circular(5)),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.lerp(world.accent2, Colors.white, .45)!,
+              world.accent2,
+              Color.lerp(world.accent2, world.accent, .55)!,
+            ],
+            stops: const [0, .45, 1],
+          ).createShader(fillRect),
+      );
+    }
+
+    // Squad marker riding the head of the fill.
+    final markerX = (4 + fillW)
+        .clamp(9.0, math.max(9.0, trackW - 9))
+        .toDouble();
+    final marker = Offset(markerX, midY);
+    canvas.drawCircle(
+      marker + const Offset(0, 2),
+      11,
+      Paint()..color = _shadow,
+    );
+    canvas.drawCircle(marker, 11, Paint()..color = world.accent);
+    canvas.drawCircle(
+      marker,
+      9.8,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..color = Colors.white,
+    );
+    _paintIcon(canvas, _runnerIcon, marker);
+
+    // Castle chip at the finish.
+    final castle = Offset(size.width - _flag / 2, midY);
+    const castleR = _flag / 2;
+    canvas.drawCircle(
+      castle + const Offset(0, 3),
+      castleR,
+      Paint()..color = _shadow,
+    );
+    canvas.drawCircle(
+      castle,
+      castleR,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xffffe46b), Color(0xffffa412)],
+        ).createShader(Rect.fromCircle(center: castle, radius: castleR)),
+    );
+    canvas.drawCircle(
+      castle,
+      castleR - 1.1,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..color = Colors.white,
+    );
+    _paintIcon(canvas, _castleIcon, castle);
+  }
+
+  // Progress is the only per-frame input; the world only changes between
+  // levels (when progress may stay at 0), so it is compared too.
+  @override
+  bool shouldRepaint(_ProgressTrackPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.world != world;
 }
 
 enum GameButtonVariant { gold, blue, purple }
@@ -568,7 +790,13 @@ class _GameBigButtonState extends State<GameBigButton>
 
   @override
   Widget build(BuildContext context) {
-    final (colors, border, lip, textColor, iconColor) = switch (widget.variant) {
+    final (
+      colors,
+      border,
+      lip,
+      textColor,
+      iconColor,
+    ) = switch (widget.variant) {
       GameButtonVariant.gold => (
         const [
           Color(0xfffffcba),
@@ -767,7 +995,9 @@ class GameActionTile extends StatelessWidget {
     final iconSize = compact
         ? 24.0
         : (resolvedHeight < 56 ? 21.0 : (resolvedHeight < 64 ? 24.0 : 30.0));
-    final vPad = compact ? 0.0 : (resolvedHeight < 56 ? 3.0 : (resolvedHeight < 64 ? 4.5 : 8.0));
+    final vPad = compact
+        ? 0.0
+        : (resolvedHeight < 56 ? 3.0 : (resolvedHeight < 64 ? 4.5 : 8.0));
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -813,7 +1043,10 @@ class GameActionTile extends StatelessWidget {
                       height: 1.05,
                       letterSpacing: .4,
                       shadows: const [
-                        Shadow(color: Color(0x55062568), offset: Offset(0, 1.5)),
+                        Shadow(
+                          color: Color(0x55062568),
+                          offset: Offset(0, 1.5),
+                        ),
                       ],
                     ),
                   ),
@@ -972,21 +1205,18 @@ class GameBrandLogo extends StatelessWidget {
         SizedBox(height: 2 * scale),
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: _outlinedWord(
-            'RUNNING',
-            43 * scale,
-            9 * scale,
-            const [Color(0xffffffff), Color(0xffe4efff)],
-          ),
+          child: _outlinedWord('RUNNING', 43 * scale, 9 * scale, const [
+            Color(0xffffffff),
+            Color(0xffe4efff),
+          ]),
         ),
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: _outlinedWord(
-            'MASTER',
-            49 * scale,
-            9 * scale,
-            const [Color(0xfffff266), Color(0xffffcb14), Color(0xffff9d00)],
-          ),
+          child: _outlinedWord('MASTER', 49 * scale, 9 * scale, const [
+            Color(0xfffff266),
+            Color(0xffffcb14),
+            Color(0xffff9d00),
+          ]),
         ),
       ],
     );
@@ -1115,78 +1345,142 @@ class _CrownCrestPainter extends CustomPainter {
 class GameWorldLevelBadge extends StatelessWidget {
   const GameWorldLevelBadge({
     super.key,
-    required this.worldIndex,
+    required this.world,
     required this.level,
+    this.next,
     this.compact = false,
   });
 
-  final int worldIndex;
+  /// World of [level]; tints the badge.
+  final WorldTheme world;
   final int level;
+
+  /// Optional world of the following level, shown as a small "NEXT" chip.
+  final WorldTheme? next;
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: compact ? 14 : 18,
-        vertical: compact ? 5.5 : 8,
+    final accent = world.accent;
+    final deep = Color.lerp(accent, const Color(0xff0b1440), .45)!;
+    final badge = Container(
+      padding: EdgeInsets.fromLTRB(
+        compact ? 6 : 7,
+        compact ? 5 : 6,
+        compact ? 14 : 18,
+        compact ? 5 : 6,
       ),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xff3e7df2), Color(0xff1d4dbb)],
+          colors: [Color.lerp(accent, Colors.white, .12)!, deep],
         ),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xffcde8ff), width: 1.8),
-        boxShadow: const [
-          BoxShadow(
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: const Color(0xeeffffff), width: 2),
+        boxShadow: [
+          const BoxShadow(
             color: Color(0x660b1d5a),
             offset: Offset(0, 4),
             blurRadius: 8,
           ),
           BoxShadow(
-            color: Color(0x4467b8ff),
-            blurRadius: 10,
+            color: accent.withValues(alpha: .45),
+            blurRadius: 14,
             spreadRadius: .5,
           ),
         ],
       ),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: compact ? 19 : 22,
-              height: compact ? 19 : 22,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [Color(0xffffec70), Color(0xffffa914)],
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: compact ? 30 : 36,
+            height: compact ? 30 : 36,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.lerp(world.accent2, Colors.white, .35)!,
+                  world.accent2,
+                ],
+              ),
+              border: Border.all(color: Colors.white, width: 1.6),
+            ),
+            child: Icon(
+              Icons.public_rounded,
+              size: compact ? 18 : 21,
+              color: GamePalette.navyText,
+            ),
+          ),
+          SizedBox(width: compact ? 8 : 10),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'WORLD ${WorldTheme.indexForLevel(level) + 1} · ${world.name.toUpperCase()}',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: .88),
+                  fontWeight: FontWeight.w800,
+                  fontSize: compact ? 10 : 11.5,
+                  letterSpacing: .8,
                 ),
               ),
-              child: Icon(
-                Icons.public_rounded,
-                size: compact ? 13 : 15,
-                color: GamePalette.navyText,
+              Text(
+                'LEVEL $level',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: compact ? 17 : 20,
+                  height: 1.05,
+                  letterSpacing: .6,
+                  shadows: const [
+                    Shadow(color: Color(0x6608194a), offset: Offset(0, 2)),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(width: compact ? 6 : 8),
-            Text(
-              'WORLD $worldIndex • LEVEL $level',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w900,
-                fontSize: compact ? 13.5 : 15.5,
-                letterSpacing: .5,
-                shadows: const [
-                  Shadow(color: Color(0x5508194a), offset: Offset(0, 1.5)),
-                ],
+            ],
+          ),
+        ],
+      ),
+    );
+    final nextWorld = next;
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          badge,
+          if (nextWorld != null) ...[
+            SizedBox(height: compact ? 5 : 7),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: compact ? 10 : 12,
+                vertical: compact ? 3 : 4,
+              ),
+              decoration: BoxDecoration(
+                color: const Color(0x99101a46),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: nextWorld.accent2.withValues(alpha: .8),
+                  width: 1.4,
+                ),
+              ),
+              child: Text(
+                'NEXT  ▸  ${nextWorld.name.toUpperCase()}',
+                style: TextStyle(
+                  color: nextWorld.accent2,
+                  fontWeight: FontWeight.w800,
+                  fontSize: compact ? 9.5 : 10.5,
+                  letterSpacing: 1,
+                ),
               ),
             ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -1573,9 +1867,7 @@ class _VictoryRibbonPainter extends CustomPainter {
           fontSize: 22,
           fontWeight: FontWeight.w900,
           letterSpacing: 1.2,
-          shadows: [
-            Shadow(color: Color(0xaa2b0766), offset: Offset(0, 2)),
-          ],
+          shadows: [Shadow(color: Color(0xaa2b0766), offset: Offset(0, 2))],
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -1589,7 +1881,10 @@ class _VictoryRibbonPainter extends CustomPainter {
     for (var i = 0; i < 10; i++) {
       final len = i.isEven ? r : r * .46;
       final a = -math.pi / 2 + i * math.pi / 5;
-      final pt = Offset(center.dx + math.cos(a) * len, center.dy + math.sin(a) * len);
+      final pt = Offset(
+        center.dx + math.cos(a) * len,
+        center.dy + math.sin(a) * len,
+      );
       if (i == 0) {
         path.moveTo(pt.dx, pt.dy);
       } else {
@@ -1738,7 +2033,11 @@ class _VictoryCastleAndConfettiPainter extends CustomPainter {
     // Red crown platform accent.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(cx - 4, baseY - 90), width: 22, height: 7),
+        Rect.fromCenter(
+          center: Offset(cx - 4, baseY - 90),
+          width: 22,
+          height: 7,
+        ),
         const Radius.circular(3.5),
       ),
       Paint()..color = const Color(0xffec3f5a),
