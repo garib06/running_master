@@ -410,6 +410,10 @@ void main() {
         }
         expect(pill.right, lessThanOrEqualTo(size.width));
         expect(find.byType(GameBrandLogo), findsOneWidget);
+        final title = tester.getRect(find.byType(GameBrandLogo));
+        expect(title.left, greaterThanOrEqualTo(0), reason: 'title on $size');
+        expect(title.right, lessThanOrEqualTo(size.width));
+        expect(title.height, greaterThan(70), reason: "title on $size");
       }
     },
   );

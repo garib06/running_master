@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:secmtp_sdk/at_index.dart';
 
-enum InterstitialResult { unavailable, closed }
+enum VictoryAdResult { unavailable, dismissed, completed }
 
-/// TopOn wrapper using one interstitial placement for all game ad actions.
+enum _AdEvent { loaded, failed, completed, closed, ignored }
+
+/// TopOn video placements for victory actions.
 /// Missing placement configuration disables ads safely without blocking play.
 class TopOnAdsService {
   TopOnAdsService._();
@@ -24,6 +26,11 @@ class TopOnAdsService {
     'TOPON_INTERSTITIAL_PLACEMENT_ID',
     defaultValue: 'n6b13d9f2d696f',
   );
+
+  static const _rewardedPlacementId = String.fromEnvironment(
+    'TOPON_REWARDED_PLACEMENT_ID',
+  );
+  static const availabilityTimeout = Duration(seconds: 5);
 
   bool _initialized = false;
   Future<void>? _initialization;
@@ -54,63 +61,127 @@ class TopOnAdsService {
     }
   }
 
-  /// Both x2 Collect and PID-only Next use this same single ad placement.
-  Future<InterstitialResult> showInterstitial() async {
-    if (!isConfigured) return InterstitialResult.unavailable;
-    await initialize();
-    if (!_initialized) return InterstitialResult.unavailable;
+  Future<VictoryAdResult> showInterstitial() => _showVideo(
+    placement: _placementId,
+    events: () => ATListenerManager.interstitialEventHandler
+        .where((event) => event.placementID == _placementId)
+        .map(
+          (event) => switch (event.interstatus) {
+            InterstitialStatus.interstitialAdDidFinishLoading =>
+              _AdEvent.loaded,
+            InterstitialStatus.interstitialAdFailToLoadAD ||
+            InterstitialStatus.interstitialFailedToShow ||
+            InterstitialStatus.interstitialDidFailToPlayVideo =>
+              _AdEvent.failed,
+            InterstitialStatus.interstitialAdDidEndPlaying =>
+              _AdEvent.completed,
+            InterstitialStatus.interstitialAdDidClose => _AdEvent.closed,
+            _ => _AdEvent.ignored,
+          },
+        ),
+    ready: () =>
+        ATInterstitialManager.hasInterstitialAdReady(placementID: _placementId),
+    load: () => ATInterstitialManager.loadInterstitialAd(
+      placementID: _placementId,
+      extraMap: const <String, Object?>{},
+    ),
+    show: () =>
+        ATInterstitialManager.showInterstitialAd(placementID: _placementId),
+  );
 
-    final loaded = Completer<bool>();
-    final closed = Completer<InterstitialResult>();
-    final subscription = ATListenerManager.interstitialEventHandler.listen((
-      event,
-    ) {
-      if (event.placementID != _placementId) return;
-      switch (event.interstatus) {
-        case InterstitialStatus.interstitialAdDidFinishLoading:
-          if (!loaded.isCompleted) loaded.complete(true);
-        case InterstitialStatus.interstitialAdFailToLoadAD:
-        case InterstitialStatus.interstitialFailedToShow:
-        case InterstitialStatus.interstitialDidFailToPlayVideo:
-          if (!loaded.isCompleted) loaded.complete(false);
-          if (!closed.isCompleted) {
-            closed.complete(InterstitialResult.unavailable);
-          }
-        case InterstitialStatus.interstitialAdDidClose:
-          if (!closed.isCompleted) {
-            closed.complete(InterstitialResult.closed);
-          }
-        default:
-          break;
-      }
-    });
+  Future<VictoryAdResult> showRewarded() => _showVideo(
+    placement: _rewardedPlacementId,
+    events: () => ATListenerManager.rewardedVideoEventHandler
+        .where((event) => event.placementID == _rewardedPlacementId)
+        .map(
+          (event) => switch (event.rewardStatus) {
+            RewardedStatus.rewardedVideoDidFinishLoading => _AdEvent.loaded,
+            RewardedStatus.rewardedVideoDidFailToLoad ||
+            RewardedStatus.rewardedVideoDidFailToPlay => _AdEvent.failed,
+            RewardedStatus.rewardedVideoDidRewardSuccess => _AdEvent.completed,
+            RewardedStatus.rewardedVideoDidClose => _AdEvent.closed,
+            _ => _AdEvent.ignored,
+          },
+        ),
+    ready: () =>
+        ATRewardedManager.rewardedVideoReady(placementID: _rewardedPlacementId),
+    load: () => ATRewardedManager.loadRewardedVideo(
+      placementID: _rewardedPlacementId,
+      extraMap: const <String, Object?>{},
+    ),
+    show: () =>
+        ATRewardedManager.showRewardedVideo(placementID: _rewardedPlacementId),
+  );
 
+  Future<VictoryAdResult> _showVideo({
+    required String placement,
+    required Stream<_AdEvent> Function() events,
+    required Future<bool> Function() ready,
+    required Future<Object?> Function() load,
+    required Future<Object?> Function() show,
+  }) async {
+    if (placement.isEmpty || kIsWeb) return VictoryAdResult.unavailable;
+    final elapsed = Stopwatch()..start();
+    Duration remaining() => availabilityTimeout - elapsed.elapsed;
+    StreamSubscription<_AdEvent>? subscription;
     try {
-      await ATInterstitialManager.loadInterstitialAd(
-        placementID: _placementId,
-        extraMap: const <String, Object?>{},
+      await initialize().timeout(remaining());
+      if (!_initialized) return VictoryAdResult.unavailable;
+
+      final loaded = Completer<bool>();
+      final result = Completer<VictoryAdResult>();
+      var showing = false;
+      var earned = false;
+      subscription = events().listen((event) {
+        switch (event) {
+          case _AdEvent.loaded:
+            if (!loaded.isCompleted) loaded.complete(true);
+          case _AdEvent.failed:
+            if (!loaded.isCompleted) loaded.complete(false);
+            if (showing && !result.isCompleted) {
+              result.complete(VictoryAdResult.unavailable);
+            }
+          case _AdEvent.completed:
+            if (showing) earned = true;
+          case _AdEvent.closed:
+            if (showing && !result.isCompleted) {
+              result.complete(
+                earned ? VictoryAdResult.completed : VictoryAdResult.dismissed,
+              );
+            }
+          case _AdEvent.ignored:
+            break;
+        }
+      });
+
+      if (!await ready().timeout(remaining())) {
+        await load().timeout(remaining());
+        if (!await loaded.future.timeout(remaining()) ||
+            !await ready().timeout(remaining())) {
+          return VictoryAdResult.unavailable;
+        }
+      }
+      if (remaining() <= Duration.zero) return VictoryAdResult.unavailable;
+      showing = true;
+      unawaited(
+        show().then<void>(
+          (_) {},
+          onError: (Object error, StackTrace stack) {
+            if (!result.isCompleted) {
+              result.complete(VictoryAdResult.unavailable);
+            }
+          },
+        ),
       );
-      if (!await loaded.future.timeout(
-        const Duration(seconds: 25),
-        onTimeout: () => false,
-      )) {
-        return InterstitialResult.unavailable;
-      }
-      if (!await ATInterstitialManager.hasInterstitialAdReady(
-        placementID: _placementId,
-      )) {
-        return InterstitialResult.unavailable;
-      }
-      await ATInterstitialManager.showInterstitialAd(placementID: _placementId);
-      return await closed.future.timeout(
+      return await result.future.timeout(
         const Duration(minutes: 2),
-        onTimeout: () => InterstitialResult.unavailable,
+        onTimeout: () => VictoryAdResult.dismissed,
       );
     } catch (error) {
-      debugPrint('TopOn interstitial unavailable: $error');
-      return InterstitialResult.unavailable;
+      debugPrint('TopOn video unavailable: $error');
+      return VictoryAdResult.unavailable;
     } finally {
-      await subscription.cancel();
+      await subscription?.cancel();
     }
   }
 }

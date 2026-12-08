@@ -10,6 +10,9 @@ allprojects {
         maven {
             url = uri("https://jfrog.anythinktech.com/artifactory/debugger")
         }
+        maven {
+            url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
+        }
     }
 }
 

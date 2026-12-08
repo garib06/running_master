@@ -363,7 +363,18 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getInt('running_master.coins'), coins);
       expect(prefs.getInt('running_master.highest_unlocked'), 4);
+      expect(prefs.getInt('running_master.level'), 4);
       expect(prefs.getString('install_referrer'), 'existing-value');
+      expect(game.level, 3);
+      game.goHome();
+      expect(game.level, 4);
+      game.startRun();
+      expect(game.definition.id, 4);
+
+      final reopened = RunningMasterGame();
+      addTearDown(reopened.dispose);
+      await reopened.loadProgress();
+      expect(reopened.level, 4);
     },
   );
 }

@@ -6,9 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'game_widgets.dart' show GameCoinIcon;
 import 'pastel_widgets.dart';
 
-/// End-of-level popup: "Level complete" with stars, coins and Next / Replay /
-/// Home, or "Level failed" with how far the crowd got, a tip and Try again /
-/// Upgrade / Home. Always fits the screen without scrolling.
+/// Victory and defeat summaries with actions that fit on a portrait screen.
 class GameResultPopup extends StatefulWidget {
   const GameResultPopup.win({
     super.key,
@@ -18,11 +16,13 @@ class GameResultPopup extends StatefulWidget {
     required this.survivors,
     required this.stars,
     required VoidCallback onNext,
-    required VoidCallback onReplay,
+    VoidCallback? onDoubleCoins,
+    this.nextShowsAd = false,
+    this.adPending = false,
     required this.onHome,
   }) : won = true,
        onPrimary = onNext,
-       onSecondary = onReplay,
+       onSecondary = onDoubleCoins,
        progress = 1,
        tip = '';
 
@@ -36,6 +36,8 @@ class GameResultPopup extends StatefulWidget {
     required VoidCallback onUpgrade,
     required this.onHome,
   }) : won = false,
+       nextShowsAd = false,
+       adPending = false,
        onPrimary = onRetry,
        onSecondary = onUpgrade,
        reward = 0,
@@ -58,9 +60,11 @@ class GameResultPopup extends StatefulWidget {
   /// Next level (win) or Try again (loss).
   final VoidCallback onPrimary;
 
-  /// Replay (win) or Upgrade (loss).
-  final VoidCallback onSecondary;
+  /// Double coins (normal win) or Upgrade (loss).
+  final VoidCallback? onSecondary;
   final VoidCallback onHome;
+  final bool nextShowsAd;
+  final bool adPending;
 
   /// Stars for a capture: more runners left at the gate than the Guardian
   /// brought earns more stars.
@@ -461,13 +465,28 @@ class _GameResultPopupState extends State<GameResultPopup>
     children: [
       PastelPillButton(
         key: ValueKey(won ? 'victory-next' : 'defeat-retry'),
-        label: won ? 'Next Level' : 'Try Again',
-        icon: won ? Icons.play_arrow_rounded : Icons.refresh_rounded,
+        label: won
+            ? (widget.nextShowsAd ? 'Next Level · Ad' : 'Next Level')
+            : 'Try Again',
+        icon: widget.nextShowsAd
+            ? Icons.ondemand_video_rounded
+            : won
+            ? Icons.play_arrow_rounded
+            : Icons.refresh_rounded,
         variant: won ? PastelVariant.green : PastelVariant.purple,
         height: 64,
         fontSize: 25,
-        onPressed: widget.onPrimary,
+        onPressed: widget.adPending ? null : widget.onPrimary,
       ),
+      if (widget.adPending)
+        const Padding(
+          padding: EdgeInsets.only(top: 8),
+          child: Text(
+            'Checking for an ad…',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
       const SizedBox(height: 12),
       Row(
         children: [
@@ -479,21 +498,25 @@ class _GameResultPopupState extends State<GameResultPopup>
               variant: PastelVariant.teal,
               height: 50,
               fontSize: 18,
-              onPressed: widget.onHome,
+              onPressed: widget.adPending ? null : widget.onHome,
             ),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: PastelPillButton(
-              key: ValueKey(won ? 'victory-replay' : 'defeat-upgrade'),
-              label: won ? 'Replay' : 'Upgrade',
-              icon: won ? Icons.replay_rounded : Icons.trending_up_rounded,
-              variant: won ? PastelVariant.blue : PastelVariant.pink,
-              height: 50,
-              fontSize: 18,
-              onPressed: widget.onSecondary,
+          if (widget.onSecondary != null) ...[
+            const SizedBox(width: 12),
+            Expanded(
+              child: PastelPillButton(
+                key: ValueKey(won ? 'victory-double-coins' : 'defeat-upgrade'),
+                label: won ? '×2 Coins' : 'Upgrade',
+                icon: won
+                    ? Icons.ondemand_video_rounded
+                    : Icons.trending_up_rounded,
+                variant: won ? PastelVariant.blue : PastelVariant.pink,
+                height: 50,
+                fontSize: 18,
+                onPressed: widget.adPending ? null : widget.onSecondary,
+              ),
             ),
-          ),
+          ],
         ],
       ),
     ],

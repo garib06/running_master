@@ -50,6 +50,28 @@ void main() {
   });
 
   for (final size in sizes) {
+    testWidgets('PID win keeps only ad Next and Home on $size', (tester) async {
+      await _pump(
+        tester,
+        GameResultPopup.win(
+          level: 7,
+          worldName: 'Starry Night',
+          reward: 186,
+          survivors: 93,
+          stars: 3,
+          nextShowsAd: true,
+          onNext: () {},
+          onHome: () {},
+        ),
+        size,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Next Level · Ad'), findsOneWidget);
+      expect(find.byKey(const ValueKey('victory-home')), findsOneWidget);
+      expect(find.byKey(const ValueKey('victory-double-coins')), findsNothing);
+      expect(find.text('Replay'), findsNothing);
+    });
+
     testWidgets('win popup buttons work and fit on $size', (tester) async {
       final taps = <String>[];
       await _pump(
@@ -61,7 +83,7 @@ void main() {
           survivors: 93,
           stars: 3,
           onNext: () => taps.add('next'),
-          onReplay: () => taps.add('replay'),
+          onDoubleCoins: () => taps.add('double'),
           onHome: () => taps.add('home'),
         ),
         size,
@@ -70,7 +92,11 @@ void main() {
       expect(find.text('LEVEL COMPLETE!'), findsOneWidget);
       expect(find.text('+186'), findsOneWidget);
       expect(find.byType(Scrollable), findsNothing);
-      for (final k in ['victory-next', 'victory-replay', 'victory-home']) {
+      for (final k in [
+        'victory-next',
+        'victory-double-coins',
+        'victory-home',
+      ]) {
         final r = tester.getRect(find.byKey(ValueKey(k)));
         expect(
           Offset.zero & size,
@@ -86,7 +112,7 @@ void main() {
         await tester.tap(find.byKey(ValueKey(k)));
         await tester.pump();
       }
-      expect(taps, ['next', 'replay', 'home']);
+      expect(taps, ['next', 'double', 'home']);
     });
 
     testWidgets('loss popup buttons work and fit on $size', (tester) async {

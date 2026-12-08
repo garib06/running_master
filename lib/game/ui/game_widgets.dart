@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../world_theme.dart';
 import 'pastel_widgets.dart';
 
-/// Shared color palette for Running Master's glossy blue/gold/purple UI.
+/// Shared color palette for Run & Raid's glossy blue/gold/purple UI.
 class GamePalette {
   const GamePalette._();
 
@@ -690,98 +690,36 @@ class _ProgressTrackPainter extends CustomPainter {
       oldDelegate.progress != progress || oldDelegate.world != world;
 }
 
-/// Heroic RUNNING MASTER logo with golden crown emblem and 3D outlined title.
+/// RUN & RAID title art: RUN & over a bigger gold RAID, drawn in the same
+/// face-on-lip style and navy outline as the pastel buttons (built by
+/// tools/assets/title_logo.py).
 class GameBrandLogo extends StatelessWidget {
-  const GameBrandLogo({super.key, this.scale = 1.0, this.emblem = true});
+  const GameBrandLogo({super.key, this.scale = 1.0});
 
   final double scale;
 
-  /// Shows the winged toy sneaker above the wordmark.
-  final bool emblem;
+  static const String asset = 'assets/images/ui/title_wordmark.png';
+
+  // Pixel size of the image, so layout never waits for decoding.
+  static const double _aspect = 599 / 384;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (emblem)
-          Padding(
-            padding: EdgeInsets.only(bottom: 2 * scale),
-            child: Image.asset(
-              'assets/images/ui/logo_emblem.png',
-              key: const ValueKey('logo-emblem'),
-              width: 112 * scale,
-              height: 112 * scale / 2.13,
-              filterQuality: FilterQuality.medium,
-            ),
-          ),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: _outlinedWord('RUNNING', 43 * scale, 9 * scale, const [
-            Color(0xffffffff),
-            Color(0xffe6dcff),
-          ]),
+    final width = 240 * scale;
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Semantics(
+        label: 'Run & Raid',
+        image: true,
+        child: Image.asset(
+          asset,
+          key: const ValueKey('title-logo'),
+          width: width,
+          height: width / _aspect,
+          filterQuality: FilterQuality.medium,
+          excludeFromSemantics: true,
         ),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: _outlinedWord('MASTER', 49 * scale, 9 * scale, const [
-            Color(0xffffe27a),
-            Color(0xffffc23c),
-            Color(0xffffa92e),
-          ]),
-        ),
-      ],
-    );
-  }
-
-  Widget _outlinedWord(
-    String text,
-    double size,
-    double strokeWidth,
-    List<Color> gradient,
-  ) {
-    return Stack(
-      children: [
-        Text(
-          text,
-          style: TextStyle(
-            fontSize: size,
-            height: .94,
-            fontWeight: FontWeight.w900,
-            letterSpacing: .6,
-            foreground: Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = strokeWidth
-              ..strokeJoin = StrokeJoin.round
-              ..color = const Color(0xff3b2f8f),
-          ),
-        ),
-        ShaderMask(
-          blendMode: BlendMode.srcIn,
-          shaderCallback: (bounds) => LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: gradient,
-          ).createShader(bounds),
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: size,
-              height: .94,
-              fontWeight: FontWeight.w900,
-              letterSpacing: .6,
-              color: Colors.white,
-              shadows: const [
-                Shadow(
-                  color: Color(0x663b2f8f),
-                  offset: Offset(0, 4),
-                  blurRadius: 4,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../utils/level_postback_service.dart';
 import 'audio/runner_audio_service.dart';
 import 'characters.dart';
 import 'crowd_formation.dart';
@@ -27,6 +28,7 @@ class RunningMasterGame {
   LevelEvent? _opponent;
   double _capture = 0;
   bool _advancing = false;
+  Future<void>? _victorySave;
   double _combatVisualTime = 0;
   double visualScale = 1;
   double gateScale = 1;
@@ -309,7 +311,12 @@ class RunningMasterGame {
 
   Future<void> loadProgress() async {
     final prefs = await SharedPreferences.getInstance();
-    level = math.max(1, prefs.getInt('running_master.level') ?? 1);
+    level = math
+        .max(
+          prefs.getInt('running_master.level') ?? 1,
+          prefs.getInt('running_master.highest_unlocked') ?? 1,
+        )
+        .clamp(1, 0x7fffffff);
     if ((prefs.getInt('running_master.graphics_version') ?? 0) < 1) {
       await prefs.setString('running_master.graphics', 'high');
       await prefs.setInt('running_master.graphics_version', 1);
@@ -438,6 +445,7 @@ class RunningMasterGame {
   }
 
   void goHome() {
+    if (state == RunnerState.victory) _selectNextLevel();
     _accumulator = 0;
     // Leaving mid-fight drops the encounter so nothing resumes half-resolved.
     _opponent = null;
@@ -449,15 +457,25 @@ class RunningMasterGame {
     ui.refresh();
   }
 
-  void advanceLevel() async {
+  void _selectNextLevel() {
+    level++;
+    _definition = LevelGenerator.create(level);
+  }
+
+  Future<void> advanceLevel({bool doubleReward = false}) async {
     if (state != RunnerState.victory || _advancing) return;
     _advancing = true;
     try {
-      final next = level + 1;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt('running_master.level', next);
-      level = next;
-      _definition = LevelGenerator.create(level);
+      await _victorySave;
+      if (state != RunnerState.victory) return;
+      if (doubleReward) {
+        final prefs = await SharedPreferences.getInstance();
+        if (state != RunnerState.victory) return;
+        await prefs.setInt('running_master.coins', coins + lastReward);
+        coins += lastReward;
+      }
+      if (state != RunnerState.victory) return;
+      _selectNextLevel();
       startRun();
     } finally {
       _advancing = false;
@@ -769,22 +787,29 @@ class RunningMasterGame {
       state = RunnerState.victory;
       lastReward = math.max(15, crowdCount * (1 + incomeUpgrade) + level * 2);
       coins += lastReward;
+      _victorySave = _saveVictory(level + 1, coins, diamonds);
+      unawaited(LevelPostbackService.reportVictory(level));
       RunnerAudioService.instance.playCastleCaptured();
       _syncListenables();
       ui.refresh();
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt('running_master.coins', coins);
-      await prefs.setInt('running_master.diamonds', diamonds);
-      final unlocked = prefs.getInt('running_master.highest_unlocked') ?? level;
-      await prefs.setInt(
-        'running_master.highest_unlocked',
-        math.max(unlocked, level + 1),
-      );
+      await _victorySave;
     } else {
       state = RunnerState.defeat;
       RunnerAudioService.instance.playDefeat();
       _syncListenables();
       ui.refresh();
     }
+  }
+
+  Future<void> _saveVictory(int next, int savedCoins, int savedDiamonds) async {
+    final prefs = await SharedPreferences.getInstance();
+    final nextPlayable = math.max(
+      next,
+      prefs.getInt('running_master.highest_unlocked') ?? next,
+    );
+    await prefs.setInt('running_master.highest_unlocked', nextPlayable);
+    await prefs.setInt('running_master.level', nextPlayable);
+    await prefs.setInt('running_master.coins', savedCoins);
+    await prefs.setInt('running_master.diamonds', savedDiamonds);
   }
 }

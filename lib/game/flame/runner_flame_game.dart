@@ -18,7 +18,7 @@ import 'atlas_batcher.dart';
 import 'baked_labels.dart';
 import 'render_cache.dart';
 
-/// 2.5D Flame game renderer driving Running Master gameplay with pooled sprites,
+/// 2.5D Flame game renderer driving Run & Raid gameplay with pooled sprites,
 /// `drawAtlas` GPU batching, perspective road shader strips, and layered castles.
 class RunnerFlameGame extends FlameGame {
   RunnerFlameGame({required this.logic});

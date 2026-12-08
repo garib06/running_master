@@ -1,5 +1,5 @@
 name: running_master
-description: "Running Master crowd runner."
+description: "Run & Raid crowd runner."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -69,12 +69,7 @@ flutter:
         - asset: assets/fonts/Fredoka.ttf
 
   assets:
-    - assets/audio/music/
-    - assets/images/effects/
     - assets/images/ui/
-    - assets/images/backgrounds/
-    - assets/images/animations/
-    - assets/images/characters/
     - assets/audio/sfx/
     - assets/generated/atlases/
     - assets/generated/worlds/bay/

@@ -29,8 +29,6 @@ Future<void> main() async {
 
   WidgetsBinding.instance.addPostFrameCallback((_) {
     unawaited(_initializeAdsSafely());
-
-    unawaited(_fetchInstallReferrerSafely());
   });
 }
 
@@ -51,7 +49,7 @@ class RunningMasterApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Running Master',
+    title: 'Run & Raid',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,
@@ -74,6 +72,8 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
   final RunnerPerformanceManager _perf = RunnerPerformanceManager.instance;
   final ValueNotifier<bool> _homeActive = ValueNotifier<bool>(true);
   int _openDialogs = 0;
+  String? _pid;
+  bool _victoryAdPending = false;
 
   void _gameListener() {
     if (mounted && !showGame) setState(() {});
@@ -113,6 +113,7 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
     _perf.attach();
     _perf.appForeground.addListener(_syncHomeActive);
     game.ui.addListener(_gameListener);
+    unawaited(_loadPid());
     // Load progress, then decode and upload this level's world (and the
     // next) while the player is still on the home screen.
     unawaited(
@@ -292,11 +293,24 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
                             ),
                           ],
                         ),
+                        if (_pid case final pid?)
+                          Text(
+                            'Connected to $pid',
+                            key: const ValueKey('home-connected-pid'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              shadows: [
+                                Shadow(color: Colors.black87, blurRadius: 4),
+                              ],
+                            ),
+                          ),
                         SizedBox(height: tiny ? 2 : 6),
                         IgnorePointer(
                           child: GameBrandLogo(
                             scale: ((h - 300) / 620).clamp(.5, .8),
-                            emblem: !tiny,
                           ),
                         ),
                         SizedBox(height: tiny ? 2 : 4),
@@ -472,6 +486,42 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
     _prepareHomeScene();
   }
 
+  Future<void> _loadPid() async {
+    final stored = await PlayReferralService.getRealPIDFromStoredReferrer();
+    if (mounted && _pid != stored) setState(() => _pid = stored);
+    await _fetchInstallReferrerSafely();
+    final refreshed = await PlayReferralService.getRealPIDFromStoredReferrer();
+    if (mounted && _pid != refreshed) setState(() => _pid = refreshed);
+  }
+
+  Future<void> _playVictoryAd({required bool doubleCoins}) async {
+    if (_victoryAdPending || game.state != RunnerState.victory) return;
+    final run = game.runSerial;
+    bool isCurrentVictory() =>
+        mounted && game.runSerial == run && game.state == RunnerState.victory;
+    setState(() => _victoryAdPending = true);
+    final elapsed = Stopwatch()..start();
+    try {
+      final ads = TopOnAdsService.instance;
+      final result = doubleCoins
+          ? await ads.showRewarded()
+          : await ads.showInterstitial();
+      if (!isCurrentVictory() || result == VictoryAdResult.dismissed) return;
+      if (result == VictoryAdResult.unavailable) {
+        final remaining = TopOnAdsService.availabilityTimeout - elapsed.elapsed;
+        if (remaining > Duration.zero) await Future<void>.delayed(remaining);
+        if (!mounted || !isCurrentVictory()) return;
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('No ads available')));
+      }
+      await game.advanceLevel(
+        doubleReward: doubleCoins && result == VictoryAdResult.completed,
+      );
+    } finally {
+      if (mounted) setState(() => _victoryAdPending = false);
+    }
+  }
+
   /// The live Flame scene. On Home it only animates (input goes to the Home
   /// overlay); in a run it takes steering and pauses behind modals.
   Widget _scene() => RepaintBoundary(
@@ -591,8 +641,14 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
                       .where((e) => e.kind == LevelEventKind.boss)
                       .fold(0, (v, e) => e.value),
                 ),
-                onNext: game.advanceLevel,
-                onReplay: game.startRun,
+                nextShowsAd: _pid != null,
+                adPending: _victoryAdPending,
+                onNext: _pid == null
+                    ? game.advanceLevel
+                    : () => _playVictoryAd(doubleCoins: false),
+                onDoubleCoins: _pid == null
+                    ? () => _playVictoryAd(doubleCoins: true)
+                    : null,
                 onHome: _exitRun,
               ),
             );
