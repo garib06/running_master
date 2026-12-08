@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 
 import 'render_cache.dart';
+import '../levels/level_definition.dart';
 
 /// Count badges and gate labels baked once per text into GPU images, then
 /// drawn each frame as a single scaled `drawImageRect`. Replaces per-frame
@@ -94,7 +95,9 @@ class BakedLabels {
   }
 
   ui.Image _bakeGate(String text) {
-    final strokeColor = text.startsWith('+')
+    final strokeColor = LevelEvent.isCompound(text)
+        ? const Color(0xff4a2a9e)
+        : text.startsWith('+')
         ? const Color(0xff0b732d)
         : text.startsWith('×')
         ? const Color(0xff0752ab)

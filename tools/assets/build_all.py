@@ -1331,13 +1331,17 @@ def main() -> None:
     import build_characters_only
     import sfx
 
+    import build_guardians_only
+
     build_characters_only.main()
     build_castles_only.main()
+    build_guardians_only.main()
     for name, make in (
         ('door_open.wav', sfx.door_open),
         ('crowd_cheer.wav', sfx.crowd_cheer),
         ('fanfare.wav', sfx.fanfare),
         ('firework.wav', sfx.firework),
+        *sfx.BOSS_SOUNDS,
     ):
         sfx._save(name, make())
 

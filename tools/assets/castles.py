@@ -51,14 +51,13 @@ class Theme:
 
 
 THEMES: dict[str, Theme] = {
-    'city': Theme('#8a5ad8', '#6a3fb8', '#f2b928', '#ffd75a', '#6a2fc0', '#f2ba22', '#ffcf6a', '#ffe9a0', 'cone', banner='#f2b928'),
-    'snow': Theme('#cfeaff', '#9ccbf0', '#f6fbff', '#7fd0ff', '#3a7fc8', '#e8f6ff', '#bff0ff', '#8fe0ff', 'spire', banner='#3aa0ff'),
-    'desert': Theme('#e6b878', '#c9965a', '#d8703a', '#fff0c8', '#8a4a22', '#f2c45a', '#ffcf6a', '#5a3218', 'dome', banner='#e05a2a'),
-    'tropical': Theme('#a8a890', '#86866e', '#d9b25a', '#6b4a2b', '#6b4a2b', '#d9b25a', '#ffd88a', '#3a2a18', 'cone', base='#7a5a3a', banner='#18b8a0'),
-    'sky': Theme('#f6f4ff', '#d8d4f0', '#4f86ff', '#ffd75a', '#4f6fe0', '#ffd75a', '#fff3b0', '#9fd8ff', 'cone', base='#ffffff', banner='#7a5cff'),
-    'royal': Theme('#ece4d2', '#c9bfa8', '#2f5fd8', '#f2c230', '#2f4fb8', '#f2c230', '#ffd88a', '#2b2340', 'cone', banner='#2f5fd8'),
-    'neon': Theme('#2d2352', '#1c1638', '#25e8ff', '#ff4fc0', '#1a1240', '#25e8ff', '#c06bff', '#ff7ae0', 'spire', emissive_trim=True, banner='#ff4fc0'),
-    'lava': Theme('#4a3c44', '#2e252c', '#9a2a1e', '#ff7a1a', '#2a1a16', '#ff7a1a', '#ff8a2a', '#ff9a3a', 'flat', base='#2a2026', emissive_trim=True, banner='#ff5a1a'),
+    'bay': Theme('#ffd8c8', '#f0b4a8', '#3fc1c9', '#ffffff', '#7a4f9a', '#ffd36b', '#ffcf8a', '#5a7ad8', 'cone', banner='#ff6f8a'),
+    'valley': Theme('#efe4fb', '#d4c4ef', '#8a5cf0', '#ffd36b', '#5e3fb0', '#ffd36b', '#ffd88a', '#6a5ad8', 'cone', banner='#8a5cff'),
+    'forest': Theme('#dcc6a4', '#bca282', '#4a6fd0', '#7fe0b0', '#3a4f7a', '#7fe0b0', '#ffd98a', '#ffd36b', 'spire', banner='#2fbf8a'),
+    'candy': Theme('#ffe6f1', '#f5c6dc', '#ff6fb5', '#7ee0d0', '#b04a8a', '#7ee0d0', '#fff0b8', '#ff9fca', 'cone', banner='#ff5fae'),
+    'frost': Theme('#e8f5ff', '#bcd8f2', '#5fb4ff', '#ffffff', '#3a6ab8', '#bfefff', '#c8f2ff', '#7fd0ff', 'spire', banner='#3f8cff'),
+    'dunes': Theme('#f6d3a2', '#e2b380', '#ff8a5a', '#fff0c8', '#8a4a22', '#ffd166', '#ffcf6a', '#6a3a2a', 'dome', banner='#ff7a3d'),
+    'starry': Theme('#5a54a8', '#433d8a', '#ffd36b', '#ffe9a0', '#1c1846', '#ffd36b', '#ffcf6a', '#ffe36b', 'cone', emissive_trim=True, banner='#7b6cf6'),
 }
 
 
@@ -67,7 +66,7 @@ def _bricks(color: str, rows: float = 9, cols: float = 6):
 
     def tex(u, v):
         line = ((v * rows) % 1.0 < 0.08) | (((u * cols + 0.5 * np.floor(v * rows)) % 1.0) < 0.05)
-        return np.where(line[..., None], c * 0.82, c)
+        return np.where(line[..., None], c * 0.9, c)
 
     return tex
 
@@ -169,7 +168,7 @@ def castle_scene(world: str, towers: int) -> Scene:
 
 def _render(world: str, towers: int) -> Image.Image:
     cam = R.Camera(pitch_deg=PITCH, yaw_deg=0.0, ppu=PPU, size=(CELL_W, CELL_H), anchor=ANCHOR, ss=3)
-    img = R.render(castle_scene(world, towers), cam)
+    img = R.render(castle_scene(world, towers), cam, outline=1.0, toy=True)
     assert img.getbbox() is not None
     a = np.array(img.getchannel('A'))
     assert a[0, :].max() == 0 and a[-1, :].max() == 0 and a[:, 0].max() == 0 and a[:, -1].max() == 0, f'castle {world} t{towers} clipped'

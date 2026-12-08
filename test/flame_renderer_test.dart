@@ -337,11 +337,25 @@ void main() {
       // Every runner draws the sheet of its own heading.
       expect(matched, n);
 
-      for (var i = 0; i < 120; i++) {
+      // Settle before the crowd starts drifting toward the first patrol
+      // (from ~8% progress), which would turn it again.
+      for (var i = 0; i < 80; i++) {
         frame();
       }
-      // (A hazard may have removed a runner meanwhile: use the live count.)
-      expect(countDir(back), flame.renderedCount);
+      expect(
+        logic.progress,
+        lessThan(
+          LevelGenerator.create(logic.level).events
+                  .firstWhere((e) => e.kind == LevelEventKind.patrol)
+                  .at -
+              RunningMasterGame.patrolPullWindow -
+              .02,
+        ),
+      );
+      // (A hazard may have removed a runner meanwhile: use the live count.
+      // The first gate falls in this window too, and the last few runners
+      // may still be sidestepping into the leader's panel.)
+      expect(countDir(back), greaterThanOrEqualTo(flame.renderedCount * .85));
 
       // Fresh run so no encounter is underway, then steer right.
       logic.startRun(autoStart: true);
@@ -480,7 +494,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
 
-      await tester.tap(find.textContaining('PLAY LEVEL'));
+      await tester.tap(find.byKey(const ValueKey('home-play')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
       expect(find.text('PAUSED'), findsNothing);
@@ -489,10 +503,10 @@ void main() {
       await tester.pump();
       expect(find.text('PAUSED'), findsOneWidget);
 
-      await tester.tap(find.text('HOME'));
+      await tester.tap(find.byKey(const ValueKey('run-home')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
-      expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-play')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

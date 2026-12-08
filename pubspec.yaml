@@ -77,14 +77,13 @@ flutter:
     - assets/images/characters/
     - assets/audio/sfx/
     - assets/generated/atlases/
-    - assets/generated/worlds/city/
-    - assets/generated/worlds/snow/
-    - assets/generated/worlds/desert/
-    - assets/generated/worlds/tropical/
-    - assets/generated/worlds/sky/
-    - assets/generated/worlds/royal/
-    - assets/generated/worlds/neon/
-    - assets/generated/worlds/lava/
+    - assets/generated/worlds/bay/
+    - assets/generated/worlds/valley/
+    - assets/generated/worlds/forest/
+    - assets/generated/worlds/candy/
+    - assets/generated/worlds/frost/
+    - assets/generated/worlds/dunes/
+    - assets/generated/worlds/starry/
     - assets/generated/metadata/
 
   # To add assets to your application, add an assets section, like this:

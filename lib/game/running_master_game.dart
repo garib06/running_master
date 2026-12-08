@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'audio/runner_audio_service.dart';
 import 'characters.dart';
 import 'crowd_formation.dart';
+import 'levels/guardians.dart';
 import 'levels/level_definition.dart';
 import 'runner_art.dart';
 import 'world_theme.dart';
@@ -131,6 +132,10 @@ class RunningMasterGame {
   int _encounterIndex = 0;
   bool _completionRecorded = false;
   bool _captureCuePlayed = false;
+
+  /// Guardian cues already played this run (roar on approach, fall).
+  bool _bossRoared = false;
+  bool _bossFallen = false;
   int _finaleCue = 0;
   double _nextFirework = 0;
 
@@ -226,7 +231,15 @@ class RunningMasterGame {
     final count = definition.events.length;
     _resolvedAt = List<double>.filled(count, double.nan);
     _engaged = List<bool>.filled(count, false);
+    _gateRight = List<bool?>.filled(count, null);
   }
+
+  List<bool?> _gateRight = const [];
+
+  /// The side the leader took through gate [index] (true = right panel), or
+  /// null before the crowd reaches it. The rest of the crowd follows it.
+  bool? gateWentRight(int index) =>
+      index < _gateRight.length ? _gateRight[index] : null;
 
   void _resolve(int index, {bool engaged = false}) {
     _resolvedAt[index] = progress;
@@ -335,9 +348,12 @@ class RunningMasterGame {
     ui.refresh();
   }
 
+  /// Coins for the next Army (starting crowd) or Income tier.
+  int upgradeCost({required bool army}) =>
+      50 + (army ? armyUpgrade : incomeUpgrade) * 40;
+
   Future<bool> buyUpgrade({required bool army}) async {
-    final tier = army ? armyUpgrade : incomeUpgrade;
-    final cost = 50 + tier * 40;
+    final cost = upgradeCost(army: army);
     if (coins < cost) return false;
     coins -= cost;
     if (army) {
@@ -354,11 +370,16 @@ class RunningMasterGame {
     return true;
   }
 
+  /// The Guardian waiting at the end of the current level.
+  GuardianInfo get guardian => Guardians.forLevel(level);
+
   void startRun({bool autoStart = false}) {
     runSerial++;
-    // Load this level's world and warm up the next one.
+    // Load this level's world and Guardian, and warm up the next ones.
     unawaited(art.loadWorld(worldIndex));
     unawaited(art.loadWorld(WorldTheme.indexForLevel(level + 1)));
+    unawaited(art.loadGuardian(guardian.atlas));
+    unawaited(art.loadGuardian(Guardians.forLevel(level + 1).atlas));
     _accumulator = 0;
     _definition ??= LevelGenerator.create(level);
     crowdCount = 10 + armyUpgrade * 2;
@@ -370,6 +391,8 @@ class RunningMasterGame {
     _capture = 0;
     _captureCuePlayed = false;
     _finaleCue = 0;
+    _bossRoared = false;
+    _bossFallen = false;
     _nextFirework = 0;
     _opponent = null;
     _gateEffect = 0;
@@ -383,6 +406,14 @@ class RunningMasterGame {
     lastReward = 0;
     hasSteered = false;
     state = autoStart ? RunnerState.running : RunnerState.ready;
+    _syncListenables();
+    ui.refresh();
+  }
+
+  /// Starts the level from its waiting start line (Home "tap to start").
+  void beginRun() {
+    if (state != RunnerState.ready) return;
+    state = RunnerState.running;
     _syncListenables();
     ui.refresh();
   }
@@ -489,6 +520,7 @@ class RunningMasterGame {
       return;
     }
     if (_combatTimer <= 0) _elapsed += step;
+    _bossApproachCue();
     _autoSteerToPatrol(step);
     _lane += (_targetLane - _lane) * _laneLerpAlpha;
     progress = (_elapsed / _definition!.duration).clamp(0.0, 1.0);
@@ -528,6 +560,19 @@ class RunningMasterGame {
     }
   }
 
+  /// The Guardian roars once as he comes into view ahead of the crowd.
+  void _bossApproachCue() {
+    if (_bossRoared) return;
+    for (final e in _definition!.events) {
+      if (e.kind != LevelEventKind.boss) continue;
+      if (progress >= e.at - .12) {
+        _bossRoared = true;
+        RunnerAudioService.instance.playBossRoar(guardian.id);
+      }
+      return;
+    }
+  }
+
   /// Progress window before a patrol in which the squad is pulled toward it.
   static const double patrolPullWindow = .07;
 
@@ -548,6 +593,17 @@ class RunningMasterGame {
       return;
     }
   }
+
+  /// How far (in world units, sideways) a coin or diamond can be from the
+  /// crowd's centre and still be collected: any runner of the crowd touching
+  /// it picks it up, so it grows with the crowd's width.
+  static double pickupReach(int crowdCount, {double spacing = 1}) =>
+      .90 +
+      CrowdFormation.halfWidth(
+            CrowdFormation.playerVisualCount(crowdCount),
+            spacing: spacing,
+          ) *
+          laneWidth;
 
   void _applyEvents() {
     final events = _definition!.events;
@@ -587,11 +643,12 @@ class RunningMasterGame {
                                 .cos(_visualElapsed * obstacleAngularVelocity)
                                 .abs() +
                         .42
-                  : .90);
+                  : pickupReach(crowdCount, spacing: spacing));
       _resolve(i, engaged: !missed);
       if (missed) continue;
       switch (event.kind) {
         case LevelEventKind.gate:
+          _gateRight[i] = _lane >= 0;
           final previous = crowdCount;
           crowdCount = event.applyChoice(crowdCount, alternate: _lane >= 0);
           _recordCrowdChange(previous);
@@ -667,12 +724,23 @@ class RunningMasterGame {
     final delta = target - _killsDone;
     _killsDone = target;
     crowdCount = math.max(0, crowdCount - delta);
+    if (_opponent?.kind == LevelEventKind.boss) {
+      RunnerAudioService.instance.playBossHit();
+      if (!_bossFallen && _killsDone >= _enemyStart) {
+        _bossFallen = true;
+        RunnerAudioService.instance.playBossKnockout();
+        RunnerAudioService.instance.playBossDefeat(guardian.id);
+      }
+    }
   }
 
   /// 1-for-1 combat: the crowd and the squad cancel out unit for unit. If
   /// the squad is at least as large as the crowd, the crowd is wiped out.
   void _engage(LevelEvent event) {
     _opponent = event;
+    if (event.kind == LevelEventKind.boss) {
+      RunnerAudioService.instance.playBossDrums();
+    }
     _combatVisualTime = 0;
     _enemyStart = event.value;
     _crowdAtEngage = crowdCount;

@@ -37,7 +37,13 @@
     "atlases/players_fire.png",
     "atlases/preview_fire.png",
     "atlases/players_crystal.png",
-    "atlases/preview_crystal.png"
+    "atlases/preview_crystal.png",
+    "atlases/boss_golem.png",
+    "atlases/boss_ogre.png",
+    "atlases/boss_yeti.png",
+    "atlases/boss_magma.png",
+    "atlases/boss_pharaoh.png",
+    "atlases/boss_shadow.png"
   ],
   "road_tile": "atlases/road_tile.png",
   "clips": {
@@ -46119,8 +46125,8 @@
         ]
       ]
     },
-    "castle_city_facade_t2": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_facade_t2": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46136,8 +46142,8 @@
         ]
       ]
     },
-    "castle_city_facade_t3": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_facade_t3": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46153,8 +46159,8 @@
         ]
       ]
     },
-    "castle_city_facade_t4": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_facade_t4": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46170,8 +46176,8 @@
         ]
       ]
     },
-    "castle_city_interior": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_interior": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46187,8 +46193,8 @@
         ]
       ]
     },
-    "castle_city_door_left": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_door_left": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46204,8 +46210,8 @@
         ]
       ]
     },
-    "castle_city_door_right": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_door_right": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46221,8 +46227,8 @@
         ]
       ]
     },
-    "castle_city_flag": {
-      "atlas": "atlases/castle_city.png",
+    "castle_bay_flag": {
+      "atlas": "atlases/castle_bay.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -46268,8 +46274,8 @@
         ]
       ]
     },
-    "castle_snow_facade_t2": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_facade_t2": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46285,8 +46291,8 @@
         ]
       ]
     },
-    "castle_snow_facade_t3": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_facade_t3": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46302,8 +46308,8 @@
         ]
       ]
     },
-    "castle_snow_facade_t4": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_facade_t4": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46319,8 +46325,8 @@
         ]
       ]
     },
-    "castle_snow_interior": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_interior": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46336,8 +46342,8 @@
         ]
       ]
     },
-    "castle_snow_door_left": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_door_left": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46353,8 +46359,8 @@
         ]
       ]
     },
-    "castle_snow_door_right": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_door_right": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46370,8 +46376,8 @@
         ]
       ]
     },
-    "castle_snow_flag": {
-      "atlas": "atlases/castle_snow.png",
+    "castle_valley_flag": {
+      "atlas": "atlases/castle_valley.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -46417,8 +46423,8 @@
         ]
       ]
     },
-    "castle_desert_facade_t2": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_facade_t2": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46434,8 +46440,8 @@
         ]
       ]
     },
-    "castle_desert_facade_t3": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_facade_t3": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46451,8 +46457,8 @@
         ]
       ]
     },
-    "castle_desert_facade_t4": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_facade_t4": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46468,8 +46474,8 @@
         ]
       ]
     },
-    "castle_desert_interior": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_interior": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46485,8 +46491,8 @@
         ]
       ]
     },
-    "castle_desert_door_left": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_door_left": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46502,8 +46508,8 @@
         ]
       ]
     },
-    "castle_desert_door_right": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_door_right": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46519,8 +46525,8 @@
         ]
       ]
     },
-    "castle_desert_flag": {
-      "atlas": "atlases/castle_desert.png",
+    "castle_forest_flag": {
+      "atlas": "atlases/castle_forest.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -46566,8 +46572,8 @@
         ]
       ]
     },
-    "castle_tropical_facade_t2": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_facade_t2": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46583,8 +46589,8 @@
         ]
       ]
     },
-    "castle_tropical_facade_t3": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_facade_t3": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46600,8 +46606,8 @@
         ]
       ]
     },
-    "castle_tropical_facade_t4": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_facade_t4": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46617,8 +46623,8 @@
         ]
       ]
     },
-    "castle_tropical_interior": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_interior": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46630,12 +46636,12 @@
           1552,
           4,
           70,
-          119
+          128
         ]
       ]
     },
-    "castle_tropical_door_left": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_door_left": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46647,12 +46653,12 @@
           1626,
           4,
           70,
-          119
+          128
         ]
       ]
     },
-    "castle_tropical_door_right": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_door_right": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46664,12 +46670,12 @@
           1700,
           4,
           70,
-          119
+          128
         ]
       ]
     },
-    "castle_tropical_flag": {
-      "atlas": "atlases/castle_tropical.png",
+    "castle_candy_flag": {
+      "atlas": "atlases/castle_candy.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -46715,8 +46721,8 @@
         ]
       ]
     },
-    "castle_sky_facade_t2": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_facade_t2": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46732,8 +46738,8 @@
         ]
       ]
     },
-    "castle_sky_facade_t3": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_facade_t3": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46749,8 +46755,8 @@
         ]
       ]
     },
-    "castle_sky_facade_t4": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_facade_t4": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46766,8 +46772,8 @@
         ]
       ]
     },
-    "castle_sky_interior": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_interior": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46783,8 +46789,8 @@
         ]
       ]
     },
-    "castle_sky_door_left": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_door_left": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46800,8 +46806,8 @@
         ]
       ]
     },
-    "castle_sky_door_right": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_door_right": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46817,8 +46823,8 @@
         ]
       ]
     },
-    "castle_sky_flag": {
-      "atlas": "atlases/castle_sky.png",
+    "castle_frost_flag": {
+      "atlas": "atlases/castle_frost.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -46864,8 +46870,8 @@
         ]
       ]
     },
-    "castle_royal_facade_t2": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_facade_t2": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46881,8 +46887,8 @@
         ]
       ]
     },
-    "castle_royal_facade_t3": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_facade_t3": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46898,8 +46904,8 @@
         ]
       ]
     },
-    "castle_royal_facade_t4": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_facade_t4": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46915,8 +46921,8 @@
         ]
       ]
     },
-    "castle_royal_interior": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_interior": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46932,8 +46938,8 @@
         ]
       ]
     },
-    "castle_royal_door_left": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_door_left": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46949,8 +46955,8 @@
         ]
       ]
     },
-    "castle_royal_door_right": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_door_right": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -46966,8 +46972,8 @@
         ]
       ]
     },
-    "castle_royal_flag": {
-      "atlas": "atlases/castle_royal.png",
+    "castle_dunes_flag": {
+      "atlas": "atlases/castle_dunes.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -47013,8 +47019,8 @@
         ]
       ]
     },
-    "castle_neon_facade_t2": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_facade_t2": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -47030,8 +47036,8 @@
         ]
       ]
     },
-    "castle_neon_facade_t3": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_facade_t3": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -47047,8 +47053,8 @@
         ]
       ]
     },
-    "castle_neon_facade_t4": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_facade_t4": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -47064,8 +47070,8 @@
         ]
       ]
     },
-    "castle_neon_interior": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_interior": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -47081,8 +47087,8 @@
         ]
       ]
     },
-    "castle_neon_door_left": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_door_left": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -47098,8 +47104,8 @@
         ]
       ]
     },
-    "castle_neon_door_right": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_door_right": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 1,
       "loop": true,
       "anchor": [
@@ -47115,8 +47121,8 @@
         ]
       ]
     },
-    "castle_neon_flag": {
-      "atlas": "atlases/castle_neon.png",
+    "castle_starry_flag": {
+      "atlas": "atlases/castle_starry.png",
       "fps": 10,
       "loop": true,
       "anchor": [
@@ -47162,1852 +47168,1787 @@
         ]
       ]
     },
-    "castle_lava_facade_t2": {
-      "atlas": "atlases/castle_lava.png",
-      "fps": 1,
-      "loop": true,
-      "anchor": [
-        0.5,
-        0.8805333333333333
-      ],
-      "frames": [
-        [
-          4,
-          4,
-          512,
-          600
-        ]
-      ]
-    },
-    "castle_lava_facade_t3": {
-      "atlas": "atlases/castle_lava.png",
-      "fps": 1,
-      "loop": true,
-      "anchor": [
-        0.5,
-        0.8805333333333333
-      ],
-      "frames": [
-        [
-          520,
-          4,
-          512,
-          600
-        ]
-      ]
-    },
-    "castle_lava_facade_t4": {
-      "atlas": "atlases/castle_lava.png",
-      "fps": 1,
-      "loop": true,
-      "anchor": [
-        0.5,
-        0.8805333333333333
-      ],
-      "frames": [
-        [
-          1036,
-          4,
-          512,
-          600
-        ]
-      ]
-    },
-    "castle_lava_interior": {
-      "atlas": "atlases/castle_lava.png",
-      "fps": 1,
-      "loop": true,
-      "anchor": [
-        0.5,
-        1.0
-      ],
-      "frames": [
-        [
-          1552,
-          4,
-          70,
-          119
-        ]
-      ]
-    },
-    "castle_lava_door_left": {
-      "atlas": "atlases/castle_lava.png",
-      "fps": 1,
-      "loop": true,
-      "anchor": [
-        0.0,
-        1.0
-      ],
-      "frames": [
-        [
-          1626,
-          4,
-          70,
-          119
-        ]
-      ]
-    },
-    "castle_lava_door_right": {
-      "atlas": "atlases/castle_lava.png",
-      "fps": 1,
-      "loop": true,
-      "anchor": [
-        1.0,
-        1.0
-      ],
-      "frames": [
-        [
-          1700,
-          4,
-          70,
-          119
-        ]
-      ]
-    },
-    "castle_lava_flag": {
-      "atlas": "atlases/castle_lava.png",
+    "boss_golem": {
+      "atlas": "atlases/boss_golem.png",
       "fps": 10,
       "loop": true,
       "anchor": [
-        0.1,
-        0.98
+        0.5,
+        0.9
       ],
       "frames": [
         [
           4,
-          608,
-          96,
-          128
+          4,
+          256,
+          256
         ],
         [
-          104,
-          608,
-          96,
-          128
+          264,
+          4,
+          256,
+          256
         ],
         [
-          204,
-          608,
-          96,
-          128
+          524,
+          4,
+          256,
+          256
         ],
         [
-          304,
-          608,
-          96,
-          128
+          784,
+          4,
+          256,
+          256
         ],
         [
-          404,
-          608,
-          96,
-          128
+          1044,
+          4,
+          256,
+          256
         ],
         [
-          504,
-          608,
-          96,
-          128
+          1304,
+          4,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_golem_attack": {
+      "atlas": "atlases/boss_golem.png",
+      "fps": 12,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          264,
+          256,
+          256
+        ],
+        [
+          264,
+          264,
+          256,
+          256
+        ],
+        [
+          524,
+          264,
+          256,
+          256
+        ],
+        [
+          784,
+          264,
+          256,
+          256
+        ],
+        [
+          1044,
+          264,
+          256,
+          256
+        ],
+        [
+          1304,
+          264,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_golem_swell": {
+      "atlas": "atlases/boss_golem.png",
+      "fps": 14,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          524,
+          256,
+          256
+        ],
+        [
+          264,
+          524,
+          256,
+          256
+        ],
+        [
+          524,
+          524,
+          256,
+          256
+        ],
+        [
+          784,
+          524,
+          256,
+          256
+        ],
+        [
+          1044,
+          524,
+          256,
+          256
+        ],
+        [
+          1304,
+          524,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_ogre": {
+      "atlas": "atlases/boss_ogre.png",
+      "fps": 10,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          4,
+          256,
+          256
+        ],
+        [
+          264,
+          4,
+          256,
+          256
+        ],
+        [
+          524,
+          4,
+          256,
+          256
+        ],
+        [
+          784,
+          4,
+          256,
+          256
+        ],
+        [
+          1044,
+          4,
+          256,
+          256
+        ],
+        [
+          1304,
+          4,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_ogre_attack": {
+      "atlas": "atlases/boss_ogre.png",
+      "fps": 12,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          264,
+          256,
+          256
+        ],
+        [
+          264,
+          264,
+          256,
+          256
+        ],
+        [
+          524,
+          264,
+          256,
+          256
+        ],
+        [
+          784,
+          264,
+          256,
+          256
+        ],
+        [
+          1044,
+          264,
+          256,
+          256
+        ],
+        [
+          1304,
+          264,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_ogre_swell": {
+      "atlas": "atlases/boss_ogre.png",
+      "fps": 14,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          524,
+          256,
+          256
+        ],
+        [
+          264,
+          524,
+          256,
+          256
+        ],
+        [
+          524,
+          524,
+          256,
+          256
+        ],
+        [
+          784,
+          524,
+          256,
+          256
+        ],
+        [
+          1044,
+          524,
+          256,
+          256
+        ],
+        [
+          1304,
+          524,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_yeti": {
+      "atlas": "atlases/boss_yeti.png",
+      "fps": 10,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          4,
+          256,
+          256
+        ],
+        [
+          264,
+          4,
+          256,
+          256
+        ],
+        [
+          524,
+          4,
+          256,
+          256
+        ],
+        [
+          784,
+          4,
+          256,
+          256
+        ],
+        [
+          1044,
+          4,
+          256,
+          256
+        ],
+        [
+          1304,
+          4,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_yeti_attack": {
+      "atlas": "atlases/boss_yeti.png",
+      "fps": 12,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          264,
+          256,
+          256
+        ],
+        [
+          264,
+          264,
+          256,
+          256
+        ],
+        [
+          524,
+          264,
+          256,
+          256
+        ],
+        [
+          784,
+          264,
+          256,
+          256
+        ],
+        [
+          1044,
+          264,
+          256,
+          256
+        ],
+        [
+          1304,
+          264,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_yeti_swell": {
+      "atlas": "atlases/boss_yeti.png",
+      "fps": 14,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          524,
+          256,
+          256
+        ],
+        [
+          264,
+          524,
+          256,
+          256
+        ],
+        [
+          524,
+          524,
+          256,
+          256
+        ],
+        [
+          784,
+          524,
+          256,
+          256
+        ],
+        [
+          1044,
+          524,
+          256,
+          256
+        ],
+        [
+          1304,
+          524,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_magma": {
+      "atlas": "atlases/boss_magma.png",
+      "fps": 10,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          4,
+          256,
+          256
+        ],
+        [
+          264,
+          4,
+          256,
+          256
+        ],
+        [
+          524,
+          4,
+          256,
+          256
+        ],
+        [
+          784,
+          4,
+          256,
+          256
+        ],
+        [
+          1044,
+          4,
+          256,
+          256
+        ],
+        [
+          1304,
+          4,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_magma_attack": {
+      "atlas": "atlases/boss_magma.png",
+      "fps": 12,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          264,
+          256,
+          256
+        ],
+        [
+          264,
+          264,
+          256,
+          256
+        ],
+        [
+          524,
+          264,
+          256,
+          256
+        ],
+        [
+          784,
+          264,
+          256,
+          256
+        ],
+        [
+          1044,
+          264,
+          256,
+          256
+        ],
+        [
+          1304,
+          264,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_magma_swell": {
+      "atlas": "atlases/boss_magma.png",
+      "fps": 14,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          524,
+          256,
+          256
+        ],
+        [
+          264,
+          524,
+          256,
+          256
+        ],
+        [
+          524,
+          524,
+          256,
+          256
+        ],
+        [
+          784,
+          524,
+          256,
+          256
+        ],
+        [
+          1044,
+          524,
+          256,
+          256
+        ],
+        [
+          1304,
+          524,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_pharaoh": {
+      "atlas": "atlases/boss_pharaoh.png",
+      "fps": 10,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          4,
+          256,
+          256
+        ],
+        [
+          264,
+          4,
+          256,
+          256
+        ],
+        [
+          524,
+          4,
+          256,
+          256
+        ],
+        [
+          784,
+          4,
+          256,
+          256
+        ],
+        [
+          1044,
+          4,
+          256,
+          256
+        ],
+        [
+          1304,
+          4,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_pharaoh_attack": {
+      "atlas": "atlases/boss_pharaoh.png",
+      "fps": 12,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          264,
+          256,
+          256
+        ],
+        [
+          264,
+          264,
+          256,
+          256
+        ],
+        [
+          524,
+          264,
+          256,
+          256
+        ],
+        [
+          784,
+          264,
+          256,
+          256
+        ],
+        [
+          1044,
+          264,
+          256,
+          256
+        ],
+        [
+          1304,
+          264,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_pharaoh_swell": {
+      "atlas": "atlases/boss_pharaoh.png",
+      "fps": 14,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          524,
+          256,
+          256
+        ],
+        [
+          264,
+          524,
+          256,
+          256
+        ],
+        [
+          524,
+          524,
+          256,
+          256
+        ],
+        [
+          784,
+          524,
+          256,
+          256
+        ],
+        [
+          1044,
+          524,
+          256,
+          256
+        ],
+        [
+          1304,
+          524,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_shadow": {
+      "atlas": "atlases/boss_shadow.png",
+      "fps": 10,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          4,
+          256,
+          256
+        ],
+        [
+          264,
+          4,
+          256,
+          256
+        ],
+        [
+          524,
+          4,
+          256,
+          256
+        ],
+        [
+          784,
+          4,
+          256,
+          256
+        ],
+        [
+          1044,
+          4,
+          256,
+          256
+        ],
+        [
+          1304,
+          4,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_shadow_attack": {
+      "atlas": "atlases/boss_shadow.png",
+      "fps": 12,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          264,
+          256,
+          256
+        ],
+        [
+          264,
+          264,
+          256,
+          256
+        ],
+        [
+          524,
+          264,
+          256,
+          256
+        ],
+        [
+          784,
+          264,
+          256,
+          256
+        ],
+        [
+          1044,
+          264,
+          256,
+          256
+        ],
+        [
+          1304,
+          264,
+          256,
+          256
+        ]
+      ]
+    },
+    "boss_shadow_swell": {
+      "atlas": "atlases/boss_shadow.png",
+      "fps": 14,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "frames": [
+        [
+          4,
+          524,
+          256,
+          256
+        ],
+        [
+          264,
+          524,
+          256,
+          256
+        ],
+        [
+          524,
+          524,
+          256,
+          256
+        ],
+        [
+          784,
+          524,
+          256,
+          256
+        ],
+        [
+          1044,
+          524,
+          256,
+          256
+        ],
+        [
+          1304,
+          524,
+          256,
+          256
         ]
       ]
     }
   },
   "worlds": [
     {
-      "id": "city",
-      "name": "Sunny City",
+      "id": "bay",
+      "name": "Sunset Bay",
       "night": false,
-      "backdrop": "worlds/city/backdrop.jpg",
+      "backdrop": "worlds/bay/backdrop.jpg",
       "backdrop_size": [
         1080,
         1400
       ],
       "horizon_y": 1080,
-      "ground": "worlds/city/ground.png",
-      "road": "worlds/city/road.png",
-      "road_wall": "worlds/city/road_wall.png",
-      "edge": "worlds/city/edge.png",
-      "atlas": "atlases/world_city.png",
+      "ground": "worlds/bay/ground.png",
+      "road": "worlds/bay/road.png",
+      "road_wall": "worlds/bay/road_wall.png",
+      "edge": "worlds/bay/edge.png",
+      "atlas": "atlases/world_bay.png",
       "clips": {
-        "city_tree_a": {
-          "atlas": "atlases/world_city.png",
+        "bay_tree_a": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.5044776119402985,
-            0.9369272237196766
+            0.29782082324455206,
+            0.948936170212766
           ],
           "frames": [
             [
               4,
               4,
-              335,
-              371
+              413,
+              517
             ]
           ]
         },
-        "city_tree_b": {
-          "atlas": "atlases/world_city.png",
+        "bay_tree_b": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.4845360824742268,
-            0.9340845070422535
+            0.6743589743589744,
+            0.9423580786026201
           ],
           "frames": [
             [
-              343,
+              421,
               4,
-              291,
-              355
+              390,
+              458
             ]
           ]
         },
-        "city_tree_c": {
-          "atlas": "atlases/world_city.png",
+        "bay_tree_c": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.5027624309392266,
-            0.9417910447761194
+            0.5153374233128835,
+            0.967710843373494
           ],
           "frames": [
             [
-              638,
+              815,
               4,
-              362,
-              402
+              326,
+              415
             ]
           ]
         },
-        "city_building_a": {
-          "atlas": "atlases/world_city.png",
+        "bay_building_a": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
             0.5,
-            0.9464414957780458
+            0.9433908045977012
           ],
           "frames": [
             [
-              1004,
+              1145,
               4,
-              236,
-              829
-            ]
-          ]
-        },
-        "city_building_b": {
-          "atlas": "atlases/world_city.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.47477744807121663,
-            0.8770186335403727
-          ],
-          "frames": [
-            [
-              1244,
-              4,
-              337,
-              483
-            ]
-          ]
-        },
-        "city_small_a": {
-          "atlas": "atlases/world_city.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.488,
-            0.8543589743589745
-          ],
-          "frames": [
-            [
-              1585,
-              4,
-              250,
-              195
-            ]
-          ]
-        },
-        "city_small_b": {
-          "atlas": "atlases/world_city.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5141509433962265,
-            0.8720588235294119
-          ],
-          "frames": [
-            [
-              4,
-              837,
-              212,
-              136
-            ]
-          ]
-        },
-        "city_lamp": {
-          "atlas": "atlases/world_city.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.29838709677419356,
-            0.9577669902912622
-          ],
-          "frames": [
-            [
-              220,
-              837,
-              124,
-              412
-            ]
-          ]
-        },
-        "city_banner": {
-          "atlas": "atlases/world_city.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.21621621621621623,
-            0.9681818181818183
-          ],
-          "frames": [
-            [
-              348,
-              837,
-              148,
-              484
-            ]
-          ]
-        },
-        "city_glow": {
-          "atlas": "atlases/world_city.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.5
-          ],
-          "frames": [
-            [
-              500,
-              837,
-              128,
-              128
-            ]
-          ]
-        }
-      },
-      "props": {
-        "tree_a": {
-          "clip": "city_tree_a",
-          "class": "tree"
-        },
-        "tree_b": {
-          "clip": "city_tree_b",
-          "class": "tree"
-        },
-        "tree_c": {
-          "clip": "city_tree_c",
-          "class": "tree"
-        },
-        "building_a": {
-          "clip": "city_building_a",
-          "class": "building"
-        },
-        "building_b": {
-          "clip": "city_building_b",
-          "class": "building"
-        },
-        "small_a": {
-          "clip": "city_small_a",
-          "class": "small"
-        },
-        "small_b": {
-          "clip": "city_small_b",
-          "class": "small"
-        },
-        "lamp": {
-          "clip": "city_lamp",
-          "class": "pole"
-        },
-        "banner": {
-          "clip": "city_banner",
-          "class": "pole"
-        }
-      },
-      "prop_ppu": 112.0,
-      "lamp_head": [
-        0.45,
-        3.25
-      ],
-      "mist": "#d8ecff",
-      "accent": "#7a4cff",
-      "accent2": "#ffc02e",
-      "sky": [
-        "#2f7fe0",
-        "#62a9f2",
-        "#bfe3ff"
-      ],
-      "castle": {
-        "atlas": "atlases/castle_city.png",
-        "portal": [
-          0.431640625,
-          0.7016666666666667,
-          0.568359375,
-          0.915
-        ],
-        "facades": [
-          "castle_city_facade_t2",
-          "castle_city_facade_t3",
-          "castle_city_facade_t4"
-        ],
-        "banner": "#f2b928"
-      }
-    },
-    {
-      "id": "snow",
-      "name": "Snow Peaks",
-      "night": false,
-      "backdrop": "worlds/snow/backdrop.jpg",
-      "backdrop_size": [
-        1080,
-        1400
-      ],
-      "horizon_y": 1080,
-      "ground": "worlds/snow/ground.png",
-      "road": "worlds/snow/road.png",
-      "road_wall": "worlds/snow/road_wall.png",
-      "edge": "worlds/snow/edge.png",
-      "atlas": "atlases/world_snow.png",
-      "clips": {
-        "snow_tree_a": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9420718816067654
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              300,
-              473
-            ]
-          ]
-        },
-        "snow_tree_b": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9320099255583127
-          ],
-          "frames": [
-            [
-              308,
-              4,
-              254,
-              403
-            ]
-          ]
-        },
-        "snow_tree_c": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9533653846153847
-          ],
-          "frames": [
-            [
-              566,
-              4,
-              270,
-              416
-            ]
-          ]
-        },
-        "snow_building_a": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.8340425531914895
-          ],
-          "frames": [
-            [
-              840,
-              4,
-              408,
-              376
-            ]
-          ]
-        },
-        "snow_building_b": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.8393305439330545
-          ],
-          "frames": [
-            [
-              1252,
-              4,
-              324,
-              239
-            ]
-          ]
-        },
-        "snow_small_a": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9647940074906368
-          ],
-          "frames": [
-            [
-              1580,
-              4,
-              122,
-              267
-            ]
-          ]
-        },
-        "snow_small_b": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5294117647058824,
-            0.7285714285714288
-          ],
-          "frames": [
-            [
-              1706,
-              4,
-              153,
-              112
-            ]
-          ]
-        },
-        "snow_lamp": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.29838709677419356,
-            0.9577669902912622
-          ],
-          "frames": [
-            [
-              1863,
-              4,
-              124,
-              412
-            ]
-          ]
-        },
-        "snow_banner": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.21621621621621623,
-            0.9681818181818183
-          ],
-          "frames": [
-            [
-              4,
-              481,
-              148,
-              484
-            ]
-          ]
-        },
-        "snow_glow": {
-          "atlas": "atlases/world_snow.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.5
-          ],
-          "frames": [
-            [
-              156,
-              481,
-              128,
-              128
-            ]
-          ]
-        }
-      },
-      "props": {
-        "tree_a": {
-          "clip": "snow_tree_a",
-          "class": "tree"
-        },
-        "tree_b": {
-          "clip": "snow_tree_b",
-          "class": "tree"
-        },
-        "tree_c": {
-          "clip": "snow_tree_c",
-          "class": "tree"
-        },
-        "building_a": {
-          "clip": "snow_building_a",
-          "class": "building"
-        },
-        "building_b": {
-          "clip": "snow_building_b",
-          "class": "building"
-        },
-        "small_a": {
-          "clip": "snow_small_a",
-          "class": "small"
-        },
-        "small_b": {
-          "clip": "snow_small_b",
-          "class": "small"
-        },
-        "lamp": {
-          "clip": "snow_lamp",
-          "class": "pole"
-        },
-        "banner": {
-          "clip": "snow_banner",
-          "class": "pole"
-        }
-      },
-      "prop_ppu": 112.0,
-      "lamp_head": [
-        0.45,
-        3.25
-      ],
-      "mist": "#eef7ff",
-      "accent": "#2f7bff",
-      "accent2": "#d9f1ff",
-      "sky": [
-        "#3a86e0",
-        "#7db6f0",
-        "#dff0ff"
-      ],
-      "castle": {
-        "atlas": "atlases/castle_snow.png",
-        "portal": [
-          0.431640625,
-          0.7016666666666667,
-          0.568359375,
-          0.915
-        ],
-        "facades": [
-          "castle_snow_facade_t2",
-          "castle_snow_facade_t3",
-          "castle_snow_facade_t4"
-        ],
-        "banner": "#3aa0ff"
-      }
-    },
-    {
-      "id": "desert",
-      "name": "Desert Canyon",
-      "night": false,
-      "backdrop": "worlds/desert/backdrop.jpg",
-      "backdrop_size": [
-        1080,
-        1400
-      ],
-      "horizon_y": 1080,
-      "ground": "worlds/desert/ground.png",
-      "road": "worlds/desert/road.png",
-      "road_wall": "worlds/desert/road_wall.png",
-      "edge": "worlds/desert/edge.png",
-      "atlas": "atlases/world_desert.png",
-      "clips": {
-        "desert_tree_a": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9052341597796144
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              186,
-              363
-            ]
-          ]
-        },
-        "desert_tree_b": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.8853333333333334
-          ],
-          "frames": [
-            [
               194,
-              4,
-              186,
-              300
+              696
             ]
           ]
         },
-        "desert_tree_c": {
-          "atlas": "atlases/world_desert.png",
+        "bay_building_b": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.4697674418604651,
-            0.9438596491228072
+            0.5146198830409356,
+            0.8722955145118734
           ],
           "frames": [
             [
-              384,
-              4,
-              215,
-              114
-            ]
-          ]
-        },
-        "desert_building_a": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4716981132075472,
-            0.8662309368191722
-          ],
-          "frames": [
-            [
-              603,
-              4,
-              424,
-              459
-            ]
-          ]
-        },
-        "desert_building_b": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.8424242424242425
-          ],
-          "frames": [
-            [
-              1031,
+              1343,
               4,
               342,
-              396
-            ]
-          ]
-        },
-        "desert_small_a": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.34375,
-            0.7633333333333335
-          ],
-          "frames": [
-            [
-              1377,
-              4,
-              160,
-              120
-            ]
-          ]
-        },
-        "desert_small_b": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4810810810810811,
-            0.8423076923076925
-          ],
-          "frames": [
-            [
-              1541,
-              4,
-              185,
-              104
-            ]
-          ]
-        },
-        "desert_lamp": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9607223476297969
-          ],
-          "frames": [
-            [
-              1730,
-              4,
-              74,
-              443
-            ]
-          ]
-        },
-        "desert_banner": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.21621621621621623,
-            0.9681818181818183
-          ],
-          "frames": [
-            [
-              1808,
-              4,
-              148,
-              484
-            ]
-          ]
-        },
-        "desert_glow": {
-          "atlas": "atlases/world_desert.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.5
-          ],
-          "frames": [
-            [
-              4,
-              492,
-              128,
-              128
-            ]
-          ]
-        }
-      },
-      "props": {
-        "tree_a": {
-          "clip": "desert_tree_a",
-          "class": "tree"
-        },
-        "tree_b": {
-          "clip": "desert_tree_b",
-          "class": "tree"
-        },
-        "tree_c": {
-          "clip": "desert_tree_c",
-          "class": "small"
-        },
-        "building_a": {
-          "clip": "desert_building_a",
-          "class": "building"
-        },
-        "building_b": {
-          "clip": "desert_building_b",
-          "class": "building"
-        },
-        "small_a": {
-          "clip": "desert_small_a",
-          "class": "small"
-        },
-        "small_b": {
-          "clip": "desert_small_b",
-          "class": "small"
-        },
-        "lamp": {
-          "clip": "desert_lamp",
-          "class": "pole"
-        },
-        "banner": {
-          "clip": "desert_banner",
-          "class": "pole"
-        }
-      },
-      "prop_ppu": 112.0,
-      "lamp_head": [
-        0.0,
-        3.75
-      ],
-      "mist": "#ffe8c8",
-      "accent": "#ff7a1f",
-      "accent2": "#ffd166",
-      "sky": [
-        "#3d8fe0",
-        "#86c0ee",
-        "#ffe3b8"
-      ],
-      "castle": {
-        "atlas": "atlases/castle_desert.png",
-        "portal": [
-          0.431640625,
-          0.7016666666666667,
-          0.568359375,
-          0.915
-        ],
-        "facades": [
-          "castle_desert_facade_t2",
-          "castle_desert_facade_t3",
-          "castle_desert_facade_t4"
-        ],
-        "banner": "#e05a2a"
-      }
-    },
-    {
-      "id": "tropical",
-      "name": "Tropic Lagoon",
-      "night": false,
-      "backdrop": "worlds/tropical/backdrop.jpg",
-      "backdrop_size": [
-        1080,
-        1400
-      ],
-      "horizon_y": 1080,
-      "ground": "worlds/tropical/ground.png",
-      "road": "worlds/tropical/road.png",
-      "road_wall": "worlds/tropical/road_wall.png",
-      "edge": "worlds/tropical/edge.png",
-      "atlas": "atlases/world_tropical.png",
-      "clips": {
-        "tropical_tree_a": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.25066666666666665,
-            0.9553784860557769
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              375,
-              502
-            ]
-          ]
-        },
-        "tropical_tree_b": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.7290167865707434,
-            0.9487414187643021
-          ],
-          "frames": [
-            [
-              383,
-              4,
-              417,
-              437
-            ]
-          ]
-        },
-        "tropical_tree_c": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.50625,
-            0.9360655737704918
-          ],
-          "frames": [
-            [
-              804,
-              4,
-              320,
-              366
-            ]
-          ]
-        },
-        "tropical_building_a": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.8360869565217391
-          ],
-          "frames": [
-            [
-              1128,
-              4,
-              356,
-              460
-            ]
-          ]
-        },
-        "tropical_building_b": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.17037037037037037,
-            0.9602131438721138
-          ],
-          "frames": [
-            [
-              1488,
-              4,
-              405,
-              563
-            ]
-          ]
-        },
-        "tropical_small_a": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4788732394366197,
-            0.8123287671232878
-          ],
-          "frames": [
-            [
-              4,
-              571,
-              213,
-              146
-            ]
-          ]
-        },
-        "tropical_small_b": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.53125,
-            0.7423728813559324
-          ],
-          "frames": [
-            [
-              221,
-              571,
-              160,
-              118
-            ]
-          ]
-        },
-        "tropical_lamp": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9600000000000001
-          ],
-          "frames": [
-            [
-              385,
-              571,
-              78,
-              435
-            ]
-          ]
-        },
-        "tropical_banner": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.21621621621621623,
-            0.9681818181818183
-          ],
-          "frames": [
-            [
-              467,
-              571,
-              148,
-              484
-            ]
-          ]
-        },
-        "tropical_glow": {
-          "atlas": "atlases/world_tropical.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.5
-          ],
-          "frames": [
-            [
-              619,
-              571,
-              128,
-              128
-            ]
-          ]
-        }
-      },
-      "props": {
-        "tree_a": {
-          "clip": "tropical_tree_a",
-          "class": "tree"
-        },
-        "tree_b": {
-          "clip": "tropical_tree_b",
-          "class": "tree"
-        },
-        "tree_c": {
-          "clip": "tropical_tree_c",
-          "class": "tree"
-        },
-        "building_a": {
-          "clip": "tropical_building_a",
-          "class": "building"
-        },
-        "building_b": {
-          "clip": "tropical_building_b",
-          "class": "tree"
-        },
-        "small_a": {
-          "clip": "tropical_small_a",
-          "class": "small"
-        },
-        "small_b": {
-          "clip": "tropical_small_b",
-          "class": "small"
-        },
-        "lamp": {
-          "clip": "tropical_lamp",
-          "class": "pole"
-        },
-        "banner": {
-          "clip": "tropical_banner",
-          "class": "pole"
-        }
-      },
-      "prop_ppu": 112.0,
-      "lamp_head": [
-        0.0,
-        3.65
-      ],
-      "mist": "#d6f6ff",
-      "accent": "#14b8c8",
-      "accent2": "#ffd23f",
-      "sky": [
-        "#2f8be6",
-        "#5fc0f0",
-        "#c8f4ff"
-      ],
-      "castle": {
-        "atlas": "atlases/castle_tropical.png",
-        "portal": [
-          0.431640625,
-          0.7016666666666667,
-          0.568359375,
-          0.9
-        ],
-        "facades": [
-          "castle_tropical_facade_t2",
-          "castle_tropical_facade_t3",
-          "castle_tropical_facade_t4"
-        ],
-        "banner": "#18b8a0"
-      }
-    },
-    {
-      "id": "sky",
-      "name": "Cloud Kingdom",
-      "night": false,
-      "backdrop": "worlds/sky/backdrop.jpg",
-      "backdrop_size": [
-        1080,
-        1400
-      ],
-      "horizon_y": 1080,
-      "ground": "worlds/sky/ground.png",
-      "road": "worlds/sky/road.png",
-      "road_wall": "worlds/sky/road_wall.png",
-      "edge": "worlds/sky/edge.png",
-      "atlas": "atlases/world_sky.png",
-      "clips": {
-        "sky_tree_a": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4804270462633452,
-            0.6538975501113586
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              281,
-              449
-            ]
-          ]
-        },
-        "sky_tree_b": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5064516129032258,
-            0.9340845070422535
-          ],
-          "frames": [
-            [
-              289,
-              4,
-              310,
-              355
-            ]
-          ]
-        },
-        "sky_tree_c": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.6031746031746031,
-            1.0042253521126763
-          ],
-          "frames": [
-            [
-              603,
-              4,
-              252,
-              142
-            ]
-          ]
-        },
-        "sky_building_a": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9475409836065574
-          ],
-          "frames": [
-            [
-              859,
-              4,
-              246,
-              732
-            ]
-          ]
-        },
-        "sky_building_b": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.6415011037527595
-          ],
-          "frames": [
-            [
-              1109,
-              4,
-              266,
-              453
-            ]
-          ]
-        },
-        "sky_small_a": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.46381578947368424,
-            0.8925925925925927
-          ],
-          "frames": [
-            [
-              1379,
-              4,
-              304,
-              162
-            ]
-          ]
-        },
-        "sky_small_b": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5047619047619047,
-            0.8472440944881892
-          ],
-          "frames": [
-            [
-              1687,
-              4,
-              210,
-              127
-            ]
-          ]
-        },
-        "sky_lamp": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9600000000000001
-          ],
-          "frames": [
-            [
-              1901,
-              4,
-              78,
-              435
-            ]
-          ]
-        },
-        "sky_banner": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.21621621621621623,
-            0.9681818181818183
-          ],
-          "frames": [
-            [
-              4,
-              740,
-              148,
-              484
-            ]
-          ]
-        },
-        "sky_glow": {
-          "atlas": "atlases/world_sky.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.5
-          ],
-          "frames": [
-            [
-              156,
-              740,
-              128,
-              128
-            ]
-          ]
-        }
-      },
-      "props": {
-        "tree_a": {
-          "clip": "sky_tree_a",
-          "class": "island"
-        },
-        "tree_b": {
-          "clip": "sky_tree_b",
-          "class": "tree"
-        },
-        "tree_c": {
-          "clip": "sky_tree_c",
-          "class": "small"
-        },
-        "building_a": {
-          "clip": "sky_building_a",
-          "class": "building"
-        },
-        "building_b": {
-          "clip": "sky_building_b",
-          "class": "island"
-        },
-        "small_a": {
-          "clip": "sky_small_a",
-          "class": "small"
-        },
-        "small_b": {
-          "clip": "sky_small_b",
-          "class": "small"
-        },
-        "lamp": {
-          "clip": "sky_lamp",
-          "class": "pole"
-        },
-        "banner": {
-          "clip": "sky_banner",
-          "class": "pole"
-        }
-      },
-      "prop_ppu": 112.0,
-      "lamp_head": [
-        0.0,
-        3.65
-      ],
-      "mist": "#f4f8ff",
-      "accent": "#8a5cff",
-      "accent2": "#ffc94a",
-      "sky": [
-        "#4a8ff0",
-        "#8fc3fb",
-        "#f1f8ff"
-      ],
-      "castle": {
-        "atlas": "atlases/castle_sky.png",
-        "portal": [
-          0.431640625,
-          0.7016666666666667,
-          0.568359375,
-          0.915
-        ],
-        "facades": [
-          "castle_sky_facade_t2",
-          "castle_sky_facade_t3",
-          "castle_sky_facade_t4"
-        ],
-        "banner": "#7a5cff"
-      }
-    },
-    {
-      "id": "royal",
-      "name": "Royal Valley",
-      "night": false,
-      "backdrop": "worlds/royal/backdrop.jpg",
-      "backdrop_size": [
-        1080,
-        1400
-      ],
-      "horizon_y": 1080,
-      "ground": "worlds/royal/ground.png",
-      "road": "worlds/royal/road.png",
-      "road_wall": "worlds/royal/road_wall.png",
-      "edge": "worlds/royal/edge.png",
-      "atlas": "atlases/world_royal.png",
-      "clips": {
-        "royal_tree_a": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.48771929824561405,
-            0.937265415549598
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              285,
-              373
-            ]
-          ]
-        },
-        "royal_tree_b": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9600000000000001
-          ],
-          "frames": [
-            [
-              293,
-              4,
-              316,
-              485
-            ]
-          ]
-        },
-        "royal_tree_c": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4813753581661891,
-            0.9379310344827587
-          ],
-          "frames": [
-            [
-              613,
-              4,
-              349,
-              377
-            ]
-          ]
-        },
-        "royal_building_a": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9475409836065574
-          ],
-          "frames": [
-            [
-              966,
-              4,
-              246,
-              732
-            ]
-          ]
-        },
-        "royal_building_b": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4987405541561713,
-            0.8340425531914895
-          ],
-          "frames": [
-            [
-              1216,
-              4,
-              397,
-              376
-            ]
-          ]
-        },
-        "royal_small_a": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.8253731343283583
-          ],
-          "frames": [
-            [
-              1617,
-              4,
-              216,
-              134
-            ]
-          ]
-        },
-        "royal_small_b": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5226130653266332,
-            0.7462962962962965
-          ],
-          "frames": [
-            [
-              1837,
-              4,
-              199,
-              108
-            ]
-          ]
-        },
-        "royal_lamp": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.29838709677419356,
-            0.9577669902912622
-          ],
-          "frames": [
-            [
-              4,
-              740,
-              124,
-              412
-            ]
-          ]
-        },
-        "royal_banner": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.21621621621621623,
-            0.9681818181818183
-          ],
-          "frames": [
-            [
-              132,
-              740,
-              148,
-              484
-            ]
-          ]
-        },
-        "royal_glow": {
-          "atlas": "atlases/world_royal.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.5
-          ],
-          "frames": [
-            [
-              284,
-              740,
-              128,
-              128
-            ]
-          ]
-        }
-      },
-      "props": {
-        "tree_a": {
-          "clip": "royal_tree_a",
-          "class": "tree"
-        },
-        "tree_b": {
-          "clip": "royal_tree_b",
-          "class": "tree"
-        },
-        "tree_c": {
-          "clip": "royal_tree_c",
-          "class": "tree"
-        },
-        "building_a": {
-          "clip": "royal_building_a",
-          "class": "building"
-        },
-        "building_b": {
-          "clip": "royal_building_b",
-          "class": "building"
-        },
-        "small_a": {
-          "clip": "royal_small_a",
-          "class": "small"
-        },
-        "small_b": {
-          "clip": "royal_small_b",
-          "class": "small"
-        },
-        "lamp": {
-          "clip": "royal_lamp",
-          "class": "pole"
-        },
-        "banner": {
-          "clip": "royal_banner",
-          "class": "pole"
-        }
-      },
-      "prop_ppu": 112.0,
-      "lamp_head": [
-        0.45,
-        3.25
-      ],
-      "mist": "#dff2ff",
-      "accent": "#2f6bff",
-      "accent2": "#ffc531",
-      "sky": [
-        "#3384e0",
-        "#6fb2f0",
-        "#d4efff"
-      ],
-      "castle": {
-        "atlas": "atlases/castle_royal.png",
-        "portal": [
-          0.431640625,
-          0.7016666666666667,
-          0.568359375,
-          0.915
-        ],
-        "facades": [
-          "castle_royal_facade_t2",
-          "castle_royal_facade_t3",
-          "castle_royal_facade_t4"
-        ],
-        "banner": "#2f5fd8"
-      }
-    },
-    {
-      "id": "neon",
-      "name": "Neon Metro",
-      "night": true,
-      "backdrop": "worlds/neon/backdrop.jpg",
-      "backdrop_size": [
-        1080,
-        1400
-      ],
-      "horizon_y": 1080,
-      "ground": "worlds/neon/ground.png",
-      "road": "worlds/neon/road.png",
-      "road_wall": "worlds/neon/road_wall.png",
-      "edge": "worlds/neon/edge.png",
-      "atlas": "atlases/world_neon.png",
-      "clips": {
-        "neon_tree_a": {
-          "atlas": "atlases/world_neon.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4808743169398907,
-            0.9241379310344828
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              183,
-              348
-            ]
-          ]
-        },
-        "neon_tree_b": {
-          "atlas": "atlases/world_neon.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.44041450777202074,
-            0.931070496083551
-          ],
-          "frames": [
-            [
-              191,
-              4,
-              193,
-              383
-            ]
-          ]
-        },
-        "neon_tree_c": {
-          "atlas": "atlases/world_neon.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4913294797687861,
-            0.9290322580645162
-          ],
-          "frames": [
-            [
-              388,
-              4,
-              173,
-              372
-            ]
-          ]
-        },
-        "neon_building_a": {
-          "atlas": "atlases/world_neon.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.4921259842519685,
-            0.9392307692307693
-          ],
-          "frames": [
-            [
-              565,
-              4,
-              254,
-              780
-            ]
-          ]
-        },
-        "neon_building_b": {
-          "atlas": "atlases/world_neon.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5,
-            0.9646437994722956
-          ],
-          "frames": [
-            [
-              823,
-              4,
-              256,
               379
             ]
           ]
         },
-        "neon_small_a": {
-          "atlas": "atlases/world_neon.png",
+        "bay_small_a": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.4834710743801653,
-            0.8543589743589745
+            0.5,
+            0.972052401746725
           ],
           "frames": [
             [
-              1083,
+              1689,
               4,
-              242,
-              195
+              266,
+              229
             ]
           ]
         },
-        "neon_small_b": {
-          "atlas": "atlases/world_neon.png",
+        "bay_small_b": {
+          "atlas": "atlases/world_bay.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.5125,
-            0.8473118279569893
+            0.4405940594059406,
+            0.832727272727273
+          ],
+          "frames": [
+            [
+              4,
+              704,
+              202,
+              110
+            ]
+          ]
+        },
+        "bay_lamp": {
+          "atlas": "atlases/world_bay.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9666666666666667
+          ],
+          "frames": [
+            [
+              210,
+              704,
+              76,
+              432
+            ]
+          ]
+        },
+        "bay_banner": {
+          "atlas": "atlases/world_bay.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.21621621621621623,
+            0.9701244813278008
+          ],
+          "frames": [
+            [
+              290,
+              704,
+              148,
+              482
+            ]
+          ]
+        },
+        "bay_glow": {
+          "atlas": "atlases/world_bay.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "frames": [
+            [
+              442,
+              704,
+              128,
+              128
+            ]
+          ]
+        }
+      },
+      "props": {
+        "tree_a": {
+          "clip": "bay_tree_a",
+          "class": "tree"
+        },
+        "tree_b": {
+          "clip": "bay_tree_b",
+          "class": "tree"
+        },
+        "tree_c": {
+          "clip": "bay_tree_c",
+          "class": "tree"
+        },
+        "building_a": {
+          "clip": "bay_building_a",
+          "class": "building"
+        },
+        "building_b": {
+          "clip": "bay_building_b",
+          "class": "building"
+        },
+        "small_a": {
+          "clip": "bay_small_a",
+          "class": "small"
+        },
+        "small_b": {
+          "clip": "bay_small_b",
+          "class": "small"
+        },
+        "lamp": {
+          "clip": "bay_lamp",
+          "class": "pole"
+        },
+        "banner": {
+          "clip": "bay_banner",
+          "class": "pole"
+        }
+      },
+      "prop_ppu": 112.0,
+      "lamp_head": [
+        0.0,
+        3.65
+      ],
+      "mist": "#ffd2b8",
+      "accent": "#ff6f8a",
+      "accent2": "#ffd166",
+      "sky": [
+        "#5b4fc4",
+        "#e98aa0",
+        "#ffd59a"
+      ],
+      "castle": {
+        "atlas": "atlases/castle_bay.png",
+        "portal": [
+          0.431640625,
+          0.7016666666666667,
+          0.568359375,
+          0.915
+        ],
+        "facades": [
+          "castle_bay_facade_t2",
+          "castle_bay_facade_t3",
+          "castle_bay_facade_t4"
+        ],
+        "banner": "#ff6f8a"
+      }
+    },
+    {
+      "id": "valley",
+      "name": "Lavender Valley",
+      "night": false,
+      "backdrop": "worlds/valley/backdrop.jpg",
+      "backdrop_size": [
+        1080,
+        1400
+      ],
+      "horizon_y": 1080,
+      "ground": "worlds/valley/ground.png",
+      "road": "worlds/valley/road.png",
+      "road_wall": "worlds/valley/road_wall.png",
+      "edge": "worlds/valley/edge.png",
+      "atlas": "atlases/world_valley.png",
+      "clips": {
+        "valley_tree_a": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5153374233128835,
+            0.967710843373494
+          ],
+          "frames": [
+            [
+              4,
+              4,
+              326,
+              415
+            ]
+          ]
+        },
+        "valley_tree_b": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9635869565217392
+          ],
+          "frames": [
+            [
+              334,
+              4,
+              212,
+              368
+            ]
+          ]
+        },
+        "valley_tree_c": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9717821782178219
+          ],
+          "frames": [
+            [
+              550,
+              4,
+              276,
+              404
+            ]
+          ]
+        },
+        "valley_building_a": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9067226890756303
+          ],
+          "frames": [
+            [
+              830,
+              4,
+              386,
+              476
+            ]
+          ]
+        },
+        "valley_building_b": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8513317191283294
+          ],
+          "frames": [
+            [
+              1220,
+              4,
+              402,
+              413
+            ]
+          ]
+        },
+        "valley_small_a": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4975609756097561,
+            0.8950980392156864
+          ],
+          "frames": [
+            [
+              1626,
+              4,
+              205,
+              204
+            ]
+          ]
+        },
+        "valley_small_b": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9377777777777779
+          ],
+          "frames": [
+            [
+              4,
+              484,
+              268,
+              135
+            ]
+          ]
+        },
+        "valley_lamp": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.26605504587155965,
+            0.9619047619047619
+          ],
+          "frames": [
+            [
+              276,
+              484,
+              109,
+              378
+            ]
+          ]
+        },
+        "valley_banner": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.21621621621621623,
+            0.9701244813278008
+          ],
+          "frames": [
+            [
+              389,
+              484,
+              148,
+              482
+            ]
+          ]
+        },
+        "valley_glow": {
+          "atlas": "atlases/world_valley.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "frames": [
+            [
+              541,
+              484,
+              128,
+              128
+            ]
+          ]
+        }
+      },
+      "props": {
+        "tree_a": {
+          "clip": "valley_tree_a",
+          "class": "tree"
+        },
+        "tree_b": {
+          "clip": "valley_tree_b",
+          "class": "tree"
+        },
+        "tree_c": {
+          "clip": "valley_tree_c",
+          "class": "tree"
+        },
+        "building_a": {
+          "clip": "valley_building_a",
+          "class": "building"
+        },
+        "building_b": {
+          "clip": "valley_building_b",
+          "class": "building"
+        },
+        "small_a": {
+          "clip": "valley_small_a",
+          "class": "small"
+        },
+        "small_b": {
+          "clip": "valley_small_b",
+          "class": "small"
+        },
+        "lamp": {
+          "clip": "valley_lamp",
+          "class": "pole"
+        },
+        "banner": {
+          "clip": "valley_banner",
+          "class": "pole"
+        }
+      },
+      "prop_ppu": 112.0,
+      "lamp_head": [
+        0.45,
+        3.15
+      ],
+      "mist": "#e8c4e6",
+      "accent": "#8a5cff",
+      "accent2": "#ffd36b",
+      "sky": [
+        "#3f43a8",
+        "#a978d0",
+        "#ffb59a"
+      ],
+      "castle": {
+        "atlas": "atlases/castle_valley.png",
+        "portal": [
+          0.431640625,
+          0.7016666666666667,
+          0.568359375,
+          0.915
+        ],
+        "facades": [
+          "castle_valley_facade_t2",
+          "castle_valley_facade_t3",
+          "castle_valley_facade_t4"
+        ],
+        "banner": "#8a5cff"
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Twilight Forest",
+      "night": true,
+      "backdrop": "worlds/forest/backdrop.jpg",
+      "backdrop_size": [
+        1080,
+        1400
+      ],
+      "horizon_y": 1080,
+      "ground": "worlds/forest/ground.png",
+      "road": "worlds/forest/road.png",
+      "road_wall": "worlds/forest/road_wall.png",
+      "edge": "worlds/forest/edge.png",
+      "atlas": "atlases/world_forest.png",
+      "clips": {
+        "forest_tree_a": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9732394366197183
+          ],
+          "frames": [
+            [
+              4,
+              4,
+              290,
+              426
+            ]
+          ]
+        },
+        "forest_tree_b": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.981
+          ],
+          "frames": [
+            [
+              298,
+              4,
+              334,
+              600
+            ]
+          ]
+        },
+        "forest_tree_c": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5853658536585366,
+            0.967710843373494
+          ],
+          "frames": [
+            [
+              636,
+              4,
+              287,
+              415
+            ]
+          ]
+        },
+        "forest_building_a": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8513317191283294
+          ],
+          "frames": [
+            [
+              927,
+              4,
+              402,
+              413
+            ]
+          ]
+        },
+        "forest_building_b": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8520618556701032
+          ],
+          "frames": [
+            [
+              1333,
+              4,
+              362,
+              388
+            ]
+          ]
+        },
+        "forest_small_a": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9054347826086958
+          ],
+          "frames": [
+            [
+              1699,
+              4,
+              200,
+              184
+            ]
+          ]
+        },
+        "forest_small_b": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.7698113207547171
+          ],
+          "frames": [
+            [
+              1903,
+              4,
+              116,
+              106
+            ]
+          ]
+        },
+        "forest_lamp": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.26605504587155965,
+            0.9619047619047619
+          ],
+          "frames": [
+            [
+              4,
+              608,
+              109,
+              378
+            ]
+          ]
+        },
+        "forest_banner": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.21621621621621623,
+            0.9701244813278008
+          ],
+          "frames": [
+            [
+              117,
+              608,
+              148,
+              482
+            ]
+          ]
+        },
+        "forest_glow": {
+          "atlas": "atlases/world_forest.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "frames": [
+            [
+              269,
+              608,
+              128,
+              128
+            ]
+          ]
+        }
+      },
+      "props": {
+        "tree_a": {
+          "clip": "forest_tree_a",
+          "class": "tree"
+        },
+        "tree_b": {
+          "clip": "forest_tree_b",
+          "class": "tree"
+        },
+        "tree_c": {
+          "clip": "forest_tree_c",
+          "class": "tree"
+        },
+        "building_a": {
+          "clip": "forest_building_a",
+          "class": "building"
+        },
+        "building_b": {
+          "clip": "forest_building_b",
+          "class": "building"
+        },
+        "small_a": {
+          "clip": "forest_small_a",
+          "class": "small"
+        },
+        "small_b": {
+          "clip": "forest_small_b",
+          "class": "small"
+        },
+        "lamp": {
+          "clip": "forest_lamp",
+          "class": "pole"
+        },
+        "banner": {
+          "clip": "forest_banner",
+          "class": "pole"
+        }
+      },
+      "prop_ppu": 112.0,
+      "lamp_head": [
+        0.45,
+        3.15
+      ],
+      "mist": "#a8a3d8",
+      "accent": "#2fbf8a",
+      "accent2": "#ffe08a",
+      "sky": [
+        "#232a6e",
+        "#4f58b0",
+        "#d99ac0"
+      ],
+      "castle": {
+        "atlas": "atlases/castle_forest.png",
+        "portal": [
+          0.431640625,
+          0.7016666666666667,
+          0.568359375,
+          0.915
+        ],
+        "facades": [
+          "castle_forest_facade_t2",
+          "castle_forest_facade_t3",
+          "castle_forest_facade_t4"
+        ],
+        "banner": "#2fbf8a"
+      }
+    },
+    {
+      "id": "candy",
+      "name": "Candy Hills",
+      "night": false,
+      "backdrop": "worlds/candy/backdrop.jpg",
+      "backdrop_size": [
+        1080,
+        1400
+      ],
+      "horizon_y": 1080,
+      "ground": "worlds/candy/ground.png",
+      "road": "worlds/candy/road.png",
+      "road_wall": "worlds/candy/road_wall.png",
+      "edge": "worlds/candy/edge.png",
+      "atlas": "atlases/world_candy.png",
+      "clips": {
+        "candy_tree_a": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9791111111111112
+          ],
+          "frames": [
+            [
+              4,
+              4,
+              244,
+              450
+            ]
+          ]
+        },
+        "candy_tree_b": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9791111111111112
+          ],
+          "frames": [
+            [
+              252,
+              4,
+              244,
+              450
+            ]
+          ]
+        },
+        "candy_tree_c": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.1610738255033557,
+            0.9390625
+          ],
+          "frames": [
+            [
+              500,
+              4,
+              149,
+              384
+            ]
+          ]
+        },
+        "candy_building_a": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8606382978723405
+          ],
+          "frames": [
+            [
+              653,
+              4,
+              334,
+              376
+            ]
+          ]
+        },
+        "candy_building_b": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8606382978723405
+          ],
+          "frames": [
+            [
+              991,
+              4,
+              334,
+              376
+            ]
+          ]
+        },
+        "candy_small_a": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.774814814814815
           ],
           "frames": [
             [
               1329,
               4,
-              240,
-              186
+              148,
+              135
             ]
           ]
         },
-        "neon_lamp": {
-          "atlas": "atlases/world_neon.png",
+        "candy_small_b": {
+          "atlas": "atlases/world_candy.png",
           "fps": 1,
           "loop": true,
           "anchor": [
             0.5,
-            0.956930693069307
+            0.774814814814815
           ],
           "frames": [
             [
-              1573,
+              1481,
               4,
-              74,
-              404
+              148,
+              135
             ]
           ]
         },
-        "neon_banner": {
-          "atlas": "atlases/world_neon.png",
+        "candy_lamp": {
+          "atlas": "atlases/world_candy.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9666666666666667
+          ],
+          "frames": [
+            [
+              1633,
+              4,
+              76,
+              432
+            ]
+          ]
+        },
+        "candy_banner": {
+          "atlas": "atlases/world_candy.png",
           "fps": 1,
           "loop": true,
           "anchor": [
             0.21621621621621623,
-            0.9681818181818183
+            0.9701244813278008
           ],
           "frames": [
             [
-              1651,
+              1713,
               4,
               148,
-              484
+              482
             ]
           ]
         },
-        "neon_glow": {
-          "atlas": "atlases/world_neon.png",
+        "candy_glow": {
+          "atlas": "atlases/world_candy.png",
           "fps": 1,
           "loop": true,
           "anchor": [
@@ -49016,7 +48957,7 @@
           ],
           "frames": [
             [
-              1803,
+              1865,
               4,
               128,
               128
@@ -49026,57 +48967,57 @@
       },
       "props": {
         "tree_a": {
-          "clip": "neon_tree_a",
+          "clip": "candy_tree_a",
           "class": "tree"
         },
         "tree_b": {
-          "clip": "neon_tree_b",
+          "clip": "candy_tree_b",
           "class": "tree"
         },
         "tree_c": {
-          "clip": "neon_tree_c",
+          "clip": "candy_tree_c",
           "class": "tree"
         },
         "building_a": {
-          "clip": "neon_building_a",
+          "clip": "candy_building_a",
           "class": "building"
         },
         "building_b": {
-          "clip": "neon_building_b",
+          "clip": "candy_building_b",
           "class": "building"
         },
         "small_a": {
-          "clip": "neon_small_a",
+          "clip": "candy_small_a",
           "class": "small"
         },
         "small_b": {
-          "clip": "neon_small_b",
+          "clip": "candy_small_b",
           "class": "small"
         },
         "lamp": {
-          "clip": "neon_lamp",
+          "clip": "candy_lamp",
           "class": "pole"
         },
         "banner": {
-          "clip": "neon_banner",
+          "clip": "candy_banner",
           "class": "pole"
         }
       },
       "prop_ppu": 112.0,
       "lamp_head": [
         0.0,
-        3.5
+        3.65
       ],
-      "mist": "#5a2a8a",
-      "accent": "#ff3cc7",
-      "accent2": "#36f1ff",
+      "mist": "#ffe2ef",
+      "accent": "#ff5fae",
+      "accent2": "#7ee0d0",
       "sky": [
-        "#0b0626",
-        "#25125a",
-        "#6a2a9c"
+        "#8fb0ff",
+        "#ffb8dc",
+        "#fff2cf"
       ],
       "castle": {
-        "atlas": "atlases/castle_neon.png",
+        "atlas": "atlases/castle_candy.png",
         "portal": [
           0.431640625,
           0.7016666666666667,
@@ -49084,184 +49025,184 @@
           0.915
         ],
         "facades": [
-          "castle_neon_facade_t2",
-          "castle_neon_facade_t3",
-          "castle_neon_facade_t4"
+          "castle_candy_facade_t2",
+          "castle_candy_facade_t3",
+          "castle_candy_facade_t4"
         ],
-        "banner": "#ff4fc0"
+        "banner": "#ff5fae"
       }
     },
     {
-      "id": "lava",
-      "name": "Lava Lands",
-      "night": true,
-      "backdrop": "worlds/lava/backdrop.jpg",
+      "id": "frost",
+      "name": "Frost Lake",
+      "night": false,
+      "backdrop": "worlds/frost/backdrop.jpg",
       "backdrop_size": [
         1080,
         1400
       ],
       "horizon_y": 1080,
-      "ground": "worlds/lava/ground.png",
-      "road": "worlds/lava/road.png",
-      "road_wall": "worlds/lava/road_wall.png",
-      "edge": "worlds/lava/edge.png",
-      "atlas": "atlases/world_lava.png",
+      "ground": "worlds/frost/ground.png",
+      "road": "worlds/frost/road.png",
+      "road_wall": "worlds/frost/road_wall.png",
+      "edge": "worlds/frost/edge.png",
+      "atlas": "atlases/world_frost.png",
       "clips": {
-        "lava_tree_a": {
-          "atlas": "atlases/world_lava.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5065359477124183,
-            0.9300275482093665
-          ],
-          "frames": [
-            [
-              4,
-              4,
-              306,
-              363
-            ]
-          ]
-        },
-        "lava_tree_b": {
-          "atlas": "atlases/world_lava.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5441176470588235,
-            0.9255131964809384
-          ],
-          "frames": [
-            [
-              314,
-              4,
-              272,
-              341
-            ]
-          ]
-        },
-        "lava_tree_c": {
-          "atlas": "atlases/world_lava.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.48148148148148145,
-            0.8000000000000002
-          ],
-          "frames": [
-            [
-              590,
-              4,
-              243,
-              182
-            ]
-          ]
-        },
-        "lava_building_a": {
-          "atlas": "atlases/world_lava.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.39552238805970147,
-            0.9121212121212121
-          ],
-          "frames": [
-            [
-              837,
-              4,
-              268,
-              528
-            ]
-          ]
-        },
-        "lava_building_b": {
-          "atlas": "atlases/world_lava.png",
+        "frost_tree_a": {
+          "atlas": "atlases/world_frost.png",
           "fps": 1,
           "loop": true,
           "anchor": [
             0.5,
-            0.9475409836065574
+            0.9732394366197183
           ],
           "frames": [
             [
-              1109,
+              4,
+              4,
+              290,
+              426
+            ]
+          ]
+        },
+        "frost_tree_b": {
+          "atlas": "atlases/world_frost.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.968421052631579
+          ],
+          "frames": [
+            [
+              298,
               4,
               246,
-              732
+              361
             ]
           ]
         },
-        "lava_small_a": {
-          "atlas": "atlases/world_lava.png",
+        "frost_tree_c": {
+          "atlas": "atlases/world_frost.png",
           "fps": 1,
           "loop": true,
           "anchor": [
-            0.5204918032786885,
-            0.8010928961748636
+            0.5853658536585366,
+            0.967710843373494
           ],
           "frames": [
             [
-              1359,
+              548,
               4,
-              244,
-              183
+              287,
+              415
             ]
           ]
         },
-        "lava_small_b": {
-          "atlas": "atlases/world_lava.png",
-          "fps": 1,
-          "loop": true,
-          "anchor": [
-            0.5394736842105263,
-            0.7922330097087381
-          ],
-          "frames": [
-            [
-              1607,
-              4,
-              152,
-              103
-            ]
-          ]
-        },
-        "lava_lamp": {
-          "atlas": "atlases/world_lava.png",
+        "frost_building_a": {
+          "atlas": "atlases/world_frost.png",
           "fps": 1,
           "loop": true,
           "anchor": [
             0.5,
-            0.9607223476297969
+            0.5255520504731862
           ],
           "frames": [
             [
-              1763,
+              839,
               4,
-              74,
-              443
+              346,
+              317
             ]
           ]
         },
-        "lava_banner": {
-          "atlas": "atlases/world_lava.png",
+        "frost_building_b": {
+          "atlas": "atlases/world_frost.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8513317191283294
+          ],
+          "frames": [
+            [
+              1189,
+              4,
+              402,
+              413
+            ]
+          ]
+        },
+        "frost_small_a": {
+          "atlas": "atlases/world_frost.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9510204081632654
+          ],
+          "frames": [
+            [
+              1595,
+              4,
+              144,
+              294
+            ]
+          ]
+        },
+        "frost_small_b": {
+          "atlas": "atlases/world_frost.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4928909952606635,
+            0.9438423645320199
+          ],
+          "frames": [
+            [
+              1743,
+              4,
+              211,
+              203
+            ]
+          ]
+        },
+        "frost_lamp": {
+          "atlas": "atlases/world_frost.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.26605504587155965,
+            0.9619047619047619
+          ],
+          "frames": [
+            [
+              4,
+              434,
+              109,
+              378
+            ]
+          ]
+        },
+        "frost_banner": {
+          "atlas": "atlases/world_frost.png",
           "fps": 1,
           "loop": true,
           "anchor": [
             0.21621621621621623,
-            0.9681818181818183
+            0.9701244813278008
           ],
           "frames": [
             [
-              1841,
-              4,
+              117,
+              434,
               148,
-              484
+              482
             ]
           ]
         },
-        "lava_glow": {
-          "atlas": "atlases/world_lava.png",
+        "frost_glow": {
+          "atlas": "atlases/world_frost.png",
           "fps": 1,
           "loop": true,
           "anchor": [
@@ -49270,8 +49211,8 @@
           ],
           "frames": [
             [
-              4,
-              740,
+              269,
+              434,
               128,
               128
             ]
@@ -49280,39 +49221,293 @@
       },
       "props": {
         "tree_a": {
-          "clip": "lava_tree_a",
+          "clip": "frost_tree_a",
           "class": "tree"
         },
         "tree_b": {
-          "clip": "lava_tree_b",
+          "clip": "frost_tree_b",
           "class": "tree"
         },
         "tree_c": {
-          "clip": "lava_tree_c",
-          "class": "small"
+          "clip": "frost_tree_c",
+          "class": "tree"
         },
         "building_a": {
-          "clip": "lava_building_a",
+          "clip": "frost_building_a",
           "class": "building"
         },
         "building_b": {
-          "clip": "lava_building_b",
+          "clip": "frost_building_b",
           "class": "building"
         },
         "small_a": {
-          "clip": "lava_small_a",
+          "clip": "frost_small_a",
           "class": "small"
         },
         "small_b": {
-          "clip": "lava_small_b",
+          "clip": "frost_small_b",
           "class": "small"
         },
         "lamp": {
-          "clip": "lava_lamp",
+          "clip": "frost_lamp",
           "class": "pole"
         },
         "banner": {
-          "clip": "lava_banner",
+          "clip": "frost_banner",
+          "class": "pole"
+        }
+      },
+      "prop_ppu": 112.0,
+      "lamp_head": [
+        0.45,
+        3.15
+      ],
+      "mist": "#e6f2ff",
+      "accent": "#3f8cff",
+      "accent2": "#bdf3ff",
+      "sky": [
+        "#2c3a90",
+        "#6f95e0",
+        "#d6ecff"
+      ],
+      "castle": {
+        "atlas": "atlases/castle_frost.png",
+        "portal": [
+          0.431640625,
+          0.7016666666666667,
+          0.568359375,
+          0.915
+        ],
+        "facades": [
+          "castle_frost_facade_t2",
+          "castle_frost_facade_t3",
+          "castle_frost_facade_t4"
+        ],
+        "banner": "#3f8cff"
+      }
+    },
+    {
+      "id": "dunes",
+      "name": "Desert Dusk",
+      "night": false,
+      "backdrop": "worlds/dunes/backdrop.jpg",
+      "backdrop_size": [
+        1080,
+        1400
+      ],
+      "horizon_y": 1080,
+      "ground": "worlds/dunes/ground.png",
+      "road": "worlds/dunes/road.png",
+      "road_wall": "worlds/dunes/road_wall.png",
+      "edge": "worlds/dunes/edge.png",
+      "atlas": "atlases/world_dunes.png",
+      "clips": {
+        "dunes_tree_a": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4703389830508475,
+            0.9254237288135594
+          ],
+          "frames": [
+            [
+              4,
+              4,
+              236,
+              354
+            ]
+          ]
+        },
+        "dunes_tree_b": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4703389830508475,
+            0.9095890410958904
+          ],
+          "frames": [
+            [
+              244,
+              4,
+              236,
+              292
+            ]
+          ]
+        },
+        "dunes_tree_c": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4318181818181818,
+            0.938888888888889
+          ],
+          "frames": [
+            [
+              484,
+              4,
+              396,
+              432
+            ]
+          ]
+        },
+        "dunes_building_a": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.83224043715847
+          ],
+          "frames": [
+            [
+              884,
+              4,
+              342,
+              366
+            ]
+          ]
+        },
+        "dunes_building_b": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8257861635220126
+          ],
+          "frames": [
+            [
+              1230,
+              4,
+              334,
+              318
+            ]
+          ]
+        },
+        "dunes_small_a": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8626865671641792
+          ],
+          "frames": [
+            [
+              1568,
+              4,
+              134,
+              134
+            ]
+          ]
+        },
+        "dunes_small_b": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4405940594059406,
+            0.832727272727273
+          ],
+          "frames": [
+            [
+              1706,
+              4,
+              202,
+              110
+            ]
+          ]
+        },
+        "dunes_lamp": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9668202764976959
+          ],
+          "frames": [
+            [
+              1912,
+              4,
+              58,
+              434
+            ]
+          ]
+        },
+        "dunes_banner": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.21621621621621623,
+            0.9701244813278008
+          ],
+          "frames": [
+            [
+              4,
+              442,
+              148,
+              482
+            ]
+          ]
+        },
+        "dunes_glow": {
+          "atlas": "atlases/world_dunes.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "frames": [
+            [
+              156,
+              442,
+              128,
+              128
+            ]
+          ]
+        }
+      },
+      "props": {
+        "tree_a": {
+          "clip": "dunes_tree_a",
+          "class": "tree"
+        },
+        "tree_b": {
+          "clip": "dunes_tree_b",
+          "class": "tree"
+        },
+        "tree_c": {
+          "clip": "dunes_tree_c",
+          "class": "tree"
+        },
+        "building_a": {
+          "clip": "dunes_building_a",
+          "class": "building"
+        },
+        "building_b": {
+          "clip": "dunes_building_b",
+          "class": "building"
+        },
+        "small_a": {
+          "clip": "dunes_small_a",
+          "class": "small"
+        },
+        "small_b": {
+          "clip": "dunes_small_b",
+          "class": "small"
+        },
+        "lamp": {
+          "clip": "dunes_lamp",
+          "class": "pole"
+        },
+        "banner": {
+          "clip": "dunes_banner",
           "class": "pole"
         }
       },
@@ -49321,28 +49516,282 @@
         0.0,
         3.75
       ],
-      "mist": "#7a3a3a",
-      "accent": "#ff4a1f",
-      "accent2": "#ffb347",
+      "mist": "#ffd6b0",
+      "accent": "#ff7a3d",
+      "accent2": "#ffd166",
       "sky": [
-        "#2a0f2e",
-        "#6b1f3a",
-        "#ff8a4a"
+        "#4a3f9e",
+        "#f08a9a",
+        "#ffcf8a"
       ],
       "castle": {
-        "atlas": "atlases/castle_lava.png",
+        "atlas": "atlases/castle_dunes.png",
         "portal": [
           0.431640625,
           0.7016666666666667,
           0.568359375,
-          0.9
+          0.915
         ],
         "facades": [
-          "castle_lava_facade_t2",
-          "castle_lava_facade_t3",
-          "castle_lava_facade_t4"
+          "castle_dunes_facade_t2",
+          "castle_dunes_facade_t3",
+          "castle_dunes_facade_t4"
         ],
-        "banner": "#ff5a1a"
+        "banner": "#ff7a3d"
+      }
+    },
+    {
+      "id": "starry",
+      "name": "Starry Night",
+      "night": true,
+      "backdrop": "worlds/starry/backdrop.jpg",
+      "backdrop_size": [
+        1080,
+        1400
+      ],
+      "horizon_y": 1080,
+      "ground": "worlds/starry/ground.png",
+      "road": "worlds/starry/road.png",
+      "road_wall": "worlds/starry/road_wall.png",
+      "edge": "worlds/starry/edge.png",
+      "atlas": "atlases/world_starry.png",
+      "clips": {
+        "starry_tree_a": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5153374233128835,
+            0.967710843373494
+          ],
+          "frames": [
+            [
+              4,
+              4,
+              326,
+              415
+            ]
+          ]
+        },
+        "starry_tree_b": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9732394366197183
+          ],
+          "frames": [
+            [
+              334,
+              4,
+              290,
+              426
+            ]
+          ]
+        },
+        "starry_tree_c": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9796703296703297
+          ],
+          "frames": [
+            [
+              628,
+              4,
+              126,
+              364
+            ]
+          ]
+        },
+        "starry_building_a": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8513317191283294
+          ],
+          "frames": [
+            [
+              758,
+              4,
+              402,
+              413
+            ]
+          ]
+        },
+        "starry_building_b": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.8520618556701032
+          ],
+          "frames": [
+            [
+              1164,
+              4,
+              362,
+              388
+            ]
+          ]
+        },
+        "starry_small_a": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5040983606557377,
+            0.8832214765100672
+          ],
+          "frames": [
+            [
+              1530,
+              4,
+              244,
+              149
+            ]
+          ]
+        },
+        "starry_small_b": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.4405940594059406,
+            0.832727272727273
+          ],
+          "frames": [
+            [
+              1778,
+              4,
+              202,
+              110
+            ]
+          ]
+        },
+        "starry_lamp": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.9666666666666667
+          ],
+          "frames": [
+            [
+              4,
+              434,
+              76,
+              432
+            ]
+          ]
+        },
+        "starry_banner": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.21621621621621623,
+            0.9701244813278008
+          ],
+          "frames": [
+            [
+              84,
+              434,
+              148,
+              482
+            ]
+          ]
+        },
+        "starry_glow": {
+          "atlas": "atlases/world_starry.png",
+          "fps": 1,
+          "loop": true,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "frames": [
+            [
+              236,
+              434,
+              128,
+              128
+            ]
+          ]
+        }
+      },
+      "props": {
+        "tree_a": {
+          "clip": "starry_tree_a",
+          "class": "tree"
+        },
+        "tree_b": {
+          "clip": "starry_tree_b",
+          "class": "tree"
+        },
+        "tree_c": {
+          "clip": "starry_tree_c",
+          "class": "tree"
+        },
+        "building_a": {
+          "clip": "starry_building_a",
+          "class": "building"
+        },
+        "building_b": {
+          "clip": "starry_building_b",
+          "class": "building"
+        },
+        "small_a": {
+          "clip": "starry_small_a",
+          "class": "small"
+        },
+        "small_b": {
+          "clip": "starry_small_b",
+          "class": "small"
+        },
+        "lamp": {
+          "clip": "starry_lamp",
+          "class": "pole"
+        },
+        "banner": {
+          "clip": "starry_banner",
+          "class": "pole"
+        }
+      },
+      "prop_ppu": 112.0,
+      "lamp_head": [
+        0.0,
+        3.65
+      ],
+      "mist": "#4a3f8f",
+      "accent": "#7b6cf6",
+      "accent2": "#ffe36b",
+      "sky": [
+        "#0d0b33",
+        "#23206a",
+        "#5a45a0"
+      ],
+      "castle": {
+        "atlas": "atlases/castle_starry.png",
+        "portal": [
+          0.431640625,
+          0.7016666666666667,
+          0.568359375,
+          0.915
+        ],
+        "facades": [
+          "castle_starry_facade_t2",
+          "castle_starry_facade_t3",
+          "castle_starry_facade_t4"
+        ],
+        "banner": "#7b6cf6"
       }
     }
   ],
@@ -49377,14 +49826,19 @@
     "atlases/preview_fire.png",
     "atlases/players_crystal.png",
     "atlases/preview_crystal.png",
-    "atlases/castle_city.png",
-    "atlases/castle_snow.png",
-    "atlases/castle_desert.png",
-    "atlases/castle_tropical.png",
-    "atlases/castle_sky.png",
-    "atlases/castle_royal.png",
-    "atlases/castle_neon.png",
-    "atlases/castle_lava.png"
+    "atlases/castle_bay.png",
+    "atlases/castle_valley.png",
+    "atlases/castle_forest.png",
+    "atlases/castle_candy.png",
+    "atlases/castle_frost.png",
+    "atlases/castle_dunes.png",
+    "atlases/castle_starry.png",
+    "atlases/boss_golem.png",
+    "atlases/boss_ogre.png",
+    "atlases/boss_yeti.png",
+    "atlases/boss_magma.png",
+    "atlases/boss_pharaoh.png",
+    "atlases/boss_shadow.png"
   ],
   "characters": [
     {
@@ -49491,6 +49945,50 @@
       "prefix": "crystal_",
       "atlas": "atlases/players_crystal.png",
       "preview": "atlases/preview_crystal.png"
+    }
+  ],
+  "guardians": [
+    {
+      "id": "knight",
+      "name": "Royal Knight",
+      "prefix": "boss",
+      "atlas": "atlases/boss.png"
+    },
+    {
+      "id": "golem",
+      "name": "Stone Golem",
+      "prefix": "boss_golem",
+      "atlas": "atlases/boss_golem.png"
+    },
+    {
+      "id": "ogre",
+      "name": "Swamp Ogre",
+      "prefix": "boss_ogre",
+      "atlas": "atlases/boss_ogre.png"
+    },
+    {
+      "id": "yeti",
+      "name": "Frost Yeti",
+      "prefix": "boss_yeti",
+      "atlas": "atlases/boss_yeti.png"
+    },
+    {
+      "id": "magma",
+      "name": "Magma Brute",
+      "prefix": "boss_magma",
+      "atlas": "atlases/boss_magma.png"
+    },
+    {
+      "id": "pharaoh",
+      "name": "Sand Pharaoh",
+      "prefix": "boss_pharaoh",
+      "atlas": "atlases/boss_pharaoh.png"
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Samurai",
+      "prefix": "boss_shadow",
+      "atlas": "atlases/boss_shadow.png"
     }
   ]
 }

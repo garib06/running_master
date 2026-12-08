@@ -212,7 +212,9 @@ class Camera:
     ss: int = 3
 
 
-def render(scene: Scene, cam: Camera, outline: float = 1.1, ink: bool = True, light: float = 1.0) -> Image.Image:
+def render(scene: Scene, cam: Camera, outline: float = 1.1, ink: bool = True, light: float = 1.0, toy: bool = False) -> Image.Image:
+    """toy=True: clean plastic-toy look (no albedo mottling, flatter and
+    brighter light, soft warm rim, lighter same-hue outline and inner ink)."""
     ss = cam.ss
     W, H = cam.size[0] * ss, cam.size[1] * ss
     scale = cam.ppu * ss
@@ -258,7 +260,7 @@ def render(scene: Scene, cam: Camera, outline: float = 1.1, ink: bool = True, li
             a = np.broadcast_to(np.array(mat.color, np.float32), z.shape + (3,)).copy()
         else:
             a = albedo
-        if mat.noise:
+        if mat.noise and not toy:
             nz = _noise3(P, mat.noise_scale, pid % 7)
             a = a * (1.0 + mat.noise * nz[..., None])
         alb[sl][win] = a[win]
@@ -388,14 +390,21 @@ def render(scene: Scene, cam: Camera, outline: float = 1.1, ink: bool = True, li
     ndl = nrm @ SUN
     wrap = np.clip((ndl + 0.35) / 1.35, 0, 1)
     sky = 0.5 + 0.5 * np.clip(nrm[..., 1], -1, 1)
-    lit = (0.34 + 0.20 * sky + 0.66 * wrap) * light
     view = np.clip(-(nrm @ d), 0, 1)
-    lit *= 1.0 - 0.30 * (1.0 - view) ** 2.5
+    if toy:
+        lit = (0.50 + 0.20 * sky + 0.50 * wrap) * light
+        lit *= 1.0 - 0.16 * (1.0 - view) ** 2.5
+    else:
+        lit = (0.34 + 0.20 * sky + 0.66 * wrap) * light
+        lit *= 1.0 - 0.30 * (1.0 - view) ** 2.5
     lit *= 0.80 + 0.20 * np.clip(posy / 0.6, 0, 1)  # ground occlusion
     half = SUN - d
     half /= np.linalg.norm(half)
-    spec = spc * np.clip(nrm @ half, 0, 1) ** 24
-    col = alb * lit[..., None] + spec[..., None]
+    spec = spc * np.clip(nrm @ half, 0, 1) ** (16 if toy else 24)
+    col = alb * lit[..., None] + spec[..., None] * (1.3 if toy else 1.0)
+    if toy:
+        rim = (1.0 - view) ** 3 * np.clip(nrm[..., 1] * 0.5 + 0.5, 0, 1) * 0.16
+        col = col + rim[..., None] * np.array([1.0, 0.92, 0.82], np.float32)
     col = col * (1 - emi[..., None]) + alb * emi[..., None] * 1.15 + np.clip(alb - 0.6, 0, None) * emi[..., None] * 0.3
 
     if ink:
@@ -410,7 +419,7 @@ def render(scene: Scene, cam: Camera, outline: float = 1.1, ink: bool = True, li
             inkm |= edge & (diff > 0)
             inkm |= np.roll(np.roll(edge & (diff < 0), -sy_, 0), -sx_, 1)
         inkm &= cover
-        col = np.where(inkm[..., None], col * 0.55, col)
+        col = np.where(inkm[..., None], col * (0.78 if toy else 0.55), col)
 
     alpha = cover.astype(np.float32)
     if outline > 0:
@@ -419,7 +428,7 @@ def render(scene: Scene, cam: Camera, outline: float = 1.1, ink: bool = True, li
         yy, xx = np.mgrid[-k : k + 1, -k : k + 1]
         disk = (xx * xx + yy * yy) <= r_out * r_out
         ring = ndimage.binary_dilation(cover, structure=disk) & ~cover
-        dark = np.stack([ndimage.grey_dilation(col[..., i] * cover, footprint=disk) for i in range(3)], -1) * 0.32
+        dark = np.stack([ndimage.grey_dilation(col[..., i] * cover, footprint=disk) for i in range(3)], -1) * (0.5 if toy else 0.32)
         col = np.where(ring[..., None], dark, col)
         alpha = np.where(ring, 0.9, alpha)
 

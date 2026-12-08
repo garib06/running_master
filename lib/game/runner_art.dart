@@ -58,6 +58,12 @@ class RunnerArt {
   /// Character sheets kept in memory: the selected runner plus the most
   /// recently previewed ones in the Store.
   static const int _keepCharacters = 3;
+
+  // Store previews (turntable sheets only, ~2 MB each), kept apart from the
+  // full gameplay sheets so browsing never decodes a 22 MB runner atlas.
+  static const int _keepPreviews = 6;
+  final Map<String, Future<void>> _previewLoads = {};
+  final List<String> _previewOrder = [];
   late final Future<void> ready = _load();
 
   // Loaded worlds (at most [_keepWorlds]); the most recently requested last.
@@ -175,11 +181,96 @@ class RunnerArt {
       _characterLoads.remove(old);
       final c = character(old);
       if (c == null || c.id == 'classic') continue;
-      for (final path in [c.atlas, c.preview]) {
-        atlases.remove(path);
-        images.clear(path);
+      _drop(c.atlas);
+      if (!_previewOrder.contains(old)) {
+        _previewLoads.remove(old);
+        _drop(c.preview);
       }
     }
+  }
+
+  void _drop(String path) {
+    atlases.remove(path);
+    images.clear(path);
+  }
+
+  /// True once the Store turntable sheet of character [id] is in memory.
+  bool isPreviewLoaded(String id) {
+    final c = character(id);
+    return c != null && atlases.containsKey(c.preview);
+  }
+
+  /// Loads (once) only the Store turntable sheet of character [id]. The
+  /// [_keepPreviews] most recently browsed previews stay in memory.
+  Future<void> loadPreview(String id) async {
+    await ready;
+    final c = character(id);
+    if (c == null) return;
+    _previewOrder
+      ..remove(id)
+      ..add(id);
+    if (atlases.containsKey(c.preview)) {
+      _evictPreviews();
+      return;
+    }
+    final pending = _previewLoads[id];
+    if (pending != null) return pending;
+    final future = () async {
+      final img = await images.load(c.preview);
+      if (!_previewOrder.contains(id) && !_characterOrder.contains(id)) {
+        return;
+      }
+      atlases[c.preview] = img;
+      _warmUpload([img]);
+      _evictPreviews();
+    }();
+    _previewLoads[id] = future;
+    return future;
+  }
+
+  void _evictPreviews() {
+    while (_previewOrder.length > _keepPreviews) {
+      final old = _previewOrder.removeAt(0);
+      _previewLoads.remove(old);
+      final c = character(old);
+      if (c == null || c.id == 'classic' || _characterOrder.contains(old)) {
+        continue;
+      }
+      _drop(c.preview);
+    }
+  }
+
+  // Guardian sheets loaded on demand (the knight's is always loaded).
+  static const int _keepGuardians = 2;
+  final Map<String, Future<void>> _guardianLoads = {};
+  final List<String> _guardianOrder = [];
+
+  /// True when the Guardian sheet [atlasPath] can be drawn.
+  bool isGuardianLoaded(String atlasPath) => atlases.containsKey(atlasPath);
+
+  /// Loads (once) the Guardian sheet [atlasPath]; the [_keepGuardians] most
+  /// recently requested stay in memory besides the knight's.
+  Future<void> loadGuardian(String atlasPath) async {
+    await ready;
+    if (atlasPath == 'atlases/boss.png') return;
+    _guardianOrder
+      ..remove(atlasPath)
+      ..add(atlasPath);
+    final pending = _guardianLoads[atlasPath];
+    if (pending != null) return pending;
+    final future = () async {
+      final img = await images.load(atlasPath);
+      if (!_guardianOrder.contains(atlasPath)) return;
+      atlases[atlasPath] = img;
+      _warmUpload([img]);
+      while (_guardianOrder.length > _keepGuardians) {
+        final old = _guardianOrder.removeAt(0);
+        _guardianLoads.remove(old);
+        _drop(old);
+      }
+    }();
+    _guardianLoads[atlasPath] = future;
+    return future;
   }
 
   /// The world [index] if it is loaded, otherwise the last loaded one.

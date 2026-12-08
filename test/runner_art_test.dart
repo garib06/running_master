@@ -282,7 +282,7 @@ void main() {
     });
     tearDownAll(() => art.images.clearCache());
 
-    test('8 worlds in level order with every asset', () async {
+    test('7 painted worlds in level order with every asset', () async {
       expect(art.worlds.map((w) => w.id).toList(), [
         for (final t in WorldTheme.all) t.id,
       ]);
@@ -351,15 +351,16 @@ void main() {
 
     test('world index follows the level and never repeats back to back', () {
       for (var level = 1; level < 40; level++) {
-        expect(WorldTheme.indexForLevel(level), (level - 1) % 8);
+        expect(WorldTheme.indexForLevel(level), (level - 1) % 7);
         expect(
           WorldTheme.indexForLevel(level),
           isNot(WorldTheme.indexForLevel(level + 1)),
         );
       }
-      expect(WorldTheme.forLevel(1).id, 'city');
-      expect(WorldTheme.forLevel(8).id, 'lava');
-      expect(WorldTheme.forLevel(9).id, 'city');
+      expect(WorldTheme.count, 7);
+      expect(WorldTheme.forLevel(1).id, 'bay');
+      expect(WorldTheme.forLevel(7).id, 'starry');
+      expect(WorldTheme.forLevel(8).id, 'bay');
     });
   });
 }

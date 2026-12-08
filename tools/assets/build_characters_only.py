@@ -93,7 +93,9 @@ def main() -> None:
     atlases.append('atlases/portraits.png')
 
     metadata['atlases'] = atlases + lazy
-    metadata['lazy_atlases'] = lazy
+    # Keep other lazily loaded sheets (Guardians) listed.
+    keep = [a for a in metadata.get('lazy_atlases', []) if not a.startswith(('atlases/players_', 'atlases/preview_'))]
+    metadata['lazy_atlases'] = keep + lazy
     metadata['characters'] = roster
     meta_path.write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
 

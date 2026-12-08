@@ -17,6 +17,11 @@ enum Sfx {
   crowdCheer,
   fanfare,
   firework,
+  bossRoar,
+  bossDrums,
+  bossHit,
+  bossKnockout,
+  bossDefeat,
 }
 
 /// Static description of one sound effect.
@@ -76,7 +81,73 @@ const Map<Sfx, SfxCue> sfxCues = {
     cooldownMs: 220,
     maxVoices: 3,
   ),
+  // Guardian fight.
+  Sfx.bossRoar: SfxCue('$_sfxDir/boss_roar.wav', volume: .8, cooldownMs: 1500),
+  Sfx.bossDrums: SfxCue(
+    '$_sfxDir/boss_drums.wav',
+    volume: .78,
+    cooldownMs: 1500,
+  ),
+  // Recorded punches (CC0), cycled so blows never repeat back to back.
+  Sfx.bossHit: SfxCue(
+    '$_sfxDir/boss_punch_1.wav',
+    volume: .6,
+    cooldownMs: 170,
+    maxVoices: 3,
+  ),
+  Sfx.bossKnockout: SfxCue(
+    '$_sfxDir/boss_knockout.wav',
+    volume: .9,
+    cooldownMs: 1500,
+  ),
+  Sfx.bossDefeat: SfxCue(
+    '$_sfxDir/boss_defeat.wav',
+    volume: .85,
+    cooldownMs: 1500,
+  ),
 };
+
+/// Guardians with their own roar / hit / defeat voices (the knight uses the
+/// classic boss cues).
+const List<String> guardianVoiceIds = [
+  'golem',
+  'ogre',
+  'yeti',
+  'magma',
+  'pharaoh',
+  'shadow',
+];
+
+/// The recorded punch takes Guardian blows cycle through.
+const List<String> bossPunchAssets = [
+  '$_sfxDir/boss_punch_1.wav',
+  '$_sfxDir/boss_punch_2.wav',
+  '$_sfxDir/boss_punch_3.wav',
+  '$_sfxDir/boss_punch_4.wav',
+];
+
+/// The asset played for [sfx] in a fight against [guardian]: the Guardian's
+/// own voice for its roar and defeat, otherwise the shared cue.
+String sfxAssetFor(Sfx sfx, {String? guardian}) {
+  final cue = sfxCues[sfx]!;
+  if (guardian == null || !guardianVoiceIds.contains(guardian)) {
+    return cue.asset;
+  }
+  final kind = switch (sfx) {
+    Sfx.bossRoar => 'roar',
+    Sfx.bossDefeat => 'defeat',
+    _ => null,
+  };
+  return kind == null ? cue.asset : '$_sfxDir/boss_${guardian}_$kind.wav';
+}
+
+/// Every Guardian voice and punch file, preloaded with the shared cues.
+final List<String> guardianSfxAssets = [
+  for (final g in guardianVoiceIds)
+    for (final sfx in const [Sfx.bossRoar, Sfx.bossDefeat])
+      sfxAssetFor(sfx, guardian: g),
+  ...bossPunchAssets,
+];
 
 /// Low-level audio engine used by [RunnerAudioService]; swappable in tests.
 abstract interface class SfxBackend {
@@ -139,6 +210,7 @@ class RunnerAudioService {
     SoLoudSfxBackend(),
   );
   static const String _prefKey = 'running_master.sound_enabled';
+  static const String _vibrationKey = 'running_master.vibration';
 
   final SfxBackend _backend;
   final ValueNotifier<bool> soundEnabledListenable = ValueNotifier<bool>(true);
@@ -149,12 +221,28 @@ class RunnerAudioService {
 
   bool get soundEnabled => soundEnabledListenable.value;
 
+  /// Haptic feedback on gates and hits (Settings > Vibration).
+  final ValueNotifier<bool> vibrationEnabledListenable = ValueNotifier<bool>(
+    true,
+  );
+  bool get vibrationEnabled => vibrationEnabledListenable.value;
+
+  Future<void> setVibrationEnabled(bool enabled) async {
+    if (vibrationEnabledListenable.value == enabled) return;
+    vibrationEnabledListenable.value = enabled;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_vibrationKey, enabled);
+    } catch (_) {}
+  }
+
   Future<void> init() => _initFuture ??= _init();
 
   Future<void> _init() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       soundEnabledListenable.value = prefs.getBool(_prefKey) ?? true;
+      vibrationEnabledListenable.value = prefs.getBool(_vibrationKey) ?? true;
     } catch (_) {}
 
     try {
@@ -163,7 +251,10 @@ class RunnerAudioService {
       // Audio stays optional in headless/test runs and on broken devices.
       return;
     }
-    for (final asset in {for (final cue in sfxCues.values) cue.asset}) {
+    for (final asset in {
+      for (final cue in sfxCues.values) cue.asset,
+      ...guardianSfxAssets,
+    }) {
       try {
         await _backend.load(asset);
       } catch (_) {}
@@ -197,7 +288,12 @@ class RunnerAudioService {
 
   /// Plays [sfx] unless sound is off, the app is backgrounded, or the cue is
   /// still cooling down. Never blocks the caller.
-  void play(Sfx sfx, {double volumeScale = 1}) {
+  void play(
+    Sfx sfx, {
+    double volumeScale = 1,
+    String? guardian,
+    String? asset,
+  }) {
     if (!soundEnabled || !_appActive) return;
     final cue = sfxCues[sfx]!;
     if (cue.cooldownMs > 0) {
@@ -209,7 +305,7 @@ class RunnerAudioService {
     }
     try {
       _backend.play(
-        cue.asset,
+        asset ?? sfxAssetFor(sfx, guardian: guardian),
         volume: (cue.volume * volumeScale).clamp(0.0, 1.0),
         maxVoices: cue.maxVoices,
       );
@@ -235,6 +331,34 @@ class RunnerAudioService {
   void playCastleCaptured() => play(Sfx.castleCaptured);
 
   void playDefeat() => play(Sfx.defeat);
+
+  /// The Guardian growls as he comes into view.
+  void playBossRoar([String? guardian]) =>
+      play(Sfx.bossRoar, guardian: guardian);
+
+  /// War drums as the Guardian fight starts.
+  void playBossDrums() => play(Sfx.bossDrums);
+
+  /// A heavy blow landing in the Guardian fight (throttled by its cue).
+  void playBossHit() {
+    // Next punch take, a touch louder or softer each time, so a long fight
+    // sounds like a real brawl rather than one clip on repeat.
+    final k = _punch++;
+    play(
+      Sfx.bossHit,
+      asset: bossPunchAssets[k % bossPunchAssets.length],
+      volumeScale: const [1.0, .9, 1.08, .94][k % 4],
+    );
+  }
+
+  int _punch = 0;
+
+  /// The knockout blow that pops the Guardian.
+  void playBossKnockout() => play(Sfx.bossKnockout);
+
+  /// The Guardian falls.
+  void playBossDefeat([String? guardian]) =>
+      play(Sfx.bossDefeat, guardian: guardian);
 
   void _setMuted(bool muted) {
     try {

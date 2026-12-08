@@ -82,9 +82,16 @@ class RunnerHeroShowcaseGame extends FlameGame {
 
     final pedClip = art.clips['home_pedestal']!;
     final pedSrc = pedClip.frames.first;
-    final pedW = (210.0 * unit).clamp(135.0, size.x * .62);
+    // Lower bounds never exceed the box (small boxes must not throw).
+    final pedW = (210.0 * unit)
+        .clamp(math.min(135.0, size.x * .62), size.x * .62)
+        .toDouble();
     final pedH = pedW * (pedSrc.height / pedSrc.width);
-    final heroH = (214.0 * unit).clamp(132.0, size.y * .34) * pop;
+    final heroH =
+        (214.0 * unit)
+            .clamp(math.min(132.0, size.y * .34), size.y * .34)
+            .toDouble() *
+        pop;
     final footCenter = Offset(pedCenter.dx, pedCenter.dy - pedH * .10);
 
     // Warm royal halo behind the hero and a golden pool of light on the deck.

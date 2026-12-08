@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:running_master/game/running_master_game.dart';
@@ -52,6 +53,33 @@ void main() {
           .length;
       expect(loaded, lessThanOrEqualTo(4));
     });
+  });
+
+  test('Store previews load without the full gameplay sheets', () async {
+    final art = RunnerArt();
+    addTearDown(art.images.clearCache);
+    await art.ready;
+    for (final id in ['hero', 'ninja', 'robot', 'knight', 'pirate', 'fire']) {
+      await art.loadPreview(id);
+      expect(art.isPreviewLoaded(id), isTrue, reason: id);
+      expect(art.isCharacterLoaded(id), isFalse, reason: id);
+    }
+    expect(art.atlases.keys.where((k) => k.startsWith('atlases/players_')), [
+      'atlases/players_classic.png',
+    ]);
+    // Browsing further keeps a bounded number of previews.
+    for (final id in ['samurai', 'viking', 'skeleton', 'ice', 'crystal']) {
+      await art.loadPreview(id);
+    }
+    final previews = art.atlases.keys.where(
+      (k) =>
+          k.startsWith('atlases/preview_') &&
+          k != 'atlases/preview_classic.png',
+    );
+    expect(previews.length, lessThanOrEqualTo(6));
+    // Picking one still loads its full sheet.
+    await art.loadCharacter('crystal');
+    expect(art.isCharacterLoaded('crystal'), isTrue);
   });
 
   group('buying', () {
@@ -125,8 +153,110 @@ void main() {
       // Tap a card: focus moves and the button offers to buy it.
       await tester.tap(find.byKey(const ValueKey('store-card-hero')));
       await tester.pump(const Duration(milliseconds: 50));
-      expect(find.textContaining('BUY'), findsOneWidget, reason: '$size');
+      expect(find.textContaining('Buy'), findsOneWidget, reason: '$size');
+      // Upgrades tab fits too.
+      await tester.tap(find.byKey(const ValueKey('store-tab-1')));
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(tester.takeException(), isNull, reason: 'upgrades $size');
+      expect(find.byKey(const ValueKey('store-upgrade-army')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('store-tab-0')));
+      await tester.pump(const Duration(milliseconds: 50));
     }
+    await tester.pumpWidget(const SizedBox());
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+    game.dispose();
+  });
+
+  testWidgets('the turning character repaints alone, not the card grid', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'running_master.coins': 500});
+    final game = RunningMasterGame();
+    await tester.runAsync(() async {
+      await game.loadProgress();
+      await game.art.ready;
+    });
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: StoreScreen(game: game)),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    RenderRepaintBoundary boundaryAbove(Finder f) => tester.renderObject(
+      find.ancestor(of: f, matching: find.byType(RepaintBoundary)).first,
+    ) as RenderRepaintBoundary;
+    final grid = boundaryAbove(find.byType(GridView));
+    final spin = boundaryAbove(
+      find.byWidgetPredicate(
+        (w) =>
+            w is CustomPaint &&
+            w.painter.runtimeType.toString() == '_SpinPainter',
+      ),
+    );
+    final gridBefore =
+        grid.debugSymmetricPaintCount + grid.debugAsymmetricPaintCount;
+    final spinBefore =
+        spin.debugSymmetricPaintCount + spin.debugAsymmetricPaintCount;
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    final gridPaints =
+        grid.debugSymmetricPaintCount +
+        grid.debugAsymmetricPaintCount -
+        gridBefore;
+    final spinPaints =
+        spin.debugSymmetricPaintCount +
+        spin.debugAsymmetricPaintCount -
+        spinBefore;
+    expect(gridPaints, 0);
+    expect(spinPaints, greaterThan(0));
+    // About 4 frames a second for a 16-frame turn in 4 s, not 60.
+    expect(spinPaints, lessThan(20));
+    await tester.pumpWidget(const SizedBox());
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+    game.dispose();
+  });
+
+  testWidgets('Upgrades tab buys Army and Income with coins', (tester) async {
+    SharedPreferences.setMockInitialValues({'running_master.coins': 120});
+    final game = RunningMasterGame();
+    await tester.runAsync(() async {
+      await game.loadProgress();
+      await game.art.ready;
+    });
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: StoreScreen(game: game)),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('store-tab-1')));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(game.upgradeCost(army: true), 50);
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const ValueKey('buy-army')));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump();
+    expect(game.armyUpgrade, 1);
+    expect(game.coins, 70);
+    expect(game.upgradeCost(army: true), 90);
+    // 70 < 90: refused, nothing spent.
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const ValueKey('buy-army')));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(game.armyUpgrade, 1);
+    expect(game.coins, 70);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getInt('running_master.army'), 1);
+    expect(prefs.getInt('running_master.coins'), 70);
     await tester.pumpWidget(const SizedBox());
     tester.view.resetPhysicalSize();
     tester.view.resetDevicePixelRatio();

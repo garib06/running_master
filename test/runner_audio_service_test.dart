@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:running_master/game/audio/runner_audio_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,16 +51,97 @@ void main() {
       expect(cue.volume, inInclusiveRange(0, 1));
       expect(cue.maxVoices, switch (sfx) {
         Sfx.balloonPop => 4,
-        Sfx.firework => 3,
+        Sfx.firework || Sfx.bossHit => 3,
         _ => 2,
       });
     }
   });
 
+  test('every cue file ships with the app', () {
+    for (final cue in sfxCues.values) {
+      expect(File(cue.asset).existsSync(), isTrue, reason: cue.asset);
+    }
+  });
+
+  test('Guardian fight cues play their own sounds', () {
+    audio
+      ..playBossRoar()
+      ..playBossDrums()
+      ..playBossHit()
+      ..playBossKnockout()
+      ..playBossDefeat();
+    expect(backend.played.map((p) => p.asset), [
+      'assets/audio/sfx/boss_roar.wav',
+      'assets/audio/sfx/boss_drums.wav',
+      'assets/audio/sfx/boss_punch_1.wav',
+      'assets/audio/sfx/boss_knockout.wav',
+      'assets/audio/sfx/boss_defeat.wav',
+    ]);
+  });
+
+  test('Guardian blows cycle through the recorded punch takes', () async {
+    for (var i = 0; i < 5; i++) {
+      audio.playBossHit();
+      await Future<void>.delayed(const Duration(milliseconds: 190));
+    }
+    expect(backend.played.map((p) => p.asset), [
+      ...bossPunchAssets,
+      bossPunchAssets.first,
+    ]);
+    // Neighbouring blows differ in loudness too.
+    final v = backend.played.map((p) => p.volume).toList();
+    for (var i = 1; i < v.length; i++) {
+      expect(v[i], isNot(v[i - 1]));
+    }
+  });
+
+  test('normal enemy fights have no fight cue: only the pop', () {
+    expect(Sfx.values.map((s) => s.name), isNot(contains('enemyHit')));
+    expect(Sfx.values.map((s) => s.name), isNot(contains('enemyCharge')));
+  });
+
+  test('every recorded sound is credited', () {
+    final credits = File('assets/audio/sfx/CREDITS.md').readAsStringSync();
+    for (final f in [
+      'boss_punch_1.wav',
+      'boss_knockout.wav',
+      'door_open.wav',
+      'crowd_cheer.wav',
+      'fanfare.wav',
+      'castle_captured.wav',
+    ]) {
+      expect(credits, contains(f));
+      expect(File('assets/audio/sfx/$f').existsSync(), isTrue, reason: f);
+    }
+    expect(credits, contains('CC-BY 4.0'));
+  });
+
+  test('Guardian hits are throttled so a big fight does not stack them', () {
+    for (var i = 0; i < 10; i++) {
+      audio.playBossHit();
+    }
+    expect(backend.played, hasLength(1));
+  });
+
   test('init preloads every distinct cue asset once', () {
-    final assets = {for (final cue in sfxCues.values) cue.asset};
+    final assets = {
+      for (final cue in sfxCues.values) cue.asset,
+      ...guardianSfxAssets,
+    };
     expect(backend.initialised, isTrue);
     expect(backend.loaded, unorderedEquals(assets));
+  });
+
+  test('each Guardian fight uses its own voice', () {
+    audio.playBossRoar('yeti');
+    audio.playBossRoar('ogre'); // still cooling down: same cue
+    audio.playBossDefeat('magma');
+    audio.playBossDrums();
+    expect(backend.played.map((p) => p.asset), [
+      'assets/audio/sfx/boss_yeti_roar.wav',
+      'assets/audio/sfx/boss_magma_defeat.wav',
+      sfxCues[Sfx.bossDrums]!.asset,
+    ]);
   });
 
   test('init survives a failing backend and play stays silent', () async {
@@ -145,6 +228,16 @@ void main() {
     expect(backend.played, isEmpty);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('running_master.sound_enabled'), isFalse);
+  });
+
+  test('vibration setting persists and reloads', () async {
+    expect(audio.vibrationEnabled, isTrue);
+    await audio.setVibrationEnabled(false);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('running_master.vibration'), isFalse);
+    final next = RunnerAudioService.withBackend(_FakeBackend());
+    await next.init();
+    expect(next.vibrationEnabled, isFalse);
   });
 
   test('inactive app mutes, plays nothing, and resume restores', () {

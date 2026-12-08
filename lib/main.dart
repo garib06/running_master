@@ -6,10 +6,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'game/audio/runner_audio_service.dart';
 import 'game/flame/runner_flame_view.dart';
+import 'game/levels/level_definition.dart';
 import 'game/performance/performance_manager.dart';
 import 'game/runner_art.dart';
 import 'game/running_master_game.dart';
 import 'game/ui/game_widgets.dart';
+import 'game/ui/pastel_widgets.dart';
+import 'game/ui/result_popups.dart';
 import 'game/ui/store_screen.dart';
 import 'game/world_theme.dart';
 import 'utils/play_referral_service.dart';
@@ -78,6 +81,9 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
 
   bool showGame = false;
 
+  /// True once progress is loaded and the live level scene can be shown.
+  bool _sceneReady = false;
+
   /// Home backdrop: the generated skyline of the next level's world.
   static String _homeBackdropAsset(WorldTheme world) =>
       '${RunnerArt.root}worlds/${world.id}/backdrop.jpg';
@@ -113,6 +119,7 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
       game.loadProgress().then((_) {
         unawaited(game.art.loadWorld(game.worldIndex));
         unawaited(game.art.loadWorld(game.worldIndex + 1));
+        if (mounted) _prepareHomeScene();
       }),
     );
     unawaited(game.art.ready);
@@ -162,486 +169,343 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (!showGame) ...[
-            Image(
-              image: AssetImage(_homeBackdropAsset(world)),
-              fit: BoxFit.cover,
-              alignment: const Alignment(0, .35),
-              gaplessPlayback: true,
-            ),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0x180a1c52),
-                    Color(0x00133775),
-                    Color(0x5512235c),
-                    Color(0xbb141d54),
-                  ],
-                  stops: [0, .34, .68, 1],
-                ),
-              ),
-            ),
-            Positioned.fill(
-              child: IgnorePointer(
-                child: RepaintBoundary(
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: _homeActive,
-                    builder: (context, active, _) =>
-                        RunnerSpritePortrait(game: game, active: active),
-                  ),
-                ),
-              ),
-            ),
+          // Painted backdrop until the live scene is up.
+          Image(
+            image: AssetImage(_homeBackdropAsset(world)),
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, .35),
+            gaplessPlayback: true,
+          ),
+          // One live scene for Home and gameplay: Home shows this level's
+          // start (road, props, crowd waiting) and tapping it begins the run.
+          if (_sceneReady) _scene(),
+          if (!showGame)
             ValueListenableBuilder<bool>(
               valueListenable: _homeActive,
               builder: (context, active, child) =>
                   TickerMode(enabled: active, child: child!),
               child: _homeView(),
-            ),
-          ] else
-            _runView(),
+            )
+          else
+            _runOverlays(),
         ],
       ),
     );
   }
 
-  Widget _homeView() => SafeArea(
-    child: LayoutBuilder(
-      builder: (context, constraints) {
-        final armyCost = 50 + game.armyUpgrade * 40;
-        final incomeCost = 50 + game.incomeUpgrade * 40;
-        final media = MediaQuery.of(context);
-        final clampedScale = media.textScaler.scale(1.0).clamp(1.0, 1.15);
+  /// Puts this level's start on screen behind Home: crowd waiting at the line.
+  void _prepareHomeScene() {
+    if (showGame) return;
+    if (game.state != RunnerState.ready) game.startRun();
+    if (!_sceneReady && mounted) setState(() => _sceneReady = true);
+  }
 
-        final h = constraints.maxHeight;
-        final w = constraints.maxWidth;
-        final compact = h < 690;
-        final tiny = h < 590;
-        final narrow = w < 360;
+  void _startFromHome() {
+    if (showGame) return;
+    setState(() {
+      showGame = true;
+      _sceneReady = true;
+    });
+    _syncHomeActive();
+    if (game.state == RunnerState.ready) {
+      game.beginRun();
+    } else {
+      game.startRun(autoStart: true);
+    }
+  }
 
-        final logoScale = ((h - 260) / 480).clamp(.60, 1.04);
-        final hPad = narrow ? 12.0 : 18.0;
-        final gapH = narrow ? 8.0 : 12.0;
-        final topPad = tiny ? 4.0 : (compact ? 7.0 : 10.0);
-        final bottomPad = tiny ? 8.0 : (compact ? 11.0 : 16.0);
-        final playHeight = tiny ? 48.0 : (compact ? 54.0 : 64.0);
-        final playFont = tiny ? 17.5 : (compact ? 19.0 : 21.0);
-        final actionHeight = tiny ? 50.0 : (compact ? 58.0 : 72.0);
-        final actionFont = tiny ? 10.0 : (compact ? 10.5 : 11.5);
-
-        return MediaQuery(
-          data: media.copyWith(textScaler: TextScaler.linear(clampedScale)),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: SizedBox(
-                height: h,
-                width: double.infinity,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(hPad, topPad, hPad, bottomPad),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          GameActionTile(
-                            icon: Icons.settings_rounded,
-                            label: '',
-                            compact: true,
-                            height: compact ? 42 : 46,
-                            onTap: _showHelp,
-                          ),
-                          const Spacer(),
-                          GameCoinPill(
-                            amount: game.coins,
-                            height: compact ? 38 : null,
-                            fontSize: compact ? 15.5 : 17,
-                            iconSize: compact ? 22 : 26,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: tiny ? 2 : 6),
-                      GameBrandLogo(scale: logoScale),
-                      SizedBox(height: tiny ? 4 : (compact ? 6 : 10)),
-                      GameWorldLevelBadge(
-                        world: WorldTheme.forLevel(game.level),
-                        next: tiny ? null : WorldTheme.forLevel(game.level + 1),
-                        level: game.level,
-                        compact: compact,
-                      ),
-                      const Expanded(child: SizedBox.expand()),
-                      SizedBox(
-                        width: double.infinity,
-                        child: GameBigButton(
-                          label: 'PLAY LEVEL ${game.level}',
-                          icon: Icons.play_arrow_rounded,
-                          height: playHeight,
-                          fontSize: playFont,
-                          onPressed: () async {
-                            await game.loadProgress();
-                            if (!mounted) return;
-                            setState(() => showGame = true);
-                            _syncHomeActive();
-                            game.startRun(autoStart: true);
-                          },
-                        ),
-                      ),
-                      SizedBox(height: tiny ? 8 : (compact ? 10 : 14)),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: GameUpgradeCard(
-                              army: true,
-                              tier: game.armyUpgrade,
-                              cost: armyCost,
-                              affordable: game.coins >= armyCost,
-                              compact: compact,
-                              onTap: () => _upgrade(true),
-                            ),
-                          ),
-                          SizedBox(width: gapH),
-                          Expanded(
-                            child: GameUpgradeCard(
-                              army: false,
-                              tier: game.incomeUpgrade,
-                              cost: incomeCost,
-                              affordable: game.coins >= incomeCost,
-                              compact: compact,
-                              onTap: () => _upgrade(false),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: tiny ? 7 : (compact ? 9 : 12)),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: GameActionTile(
-                              icon: Icons.storefront_rounded,
-                              label: 'STORE',
-                              height: actionHeight,
-                              fontSize: actionFont,
-                              onTap: _showCollection,
-                            ),
-                          ),
-                          SizedBox(width: gapH),
-                          Expanded(
-                            child: GameActionTile(
-                              icon: Icons.castle_rounded,
-                              label: 'KINGDOM',
-                              height: actionHeight,
-                              fontSize: actionFont,
-                              onTap: _showKingdom,
-                            ),
-                          ),
-                          SizedBox(width: gapH),
-                          Expanded(
-                            child: GameActionTile(
-                              icon: Icons.groups_rounded,
-                              label: 'REFERRAL',
-                              height: actionHeight,
-                              fontSize: actionFont,
-                              onTap: _showReferral,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+  Widget _homeView() => Stack(
+    fit: StackFit.expand,
+    children: [
+      // Tap or swipe anywhere on the scene to start the level.
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _startFromHome,
+        onHorizontalDragStart: (_) => _startFromHome(),
+        child: const IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x611d1a4f),
+                  Color(0x001d1a4f),
+                  Color(0x001d1a4f),
+                  Color(0x4d1d1a4f),
+                ],
+                stops: [0, .3, .7, 1],
               ),
             ),
           ),
-        );
-      },
-    ),
+        ),
+      ),
+      SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final media = MediaQuery.of(context);
+            final clampedScale = media.textScaler.scale(1.0).clamp(1.0, 1.15);
+            final h = constraints.maxHeight;
+            final w = constraints.maxWidth;
+            final compact = h < 690;
+            final tiny = h < 590;
+            final narrow = w < 360;
+            final world = WorldTheme.forLevel(game.level);
+            final hPad = narrow ? 12.0 : 18.0;
+            final square = compact ? 40.0 : 46.0;
+
+            return MediaQuery(
+              data: media.copyWith(textScaler: TextScaler.linear(clampedScale)),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      hPad,
+                      tiny ? 6 : 10,
+                      hPad,
+                      tiny ? 12 : 24,
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            PastelSquareButton(
+                              key: const ValueKey('home-settings'),
+                              icon: Icons.settings_rounded,
+                              size: square,
+                              onTap: _showHelp,
+                            ),
+                            const SizedBox(width: 10),
+                            PastelSquareButton(
+                              key: const ValueKey('home-store'),
+                              icon: Icons.storefront_rounded,
+                              variant: PastelVariant.pink,
+                              size: square,
+                              onTap: _showCollection,
+                            ),
+                            const Spacer(),
+                            PastelCoinPill(
+                              amount: game.coins,
+                              height: compact ? 34 : 38,
+                              onPlus: _showCollection,
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: tiny ? 2 : 6),
+                        IgnorePointer(
+                          child: GameBrandLogo(
+                            scale: ((h - 300) / 620).clamp(.5, .8),
+                            emblem: !tiny,
+                          ),
+                        ),
+                        SizedBox(height: tiny ? 2 : 4),
+                        IgnorePointer(
+                          child: FractionallySizedBox(
+                            widthFactor: narrow ? .96 : .86,
+                            child: PastelRibbon(
+                              key: const ValueKey('home-level'),
+                              text:
+                                  '${world.name.toUpperCase()}  ·  LEVEL ${game.level}',
+                              fontSize: compact ? 13 : 15,
+                            ),
+                          ),
+                        ),
+                        const Spacer(),
+                        GestureDetector(
+                          key: const ValueKey('home-play'),
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _startFromHome,
+                          child: PastelTapHint(
+                            label: 'TAP TO START',
+                            size: tiny ? 50 : (compact ? 56 : 64),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ],
   );
 
-  void _showCollection() => _openHomeDialog(
+  void _showCollection({int tab = 0}) => _openHomeDialog(
     () => Navigator.of(context).push<void>(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 220),
-        pageBuilder: (context, _, _) => StoreScreen(game: game),
+        pageBuilder: (context, _, _) =>
+            StoreScreen(game: game, initialTab: tab),
         transitionsBuilder: (context, anim, _, child) =>
             FadeTransition(opacity: anim, child: child),
       ),
     ),
   );
 
-  void _showKingdom() => _openHomeDialog(
-    () => showDialog<void>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: EdgeInsets.zero,
-        child: GameModalCard(
-          title: 'YOUR KINGDOM',
-          subtitle: '${game.level - 1} castles captured',
-          icon: Icons.castle_rounded,
-          accentColor: GamePalette.royalPurple,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(
-                height: 165,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xff13245c), Color(0xff2c458c)],
-                  ),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xffc9dcff), width: 2),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: _castlePreview(),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'Next conquest: Level ${game.level}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: GamePalette.navyText,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 14),
-              GameBigButton(
-                label: 'CONTINUE',
-                icon: Icons.arrow_forward_rounded,
-                height: 52,
-                fontSize: 17,
-                shimmer: false,
-                onPressed: () => Navigator.pop(context),
-              ),
-            ],
+  /// Sound and Vibration switches (Settings and the Pause screen).
+  Widget _audioToggles(String prefix) => PastelInset(
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+    child: Column(
+      children: [
+        ValueListenableBuilder<bool>(
+          valueListenable: RunnerAudioService.instance.soundEnabledListenable,
+          builder: (context, enabled, _) => PastelRow(
+            icon: Icons.graphic_eq_rounded,
+            label: 'Sound',
+            trailing: PastelToggle(
+              key: ValueKey('$prefix-sound'),
+              value: enabled,
+              onChanged: (value) {
+                unawaited(RunnerAudioService.instance.setSoundEnabled(value));
+                if (value) {
+                  RunnerAudioService.instance.playButton();
+                }
+              },
+            ),
           ),
         ),
-      ),
-    ),
-  );
-
-  void _showReferral() => _openHomeDialog(
-    () => showDialog<void>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: EdgeInsets.zero,
-        child: GameModalCard(
-          title: 'INVITE FRIENDS',
-          subtitle: 'Challenge a friend to beat your level in Running Master.',
-          icon: Icons.groups_rounded,
-          accentColor: GamePalette.royalBlue,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              GameBigButton(
-                label: 'COPY INVITATION',
-                icon: Icons.copy_rounded,
-                height: 54,
-                fontSize: 17,
-                shimmer: false,
-                onPressed: () async {
-                  await Clipboard.setData(
-                    ClipboardData(
-                      text:
-                          'I reached level ${game.level} in Running Master. Can you beat it?',
-                    ),
-                  );
-                  if (context.mounted) Navigator.pop(context);
-                },
-              ),
-              const SizedBox(height: 10),
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text(
-                  'CLOSE',
-                  style: TextStyle(
-                    color: GamePalette.navyText,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-            ],
+        ValueListenableBuilder<bool>(
+          valueListenable:
+              RunnerAudioService.instance.vibrationEnabledListenable,
+          builder: (context, enabled, _) => PastelRow(
+            icon: Icons.vibration_rounded,
+            label: 'Vibration',
+            trailing: PastelToggle(
+              key: ValueKey('$prefix-vibration'),
+              value: enabled,
+              onChanged: (value) {
+                unawaited(
+                  RunnerAudioService.instance.setVibrationEnabled(value),
+                );
+                if (value) unawaited(HapticFeedback.lightImpact());
+              },
+            ),
           ),
         ),
-      ),
+      ],
     ),
   );
 
   void _showHelp() => _openHomeDialog(
-    () => showDialog<void>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: EdgeInsets.zero,
-        child: GameModalCard(
-          title: 'SETTINGS',
-          icon: Icons.settings_rounded,
-          accentColor: GamePalette.royalBlue,
-          child: StatefulBuilder(
-            builder: (context, update) => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xfff4f8ff),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: const Color(0xffcfe0ff),
-                      width: 1.5,
+    () => showPastelDialog<void>(
+      context,
+      (context) => StatefulBuilder(
+        builder: (context, update) => PastelPanel(
+          title: 'Settings',
+          onClose: () => Navigator.pop(context),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _audioToggles('settings'),
+              const SizedBox(height: 12),
+              PastelInset(
+                child: Column(
+                  children: [
+                    const Text(
+                      'Graphics',
+                      style: TextStyle(
+                        color: Pastel.navySoft,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<RunnerGraphics>(
-                      isExpanded: true,
+                    const SizedBox(height: 8),
+                    PastelChoice<RunnerGraphics>(
+                      values: RunnerGraphics.values,
                       value: game.graphics,
-                      items: [
-                        for (final mode in RunnerGraphics.values)
-                          DropdownMenuItem(
-                            value: mode,
-                            child: Text(
-                              'Graphics: ${mode.name.toUpperCase()}',
-                              style: const TextStyle(
-                                color: GamePalette.navyText,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                      ],
+                      label: (m) => switch (m) {
+                        RunnerGraphics.automatic => 'Auto',
+                        RunnerGraphics.low => 'Low',
+                        RunnerGraphics.medium => 'Mid',
+                        RunnerGraphics.high => 'High',
+                      },
                       onChanged: (mode) {
-                        if (mode == null) return;
                         unawaited(game.setGraphics(mode));
                         update(() {});
                       },
                     ),
-                  ),
+                  ],
                 ),
-                const SizedBox(height: 10),
-                ValueListenableBuilder<bool>(
-                  valueListenable:
-                      RunnerAudioService.instance.soundEnabledListenable,
-                  builder: (context, enabled, _) => Material(
-                    color: const Color(0xfff4f8ff),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: const BorderSide(
-                        color: Color(0xffcfe0ff),
-                        width: 1.5,
-                      ),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: SwitchListTile.adaptive(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                      ),
-                      title: const Text(
-                        'Sound Effects (Pop & Coins)',
-                        style: TextStyle(
-                          color: GamePalette.navyText,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14.5,
-                        ),
-                      ),
-                      value: enabled,
-                      onChanged: (value) {
-                        unawaited(
-                          RunnerAudioService.instance.setSoundEnabled(value),
-                        );
-                        if (value) RunnerAudioService.instance.playButton();
-                      },
-                    ),
-                  ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Swipe to steer the leader. Pick the best gates to grow your '
+                'crowd, beat every squad and capture the castle!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Pastel.navySoft,
+                  fontSize: 13.5,
+                  height: 1.3,
+                  fontWeight: FontWeight.w600,
                 ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Drag left and right to steer. Choose math gates to grow your army, swarm & pop patrol squads, and conquer the castle.',
-                  textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              // Required by the CC-BY 4.0 licence of the castle cheer.
+              const FittedBox(
+                key: ValueKey('settings-credits'),
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'Crowd cheer: Gregor Quendel (CC-BY 4.0)',
+                  maxLines: 1,
                   style: TextStyle(
-                    color: Color(0xff4a6494),
-                    fontSize: 14.5,
-                    height: 1.35,
-                    fontWeight: FontWeight.w600,
+                    color: Pastel.navySoft,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-                const SizedBox(height: 16),
-                GameBigButton(
-                  label: 'LET’S RUN',
-                  icon: Icons.play_arrow_rounded,
-                  height: 54,
-                  fontSize: 18,
-                  shimmer: false,
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     ),
   );
-
-  Future<void> _upgrade(bool army) async {
-    final ok = await game.buyUpgrade(army: army);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        backgroundColor: ok ? GamePalette.navyText : const Color(0xffb42346),
-        content: Text(
-          ok
-              ? (army ? 'Starting army upgraded!' : 'Coin income upgraded!')
-              : 'Not enough coins yet',
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
-        duration: const Duration(milliseconds: 900),
-      ),
-    );
-  }
 
   void _exitRun() {
     game.goHome();
     setState(() => showGame = false);
     _syncHomeActive();
+    _prepareHomeScene();
   }
 
-  Widget _runView() => Stack(
-    fit: StackFit.expand,
-    children: [
-      RepaintBoundary(
-        child: ValueListenableBuilder<bool>(
-          valueListenable: _perf.appForeground,
-          builder: (context, foreground, _) =>
-              ValueListenableBuilder<RunnerState>(
-                valueListenable: game.stateListenable,
-                builder: (context, state, _) {
-                  final sceneActive =
-                      foreground &&
-                      state != RunnerState.paused &&
-                      state != RunnerState.defeat &&
-                      state != RunnerState.victory;
-                  return RunnerFlameView(
+  /// The live Flame scene. On Home it only animates (input goes to the Home
+  /// overlay); in a run it takes steering and pauses behind modals.
+  Widget _scene() => RepaintBoundary(
+    child: ValueListenableBuilder<bool>(
+      valueListenable: _homeActive,
+      builder: (context, homeActive, _) => ValueListenableBuilder<bool>(
+        valueListenable: _perf.appForeground,
+        builder: (context, foreground, _) =>
+            ValueListenableBuilder<RunnerState>(
+              valueListenable: game.stateListenable,
+              builder: (context, state, _) {
+                final sceneActive = showGame
+                    ? foreground &&
+                          state != RunnerState.paused &&
+                          state != RunnerState.defeat &&
+                          state != RunnerState.victory
+                    : homeActive;
+                return IgnorePointer(
+                  ignoring: !showGame,
+                  child: RunnerFlameView(
                     game: game,
                     onExit: _exitRun,
                     active: sceneActive,
-                  );
-                },
-              ),
-        ),
+                  ),
+                );
+              },
+            ),
       ),
+    ),
+  );
+
+  Widget _runOverlays() => Stack(
+    fit: StackFit.expand,
+    children: [
       ValueListenableBuilder<RunnerState>(
         valueListenable: game.stateListenable,
         builder: (context, state, _) {
@@ -715,82 +579,110 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
               valueListenable: _perf.appForeground,
               builder: (context, foreground, child) =>
                   TickerMode(enabled: foreground, child: child!),
-              child: GameVictoryPopup(
+              child: GameResultPopup.win(
+                key: const ValueKey('victory-popup'),
                 level: game.level,
+                worldName: WorldTheme.forLevel(game.level).name,
                 reward: game.lastReward,
-                onNextLevel: game.advanceLevel,
+                survivors: game.crowdCount,
+                stars: GameResultPopup.starsFor(
+                  survivors: game.crowdCount,
+                  guardian: game.definition.events
+                      .where((e) => e.kind == LevelEventKind.boss)
+                      .fold(0, (v, e) => e.value),
+                ),
+                onNext: game.advanceLevel,
+                onReplay: game.startRun,
                 onHome: _exitRun,
               ),
             );
           }
           if (state == RunnerState.paused) {
-            return Container(
-              color: const Color(0x880b153c),
-              child: GameModalCard(
-                title: 'PAUSED',
-                subtitle: '${game.crowdCount} runners in squad',
-                icon: Icons.pause_rounded,
-                accentColor: GamePalette.royalBlue,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    GameBigButton(
-                      label: 'RESUME',
-                      icon: Icons.play_arrow_rounded,
-                      height: 56,
-                      onPressed: game.resumeRun,
-                    ),
-                    const SizedBox(height: 12),
-                    GameBigButton(
-                      label: 'HOME',
-                      icon: Icons.home_rounded,
-                      variant: GameButtonVariant.blue,
-                      height: 52,
-                      fontSize: 17,
-                      shimmer: false,
-                      onPressed: _exitRun,
-                    ),
-                  ],
-                ),
-              ),
+            return _runModal(
+              title: 'Paused',
+              subtitle: '${game.crowdCount} runners in your crowd',
+              primary: ('Resume', Icons.play_arrow_rounded, game.resumeRun),
+              onHome: _exitRun,
             );
           }
           if (state == RunnerState.defeat) {
-            return Container(
-              color: const Color(0x880b153c),
-              child: GameModalCard(
-                title: 'ARMY LOST',
-                subtitle: 'Build a bigger squad and try again!',
-                icon: Icons.shield_outlined,
-                accentColor: const Color(0xffe63a5c),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    GameBigButton(
-                      label: 'RETRY LEVEL',
-                      icon: Icons.refresh_rounded,
-                      height: 56,
-                      onPressed: () => game.startRun(),
-                    ),
-                    const SizedBox(height: 12),
-                    GameBigButton(
-                      label: 'HOME',
-                      icon: Icons.home_rounded,
-                      variant: GameButtonVariant.blue,
-                      height: 52,
-                      fontSize: 17,
-                      shimmer: false,
-                      onPressed: _exitRun,
-                    ),
-                  ],
-                ),
-              ),
+            return GameResultPopup.lose(
+              key: const ValueKey('defeat-popup'),
+              level: game.level,
+              worldName: WorldTheme.forLevel(game.level).name,
+              progress: game.progress,
+              tip: GameResultPopup
+                  .tips[game.level % GameResultPopup.tips.length],
+              onRetry: game.startRun,
+              onUpgrade: () => _showCollection(tab: 1),
+              onHome: _exitRun,
             );
           }
           return const SizedBox.shrink();
         },
       ),
     ],
+  );
+
+  /// Pause screen in the Settings card style: sound switches, then Resume
+  /// and Home.
+  Widget _runModal({
+    required String title,
+    required String subtitle,
+    required (String, IconData, VoidCallback) primary,
+    required VoidCallback onHome,
+  }) => ColoredBox(
+    color: const Color(0x991d1a4f),
+    child: SafeArea(
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: 320,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PastelPanel(
+                    title: title,
+                    subtitle: subtitle,
+                    maxWidth: 320,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _audioToggles('pause'),
+                        const SizedBox(height: 16),
+                        PastelPillButton(
+                          key: const ValueKey('run-primary'),
+                          label: primary.$1,
+                          icon: primary.$2,
+                          height: 58,
+                          fontSize: 22,
+                          onPressed: primary.$3,
+                        ),
+                        const SizedBox(height: 12),
+                        PastelPillButton(
+                          key: const ValueKey('run-home'),
+                          label: 'Home',
+                          icon: Icons.home_rounded,
+                          variant: PastelVariant.teal,
+                          height: 50,
+                          fontSize: 18,
+                          onPressed: onHome,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 
   void _showCalibration() {
@@ -895,6 +787,4 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
       if (mounted && wasActive) game.resumeRun();
     });
   }
-
-  Widget _castlePreview() => RunnerSpritePortrait(game: game, castle: true);
 }

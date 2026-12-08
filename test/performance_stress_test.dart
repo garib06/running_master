@@ -7,8 +7,12 @@ import 'package:running_master/game/levels/level_definition.dart';
 import 'package:running_master/game/performance/performance_manager.dart';
 import 'package:running_master/game/running_master_game.dart';
 import 'package:running_master/game/ui/game_widgets.dart';
+import 'package:running_master/game/ui/pastel_widgets.dart';
 import 'package:running_master/game/ui/store_screen.dart';
 import 'package:running_master/main.dart';
+
+import 'helpers/smart_play.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -68,7 +72,6 @@ void main() {
       final game = RunningMasterGame();
       await game.loadProgress();
       game.startRun(autoStart: true);
-      game.steer(-120, 390);
       final dt = 1.0 / fps;
       final totalTicks = fps * 50;
       for (
@@ -76,6 +79,7 @@ void main() {
         i < totalTicks && game.state == RunnerState.running;
         i++
       ) {
+        steerToBetterGate(game);
         game.update(dt);
       }
       final snapshot = (
@@ -151,7 +155,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
 
-      await tester.tap(find.text('STORE'));
+      await tester.tap(find.byKey(const ValueKey('home-store')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(StoreScreen), findsOneWidget);
@@ -162,12 +166,12 @@ void main() {
       expect(find.byType(StoreScreen), findsNothing);
 
       final RunningMasterGame game = tester
-          .widget<RunnerSpritePortrait>(find.byType(RunnerSpritePortrait))
+          .widget<RunnerFlameView>(find.byType(RunnerFlameView))
           .game;
       expect(game.selectedSkin, CharacterInfo.defaultId);
 
       for (var round = 0; round < 2; round++) {
-        await tester.tap(find.textContaining('PLAY LEVEL'));
+        await tester.tap(find.byKey(const ValueKey('home-play')));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 120));
         expect(game.state, RunnerState.running);
@@ -175,17 +179,18 @@ void main() {
         await tester.tap(find.byType(GamePauseButton));
         await tester.pump();
         expect(find.text('PAUSED'), findsOneWidget);
-        await tester.tap(find.text('RESUME'));
+        await tester.tap(find.byKey(const ValueKey('run-primary')));
         await tester.pump(const Duration(milliseconds: 80));
         expect(game.state, RunnerState.running);
 
         await tester.tap(find.byType(GamePauseButton));
         await tester.pump();
-        await tester.tap(find.text('HOME'));
+        await tester.tap(find.byKey(const ValueKey('run-home')));
         await tester.pump(const Duration(milliseconds: 120));
-        expect(game.state, RunnerState.home);
+        // Home puts the level's start line back on screen, waiting for a tap.
+        expect(game.state, RunnerState.ready);
         expect(game.opponent, isNull);
-        expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home-play')), findsOneWidget);
       }
       expect(tester.takeException(), isNull);
     },
@@ -297,6 +302,7 @@ void main() {
     var lastProgress = -1.0;
 
     for (var i = 0; i < 2400 && game.state == RunnerState.running; i++) {
+      steerToBetterGate(game);
       game.update(1 / 60);
       if (game.opponent != null) {
         sawCombat = true;
@@ -351,22 +357,17 @@ void main() {
           reason: 'Home scrolled on $size',
         );
 
-        expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
-        expect(find.text('ARMY'), findsOneWidget);
-        expect(find.text('INCOME'), findsOneWidget);
-        expect(find.text('STORE'), findsOneWidget);
-        expect(find.text('KINGDOM'), findsOneWidget);
-        expect(find.text('REFERRAL'), findsOneWidget);
-
-        // Verify all Home UI bounds fit comfortably inside the physical viewport.
+        expect(find.byKey(const ValueKey('home-play')), findsOneWidget);
+        for (final gone in ['ARMY', 'INCOME', 'KINGDOM', 'REFERRAL']) {
+          expect(find.text(gone), findsNothing, reason: '$gone still on Home');
+        }
         for (final label in [
-          'ARMY',
-          'INCOME',
-          'STORE',
-          'KINGDOM',
-          'REFERRAL',
+          'home-settings',
+          'home-store',
+          'home-play',
+          'home-level',
         ]) {
-          final rect = tester.getRect(find.text(label));
+          final rect = tester.getRect(find.byKey(ValueKey(label)));
           expect(
             rect.top,
             greaterThanOrEqualTo(0),
@@ -388,29 +389,84 @@ void main() {
             reason: '$label clipped right on $size',
           );
         }
+        // The coin pill keeps the coin and "+" inside its own white pill.
+        final pill = tester.getRect(find.byType(PastelCoinPill));
+        for (final part in [
+          find.descendant(
+            of: find.byType(PastelCoinPill),
+            matching: find.byType(GameCoinIcon),
+          ),
+          find.byKey(const ValueKey('coin-amount')),
+        ]) {
+          final r = tester.getRect(part);
+          expect(
+            r.left >= pill.left - .5 &&
+                r.right <= pill.right + .5 &&
+                r.top >= pill.top - .5 &&
+                r.bottom <= pill.bottom + .5,
+            isTrue,
+            reason: 'Coin pill part overflows on $size',
+          );
+        }
+        expect(pill.right, lessThanOrEqualTo(size.width));
+        expect(find.byType(GameBrandLogo), findsOneWidget);
       }
     },
   );
 
-  testWidgets('Settings dialog exposes SFX toggle without overflow', (
+  testWidgets('Tapping the Home scene starts the waiting level', (
     tester,
   ) async {
-    const size = Size(390, 844);
-    tester.view.physicalSize = size;
+    tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
-
     await tester.pumpWidget(const RunningMasterApp());
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final game = tester
+        .widget<RunnerFlameView>(find.byType(RunnerFlameView))
+        .game;
+    expect(game.state, RunnerState.ready);
+    // Tap the open scene (mid-screen, away from the buttons).
+    await tester.tapAt(const Offset(195, 560));
     await tester.pump();
-    await tester.tap(find.byIcon(Icons.settings_rounded));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
-
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(game.state, RunnerState.running);
+    expect(find.byKey(const ValueKey('home-play')), findsNothing);
     expect(tester.takeException(), isNull);
-    expect(find.text('SETTINGS'), findsOneWidget);
-    expect(find.text('Sound Effects (Pop & Coins)'), findsOneWidget);
+  });
+
+  testWidgets('Settings dialog exposes SFX toggle without overflow', (
+    tester,
+  ) async {
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    for (final size in const [Size(320, 568), Size(390, 844)]) {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+
+      await tester.pumpWidget(const RunningMasterApp());
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.settings_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('SETTINGS'), findsOneWidget);
+      expect(find.byKey(const ValueKey('settings-sound')), findsOneWidget);
+      expect(find.byKey(const ValueKey('settings-vibration')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('settings-credits')),
+        findsOneWidget,
+        reason: '$size',
+      );
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 }

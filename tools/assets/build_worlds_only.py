@@ -1,4 +1,4 @@
-"""Rebuilds only the 8 world asset sets and patches animations.json['worlds'].
+"""Rebuilds only the world asset sets and patches animations.json['worlds'].
 
 Faster than build_all.py when iterating on scenery, tiles or backdrops.
 """

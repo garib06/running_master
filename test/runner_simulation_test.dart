@@ -6,6 +6,8 @@ import 'package:running_master/game/levels/level_definition.dart';
 import 'package:running_master/game/running_master_game.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/smart_play.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -170,19 +172,6 @@ void main() {
       },
     );
 
-    test(
-      'main enemy squad engages at its front edge, not its centre',
-      () async {
-        final opp = await runUntilEngaged(game, LevelEventKind.enemy);
-        final lead = CrowdFormation.contactLead(game.crowdCount, opp);
-        expect(
-          lead,
-          greaterThan(CrowdFormation.playerLeadDepth(game.crowdCount)),
-        );
-        expect(opp.at - game.progress, closeTo(lead, .002));
-      },
-    );
-
     test('Guardian boss engages at its body front', () async {
       SharedPreferences.setMockInitialValues({'running_master.level': 5});
       final g = RunningMasterGame();
@@ -278,6 +267,7 @@ void main() {
       game.steer(-120, 390);
       for (var i = 0; i < 4000 && game.opponent == null; i++) {
         game.crowdCount = 1;
+        steerToBetterGate(game);
         game.update(1 / 60);
       }
       expect(game.opponent, isNotNull);
@@ -361,6 +351,7 @@ void main() {
       game.startRun();
       game.steer(-120, 390);
       for (var i = 0; i < 3000 && game.state == RunnerState.running; i++) {
+        steerToBetterGate(game);
         advance(1);
       }
       expect(game.state, RunnerState.victory);

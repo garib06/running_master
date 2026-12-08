@@ -92,10 +92,9 @@ class _RunnerFlameViewState extends State<RunnerFlameView> {
           children: [
             GameWidget<RunnerFlameGame>(
               game: _flameGame,
-              loadingBuilder: (_) => const ColoredBox(
-                color: Color(0xff08143b),
-                child: Center(child: CircularProgressIndicator()),
-              ),
+              // Transparent while loading: the painted world backdrop behind
+              // the scene shows until the first frame is ready.
+              loadingBuilder: (_) => const SizedBox.shrink(),
               errorBuilder: (_, _) => Center(
                 child: Card(
                   child: Padding(

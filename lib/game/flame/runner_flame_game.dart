@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../audio/runner_audio_service.dart';
 import '../crowd_formation.dart';
+import '../levels/guardians.dart';
 import '../levels/level_definition.dart';
 import '../perspective_projector.dart';
 import '../runner_art.dart';
@@ -78,6 +79,18 @@ class RunnerFlameGame extends FlameGame {
   final Float64List _slotPrevLane = Float64List(_maxVisualSlots);
   final Float64List _slotPrevDepth = Float64List(_maxVisualSlots);
   final Float64List _slotHeading = Float64List(_maxVisualSlots);
+
+  // Castle capture queue: where each runner stood when the crowd reached the
+  // castle, and its place in the line through the door (0 = first in).
+  final Int32List _capRank = Int32List(_maxVisualSlots);
+  bool _capInit = false;
+  double _capStagger = .05;
+
+  /// World position of the castle doorway (progress units).
+  static const double _castleWorldAt = 1.035;
+
+  /// Depth just in front of the doorway where runners pass under the arch.
+  static const double _doorThreshold = .006;
   final Uint8List _slotDir = Uint8List(_maxVisualSlots);
   // Last drawn clip / frame per runner (tests + telemetry only).
   final List<ArtClip?> _lastClip = List<ArtClip?>.filled(_maxVisualSlots, null);
@@ -243,6 +256,25 @@ class RunnerFlameGame extends FlameGame {
     return lead;
   }
 
+  /// Lane of rendered runner [i] (tests).
+  double slotLane(int i) => _slotLane[i];
+
+  /// Depth of rendered runner [i] (tests).
+  double slotDepth(int i) => _slotDepth[i];
+
+  /// Depth of the castle door this frame.
+  double get castleDoorDepth => _castleWorldAt - _visualProgress();
+
+  /// Depth of level event [index] from the crowd's front (for tests).
+  double eventDepth(int index) =>
+      logic.definition.events[index].at - _visualProgress();
+
+  /// Half the castle doorway's width, in lane units.
+  double get portalHalfLane => _portalHalfLane;
+
+  /// True once the crowd has lined up for the castle.
+  bool get isCastleQueueing => _capInit;
+
   /// Clash anchor (crowd ring centre) of the current fight.
   double get combatAnchorDepth => _combatDepth;
 
@@ -293,7 +325,9 @@ class RunnerFlameGame extends FlameGame {
   static bool _skip(int bit) => _skipLayers & bit != 0;
 
   @override
-  Color backgroundColor() => const Color(0xff08143b);
+  // Transparent until the world is ready, so the painted backdrop behind the
+  // view shows instead of a flat navy frame; the scene paints its own sky.
+  Color backgroundColor() => const Color(0x00000000);
 
   @override
   Future<void> onLoad() async {
@@ -319,9 +353,141 @@ class RunnerFlameGame extends FlameGame {
     }
   }
 
+  /// Depth of the crowd's last row (gates stay up until it has passed).
+  double _crowdRearDepth = 0;
+
+  /// Inner edges of a gate panel, in lane units: the panel spans about
+  /// 0.02..0.98 on its side, so the crowd keeps clear of both poles.
+  static const double _panelInner = .14;
+  static const double _panelOuter = .86;
+
+  /// Steers a runner whose target lane is [lane] (at [depth]) into the same
+  /// gate panel as the leader while it passes a gate: the crowd narrows to
+  /// fit the panel, keeps its shape around the leader, and spreads out again
+  /// once through. Before the leader reaches a gate the panel follows the
+  /// leader's side; afterwards it is locked to the side the leader took.
+  (double, double) _gateFunnel(
+    double lane,
+    double depth,
+    double visualProgress,
+    double leaderLane,
+    double crowdHalf,
+  ) {
+    final events = logic.definition.events;
+    var out = lane;
+    var weight = 0.0;
+    for (var k = 0; k < events.length; k++) {
+      final e = events[k];
+      if (e.kind != LevelEventKind.gate) continue;
+      // > 0: the gate is still ahead of this runner.
+      final x = (e.at - visualProgress) - depth;
+      if (x > .07 || x < -.04) continue;
+      final w = x > .025
+          ? 1 - (x - .025) / .045
+          : x < -.01
+          ? 1 - (-.01 - x) / .03
+          : 1.0;
+      final taken = logic.gateWentRight(k);
+      // Ahead of the gate the crowd leans in only as far as the leader has
+      // committed to a side; once the leader is through, the side is locked.
+      final commit = taken != null
+          ? 1.0
+          : (leaderLane.abs() / .25).clamp(0.0, 1.0);
+      final right = taken ?? (leaderLane >= 0);
+      final s = right ? 1.0 : -1.0;
+      final center = (leaderLane * s).clamp(_panelInner, _panelOuter);
+      final room = (_panelOuter - _panelInner) * .42;
+      final squeeze = crowdHalf <= room ? 1.0 : room / crowdHalf;
+      final inPanel =
+          s *
+          (center + (lane - leaderLane) * s * squeeze).clamp(
+            _panelInner,
+            _panelOuter,
+          );
+      final pull = w.clamp(0.0, 1.0) * commit;
+      out += (inPanel - out) * pull;
+      weight = math.max(weight, pull);
+    }
+    return (out, weight);
+  }
+
+  /// Lines the crowd up as the castle comes close: nearest the door first,
+  /// in pairs down the middle of the road, so they file through the arch
+  /// instead of spreading across (and over) the castle walls.
+  void _startCaptureQueue() {
+    _capInit = true;
+    final n = _renderedCount;
+    final order = List<int>.generate(n, (i) => i)
+      ..sort((a, b) {
+        final byDepth = _slotDepth[b].compareTo(_slotDepth[a]);
+        if (byDepth != 0) return byDepth;
+        return _slotLane[a].abs().compareTo(_slotLane[b].abs());
+      });
+    for (var r = 0; r < n; r += 2) {
+      // Each pair keeps its left/right order so nobody crosses over.
+      final a = order[r];
+      final b = r + 1 < n ? order[r + 1] : -1;
+      final swap = b >= 0 && _slotLane[b] < _slotLane[a];
+      _capRank[a] = swap ? r + 1 : r;
+      if (b >= 0) _capRank[b] = swap ? r : r + 1;
+    }
+    // Everyone is inside by ~2.5 s however big the crowd is.
+    _capStagger = math.min(.15, 1.6 / math.max(1, (n + 1) ~/ 2));
+  }
+
+  /// Depth gap between pairs in the waiting line.
+  static const double _queueGap = .0042;
+
+  /// Space kept between the head of the line and the castle wall.
+  static const double _queueMargin = .004;
+
+  /// Target (lane, depth) for runner [i] in the castle line. [t] is the
+  /// capture clock (seconds since the crowd reached the castle, 0 while it is
+  /// still approaching). Pairs step through the door one after another; the
+  /// rest wait in a two-wide line behind them.
+  (double, double) _captureTarget(int i, double t, double doorDepth) {
+    const begin = .15;
+    final rank = _capRank[i];
+    final pair = rank ~/ 2;
+    final side = rank.isEven ? -1.0 : 1.0;
+    final half = _portalHalfLane;
+    final entered = t <= begin ? 0.0 : (t - begin) / _capStagger;
+    final door = doorDepth - _doorThreshold * .5;
+    if (entered > pair) {
+      // Through the arch and on into the hall, closing to single file.
+      final inside = (entered - pair) * _capStagger;
+      final lane = side * half * .34 * math.max(0.0, 1 - inside * 4);
+      return (lane, door + inside * .12);
+    }
+    final ahead = pair - entered;
+    final depth = door - _queueMargin - ahead * _queueGap;
+    // Close to the door the pair fits inside the arch; further back the line
+    // can be a touch wider.
+    final width = half * (.34 + math.min(.3, ahead * .02));
+    return (side * width, depth);
+  }
+
+  /// Half the doorway's width in lane units, measured each frame the castle
+  /// is drawn (used to keep the entering line inside the arch).
+  double _portalHalfLane = .09;
+
+  /// Capture clock: seconds since the crowd reached the castle.
+  double _capClock = 0;
+
+  /// The Guardian drawn this frame: the level's own once its sheet is in
+  /// memory, the knight (always loaded) until then.
+  GuardianInfo _bossGuardian() {
+    final g = logic.guardian;
+    return logic.art.isGuardianLoaded(g.atlas) &&
+            logic.art.clips.containsKey('${g.prefix}_swell')
+        ? g
+        : Guardians.knight;
+  }
+
   void _resetForNewRun() {
     _runSerial = logic.runSerial;
     _slotsInitialized = false;
+    _capInit = false;
     _slotDir.fillRange(0, _slotDir.length, 0);
     _slotHeading.fillRange(0, _slotHeading.length, 0.0);
     _renderedCount = math.min(logic.crowdCount, _playerVisualCap());
@@ -436,7 +602,7 @@ class RunnerFlameGame extends FlameGame {
     final moving =
         opponent == null &&
         ((logic.state == RunnerState.running && logic.progress < 1) ||
-            (finish > .55 && finish < 2.2));
+            (finish > .2 && finish < 2.9));
     final isBossCombat = opponent?.kind == LevelEventKind.boss;
     if (opponent != null) {
       final back = opponent.at - visualProgress;
@@ -529,6 +695,16 @@ class RunnerFlameGame extends FlameGame {
             i == 0 ? baseLane : _slotLane[0],
           );
           _slotLane[i] = fl + (fl >= baseLane ? .14 : -.14);
+          // Joiners won at a gate come out of the leader's panel.
+          final (gl, gw) = _gateFunnel(
+            _slotLane[i],
+            fd - .015,
+            visualProgress,
+            baseLane,
+            CrowdFormation.laneRadius(liveCount, spacing: logic.spacingScale),
+          );
+          _slotLane[i] = gl;
+          if (gw > 0) _slotSpawnAt[i] = clock;
           _slotPrevLane[i] = _slotLane[i];
           // New joiners sprint in from the flank, angled toward the crowd.
           _slotHeading[i] = fl >= baseLane ? -1.0 : 1.0;
@@ -595,10 +771,40 @@ class RunnerFlameGame extends FlameGame {
     _lastLogicalCount = logic.crowdCount;
 
     final hasLeader = _hasLeader(fighting && isBossFight);
+    final doorDepth = _castleWorldAt - visualProgress;
+    var crowdFront = -1.0;
+    for (var i = 0; i < _renderedCount; i++) {
+      crowdFront = math.max(crowdFront, _slotDepth[i]);
+    }
+    // The line forms before the crowd reaches the castle, so nobody ever
+    // stands deeper than the wall (where they would be drawn over it).
+    final capturing =
+        opponent == null &&
+        logic.crowdCount >= RunningMasterGame.castleCaptureRequirement &&
+        (finish > 0 || _capInit || doorDepth < crowdFront + .09);
+    if (capturing && !_capInit) {
+      _startCaptureQueue();
+      _capClock = 0;
+    }
+    if (capturing && finish > 0) _capClock += dt;
+    final crowdHalf = CrowdFormation.laneRadius(
+      _formationCount,
+      spacing: logic.spacingScale,
+    );
+    var rear = double.infinity;
+    for (var i = 0; i < _renderedCount; i++) {
+      rear = math.min(rear, _slotDepth[i]);
+    }
+    _crowdRearDepth = rear.isFinite ? rear : 0;
     for (var i = 0; i < _renderedCount; i++) {
       late final double tl;
       late final double td;
-      if (fighting && isBossFight) {
+      var funnel = 0.0;
+      if (capturing) {
+        final (ql, qd) = _captureTarget(i, _capClock, doorDepth);
+        tl = ql;
+        td = qd;
+      } else if (fighting && isBossFight) {
         final (sl, sd) = _surroundFormation(
           i,
           _renderedCount,
@@ -612,7 +818,16 @@ class RunnerFlameGame extends FlameGame {
         td = sd;
       } else {
         final (fl, fd) = slotTarget(i, _renderedCount, _slotLane[0]);
-        tl = fl;
+        // Squad clashes right behind a gate still keep to the panel.
+        final (gl, gw) = _gateFunnel(
+          fl,
+          _slotDepth[i],
+          visualProgress,
+          baseLane,
+          crowdHalf,
+        );
+        tl = gl;
+        funnel = gw;
         td = fd;
       }
       // Free movement: every runner wanders around its spot on its own
@@ -621,14 +836,18 @@ class RunnerFlameGame extends FlameGame {
       final h1 = (i * .6180339887 + .11) % 1.0;
       final h2 = (i * .7548776662 + .43) % 1.0;
       final h3 = (i * .5698402910 + .77) % 1.0;
-      final wanderScale = hasLeader && i == 0 ? 0.0 : (fighting ? .4 : 1.0);
+      final wanderScale = (hasLeader && i == 0) || capturing
+          ? 0.0
+          : (fighting ? .4 : 1.0) * (1 - funnel);
       final wl =
           .024 * wanderScale * math.sin(clock * (1.0 + .9 * h1) + 6.2832 * h2);
       final wd =
           .0035 * wanderScale * math.sin(clock * (.8 + .7 * h3) + 6.2832 * h1);
-      final rate = hasLeader && i == 0
+      final rate = capturing
+          ? 10.0
+          : hasLeader && i == 0
           ? 16.0
-          : (fighting ? 15.5 : 5.5 + 7.0 * h3);
+          : (fighting ? 15.5 : 5.5 + 7.0 * h3 + 9.0 * funnel);
       final follow = dt <= 0
           ? 1.0
           : (1.0 - math.exp(-(rate * dt))).clamp(0.0, 1.0);
@@ -763,6 +982,7 @@ class RunnerFlameGame extends FlameGame {
   }
 
   static void _haptic(Future<void> Function() feedback) {
+    if (!RunnerAudioService.instance.vibrationEnabled) return;
     try {
       unawaited(feedback().catchError((Object _) {}));
     } catch (_) {}
@@ -990,8 +1210,7 @@ class RunnerFlameGame extends FlameGame {
     }
 
     // 2. Seamless GPU-tiled perspective purple-gold runway (`drawVertices`).
-    final castleWorldAt = 1.035;
-    final castleDepth = castleWorldAt - visualProgress;
+    final castleDepth = _castleWorldAt - visualProgress;
     _drawPerspectiveRoad(canvas, projector, visualProgress, castleDepth);
     if (!_skip(16)) {
       _mist.paint(canvas, viewport, projector.horizon, tint: world?.info.mist);
@@ -1433,12 +1652,10 @@ class RunnerFlameGame extends FlameGame {
             depth > PerspectiveProjector.far) {
           continue;
         }
-        // Collapse starts the moment the crowd's leading row crosses.
+        // The gate stays up until the whole crowd has filed through the
+        // leader's panel, then folds away.
         final collapse = resolved
-            ? ((visualProgress - logic.eventResolvedProgress(i)) / .02).clamp(
-                0.0,
-                1.0,
-              )
+            ? ((_crowdRearDepth - depth - .006) / .02).clamp(0.0, 1.0)
             : 0.0;
         if (collapse >= 1.0) continue;
         _enqueueGatePair(projector, event, depth, collapse, clock);
@@ -1578,7 +1795,12 @@ class RunnerFlameGame extends FlameGame {
       final targeted =
           collapse == 0.0 &&
           ((side < 0 && logic.crowdX < 0) || (side >= 0 && logic.crowdX >= 0));
-      final baseName = text.startsWith('+')
+      final compound = LevelEvent.isCompound(text);
+      // Two-step gates use the blue "multiply" panel: the colour gives no
+      // hint whether the sum helps; the player has to work it out.
+      final baseName = compound
+          ? 'gate_mul'
+          : text.startsWith('+')
           ? 'gate_add'
           : text.startsWith('×')
           ? 'gate_mul'
@@ -1614,7 +1836,8 @@ class RunnerFlameGame extends FlameGame {
           ..sortBias = .4
           ..atlas = null
           ..gateLabelText = text
-          ..gateLabelScale = (baseH * .44).clamp(11.0, 52.0) * shrinkY
+          ..gateLabelScale =
+              (baseH * .44).clamp(11.0, 52.0) * shrinkY * (compound ? .72 : 1)
           ..x = panelPos.dx
           ..y = panelPos.dy - baseH * .46 * shrinkY;
       }
@@ -1668,6 +1891,7 @@ class RunnerFlameGame extends FlameGame {
     final art = logic.art;
     final clock = logic.animationTime;
     final boss = event.kind == LevelEventKind.boss;
+    final bossPrefix = boss ? _bossGuardian().prefix : 'boss';
     final patrol = event.kind == LevelEventKind.patrol;
     final vis = boss ? 1 : CrowdFormation.enemyVisualCount(event);
     // Units still standing: the whole squad until contact, then in step with
@@ -1747,7 +1971,7 @@ class RunnerFlameGame extends FlameGame {
           continue;
         }
         final swellP = (d / popSplit).clamp(0.0, 1.0);
-        final swellClip = art.clips['boss_swell']!;
+        final swellClip = art.clips['${bossPrefix}_swell']!;
         final fIdx = (swellP * (swellClip.frames.length - 1)).floor().clamp(
           0,
           swellClip.frames.length - 1,
@@ -1758,7 +1982,7 @@ class RunnerFlameGame extends FlameGame {
         _enqueue(
           depth: clampedDepth,
           sortBias: .6,
-          atlas: art.atlasFor('boss_swell'),
+          atlas: art.atlasFor('${bossPrefix}_swell'),
           src: src,
           x: pos.dx,
           y: pos.dy - 18.0 * p * swellP,
@@ -1775,7 +1999,7 @@ class RunnerFlameGame extends FlameGame {
       final bossAttacking = boss && active && combatT >= _engageBeat * .6;
       late final String clipName;
       if (boss) {
-        clipName = bossAttacking ? 'boss_attack' : 'boss';
+        clipName = bossAttacking ? '${bossPrefix}_attack' : bossPrefix;
       } else {
         // Every unit faces where it is going: survivors charge at the clash
         // line, patrols weave toward the player, and waiting squads turn to
@@ -1843,7 +2067,7 @@ class RunnerFlameGame extends FlameGame {
       final shown = active ? logic.opponentRemaining : event.value;
       _deferredBadges.add(
         _ScreenBadge(
-          text: boss ? 'GUARDIAN  $shown' : '$shown',
+          text: boss ? '${_bossGuardian().badge}  $shown' : '$shown',
           point: Offset(sumX / drawn, minY - 12.0 * projector.unit),
           fontSize: (23.0 * projector.unit * p).clamp(14.0, 26.0),
           enemy: true,
@@ -2034,9 +2258,9 @@ class RunnerFlameGame extends FlameGame {
 
       // Runners enter castle interior doorway behind facade once progress hits 1.0.
       final enteringCastle =
-          finish > .55 &&
+          finish > 0 &&
           logic.crowdCount >= RunningMasterGame.castleCaptureRequirement &&
-          depth > (1.035 - _visualProgress()) - .015;
+          depth > (_castleWorldAt - _visualProgress()) - _doorThreshold;
       if (enteringCastle) continue;
 
       _addShadowStamp(pos.dx, pos.dy, unitH * .62, .68 * scaleMult);
@@ -2233,17 +2457,24 @@ class RunnerFlameGame extends FlameGame {
     if (drawn > 0) {
       final centerX = sumX / drawn;
       final badgeY = minY - 12.0 * projector.unit;
-      _deferredBadges.add(
-        _ScreenBadge(
-          text: '${logic.crowdCount}',
-          point: Offset(centerX, badgeY),
-          fontSize: (23.0 * projector.unit * avgScale).clamp(15.0, 28.0),
-          pulse: logic.countPulse,
-          celebrate:
-              finish > 0 &&
-              logic.crowdCount >= RunningMasterGame.castleCaptureRequirement,
-        ),
-      );
+      // Once the crowd starts marching in, the count steps aside so the
+      // doorway stays clear.
+      final marchingIn =
+          finish > .45 &&
+          logic.crowdCount >= RunningMasterGame.castleCaptureRequirement;
+      if (!marchingIn) {
+        _deferredBadges.add(
+          _ScreenBadge(
+            text: '${logic.crowdCount}',
+            point: Offset(centerX, badgeY),
+            fontSize: (23.0 * projector.unit * avgScale).clamp(15.0, 28.0),
+            pulse: logic.countPulse,
+            celebrate:
+                finish > 0 &&
+                logic.crowdCount >= RunningMasterGame.castleCaptureRequirement,
+          ),
+        );
+      }
       if (finish > .12 &&
           logic.crowdCount < RunningMasterGame.castleCaptureRequirement) {
         _deferredBadges.add(
@@ -2491,6 +2722,12 @@ class RunnerFlameGame extends FlameGame {
             topLeftY + destH * .93,
           );
 
+    final laneSpan =
+        projector.viewport.width *
+        PerspectiveProjector.laneHalfSpanFraction *
+        p;
+    if (laneSpan > 0) _portalHalfLane = portal.width * .5 / laneSpan;
+
     final captured =
         logic.crowdCount >= RunningMasterGame.castleCaptureRequirement;
     final win = captured ? ((finish - .35) / .6).clamp(0.0, 1.0) : 0.0;
@@ -2556,13 +2793,13 @@ class RunnerFlameGame extends FlameGame {
 
     // Layer 3: surviving runners file into the doorway, shrinking and fading
     // into the interior light.
-    if (finish > .55 && captured) {
+    if (finish > 0 && captured) {
       final skinPrefix = art.skinPrefix(logic.selectedSkin);
       final runName = '${skinPrefix}run_d00';
       final runClip = art.clips[runName] ?? art.clips['run']!;
       final runAtlas = art.atlasFor(runName);
-      final near = castleDepth - .018;
-      final far = castleDepth + .045;
+      final near = castleDepth - _doorThreshold;
+      final far = castleDepth + .06;
       canvas.save();
       canvas.clipRect(portal.inflate(4));
       for (var i = 0; i < _renderedCount; i++) {
@@ -2570,7 +2807,7 @@ class RunnerFlameGame extends FlameGame {
         if (d <= near || d > far) continue;
         final inside = ((d - near) / (far - near)).clamp(0.0, 1.0);
         final rp = projector.scale(math.max(.01, d));
-        final rPos = projector.ground(_slotLane[i] * .28 * (1 - inside), d);
+        final rPos = projector.ground(_slotLane[i] * (1 - inside), d);
         final src = runClip.frames[runClip.indexAt(clock * 1.15 + i * .11)];
         final wPx =
             PerspectiveProjector.playerBox *
