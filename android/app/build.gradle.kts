@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -7,21 +8,30 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
-var hasReleaseSigning = keystorePropertiesFile.exists()
-if (keystorePropertiesFile.exists()) {
-    FileInputStream(keystorePropertiesFile).use(keystoreProperties::load)
-    val storeFilePath = keystoreProperties.getProperty("storeFile")
-    val storeFile = storeFilePath?.let { path ->
-        file(path).takeIf { it.exists() } ?: rootProject.file(path)
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.isFile) {
+        FileInputStream(keystorePropertiesFile).use(::load)
     }
-    // The copied Flappy Bird release credentials are not valid for this app.
-    // Never allow those ignored local files to sign Run & Raid releases.
-    hasReleaseSigning = hasReleaseSigning &&
-        keystoreProperties.getProperty("keyAlias") != "flappybird" &&
-        storeFile?.name != "upload-keystore.jks"
 }
+// Relative paths are resolved from android/, where key.properties lives.
+val releaseStore = keystoreProperties.getProperty("storeFile")
+    ?.takeIf { it.isNotBlank() }
+    ?.let { rootProject.file(it).canonicalFile }
+val legacyKeystoreSha256 = "58e48ceaca49f0a46b107ea0469ab648e88cb97da0386f1eeB2ba54726e9e2ae".lowercase()
+val signingError = when {
+    !keystorePropertiesFile.isFile -> "Missing android/key.properties."
+    listOf("storeFile", "storePassword", "keyAlias", "keyPassword").any {
+        keystoreProperties.getProperty(it).isNullOrBlank()
+    } -> "Set storeFile, storePassword, keyAlias, and keyPassword in android/key.properties."
+    releaseStore?.isFile != true -> "No keystore found at the storeFile path in android/key.properties."
+    keystoreProperties.getProperty("keyAlias").trim().equals("flappybird", ignoreCase = true) ||
+        MessageDigest.getInstance("SHA-256").digest(releaseStore.readBytes())
+            .joinToString("") { "%02x".format(it) } == legacyKeystoreSha256 ->
+        "The configured keystore is blocked for Run & Raid. Select the app's own upload key."
+    else -> null
+}
+val hasReleaseSigning = signingError == null
 
 android {
     namespace = "com.game.spacegame"
@@ -53,11 +63,7 @@ android {
             keyAlias = keystoreProperties.getProperty("keyAlias")
             keyPassword = keystoreProperties.getProperty("keyPassword")
             storePassword = keystoreProperties.getProperty("storePassword")
-            storeFile = keystoreProperties.getProperty("storeFile")?.let { path ->
-                // key.properties lives in android/, while Gradle's file() here is
-                // relative to android/app/. Support either common path convention.
-                file(path).takeIf { it.exists() } ?: rootProject.file(path)
-            }
+            storeFile = releaseStore
         }
     }
 
@@ -69,11 +75,9 @@ android {
 }
 
 tasks.configureEach {
-    if (name.startsWith("assembleRelease") || name.startsWith("bundleRelease")) {
+    if (name == "preReleaseBuild") {
         doFirst {
-            if (!hasReleaseSigning) {
-                throw GradleException("Release signing is not configured. Add new credentials to android/key.properties and provide a new matching keystore before building a release.")
-            }
+            signingError?.let { throw GradleException("Release signing: $it") }
         }
     }
 }

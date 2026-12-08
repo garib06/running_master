@@ -1,8 +1,8 @@
 # Release Checklist
 
 - [ ] Confirm PlayReferral package registration and cold/warm referral links for `com.running.master`.
-- [ ] Manually delete remaining old `android/key.properties` and `android/app/upload-keystore.jks`; the execution policy rejected automated deletion.
-- [ ] Add a new keystore plus local `android/key.properties`.
+- [ ] Keep the Run & Raid upload keystore in `android/app/upload-keystore.jks` and set `storeFile=app/upload-keystore.jks` in the ignored `android/key.properties`.
+- [ ] Check that the release APK signer matches the registered Run & Raid upload certificate.
 - [ ] Confirm TopOn app and placement credentials through existing configuration.
 - [x] Run `dart format lib test`, `flutter analyze --no-pub`, and `flutter test`.
 - [x] Build `flutter build apk --debug`.
