@@ -7,6 +7,7 @@ import 'package:running_master/game/levels/level_definition.dart';
 import 'package:running_master/game/performance/performance_manager.dart';
 import 'package:running_master/game/running_master_game.dart';
 import 'package:running_master/game/ui/game_widgets.dart';
+import 'package:running_master/game/ui/store_screen.dart';
 import 'package:running_master/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -150,17 +151,20 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
 
-      await tester.tap(find.text('SKINS'));
+      await tester.tap(find.text('STORE'));
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.text('Gold'));
-      await tester.pump(const Duration(milliseconds: 50));
-      await tester.tap(find.text('DONE'));
+      expect(find.byType(StoreScreen), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('store-close')));
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(StoreScreen), findsNothing);
 
       final RunningMasterGame game = tester
           .widget<RunnerSpritePortrait>(find.byType(RunnerSpritePortrait))
           .game;
-      expect(game.selectedSkin, 'Gold');
+      expect(game.selectedSkin, CharacterInfo.defaultId);
 
       for (var round = 0; round < 2; round++) {
         await tester.tap(find.textContaining('PLAY LEVEL'));
@@ -350,7 +354,7 @@ void main() {
         expect(find.textContaining('PLAY LEVEL'), findsOneWidget);
         expect(find.text('ARMY'), findsOneWidget);
         expect(find.text('INCOME'), findsOneWidget);
-        expect(find.text('SKINS'), findsOneWidget);
+        expect(find.text('STORE'), findsOneWidget);
         expect(find.text('KINGDOM'), findsOneWidget);
         expect(find.text('REFERRAL'), findsOneWidget);
 
@@ -358,7 +362,7 @@ void main() {
         for (final label in [
           'ARMY',
           'INCOME',
-          'SKINS',
+          'STORE',
           'KINGDOM',
           'REFERRAL',
         ]) {

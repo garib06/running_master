@@ -10,6 +10,7 @@ import 'game/performance/performance_manager.dart';
 import 'game/runner_art.dart';
 import 'game/running_master_game.dart';
 import 'game/ui/game_widgets.dart';
+import 'game/ui/store_screen.dart';
 import 'game/world_theme.dart';
 import 'utils/play_referral_service.dart';
 import 'utils/topon_ads_service.dart';
@@ -318,8 +319,8 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
                         children: [
                           Expanded(
                             child: GameActionTile(
-                              icon: Icons.workspace_premium_rounded,
-                              label: 'SKINS',
+                              icon: Icons.storefront_rounded,
+                              label: 'STORE',
                               height: actionHeight,
                               fontSize: actionFont,
                               onTap: _showCollection,
@@ -359,105 +360,12 @@ class _RunnerHomeState extends State<RunnerHome> with WidgetsBindingObserver {
   );
 
   void _showCollection() => _openHomeDialog(
-    () => showDialog<void>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: EdgeInsets.zero,
-        child: GameModalCard(
-          title: 'RUNNER SKINS',
-          subtitle: 'Choose your squad color',
-          icon: Icons.workspace_premium_rounded,
-          accentColor: GamePalette.royalBlue,
-          child: StatefulBuilder(
-            builder: (context, update) => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final skin in RunningMasterGame.skinColors.entries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(18),
-                        onTap: () {
-                          unawaited(game.selectSkin(skin.key));
-                          update(() {});
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 11,
-                          ),
-                          decoration: BoxDecoration(
-                            color: skin.key == game.selectedSkin
-                                ? const Color(0xffdcebff)
-                                : const Color(0xfff5f8ff),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(
-                              color: skin.key == game.selectedSkin
-                                  ? GamePalette.royalBlue
-                                  : const Color(0xffd6e3ff),
-                              width: 2,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 30,
-                                height: 30,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xff000000 | skin.value),
-                                  border: Border.all(
-                                    color: Colors.white,
-                                    width: 2,
-                                  ),
-                                  boxShadow: const [
-                                    BoxShadow(
-                                      color: Color(0x33081a4a),
-                                      blurRadius: 4,
-                                      offset: Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Text(
-                                skin.key,
-                                style: const TextStyle(
-                                  color: GamePalette.navyText,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              const Spacer(),
-                              if (skin.key == game.selectedSkin)
-                                const Icon(
-                                  Icons.check_circle_rounded,
-                                  color: GamePalette.royalBlue,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 8),
-                GameBigButton(
-                  label: 'DONE',
-                  icon: Icons.check_rounded,
-                  variant: GameButtonVariant.blue,
-                  height: 52,
-                  fontSize: 17,
-                  shimmer: false,
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-            ),
-          ),
-        ),
+    () => Navigator.of(context).push<void>(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 220),
+        pageBuilder: (context, _, _) => StoreScreen(game: game),
+        transitionsBuilder: (context, anim, _, child) =>
+            FadeTransition(opacity: anim, child: child),
       ),
     ),
   );

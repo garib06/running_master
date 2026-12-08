@@ -46,6 +46,18 @@ class RunnerArt {
   late final Image roadTile;
   late final Map<String, ArtClip> clips;
   late final List<WorldInfo> worlds;
+
+  /// Store roster (id, name, clip prefix, sheets) from animations.json.
+  List<CharacterArt> characters = const [];
+
+  /// True once [ready] has completed (clips and start-up atlases usable).
+  bool isLoaded = false;
+  final Map<String, Future<void>> _characterLoads = {};
+  final List<String> _characterOrder = [];
+
+  /// Character sheets kept in memory: the selected runner plus the most
+  /// recently previewed ones in the Store.
+  static const int _keepCharacters = 3;
   late final Future<void> ready = _load();
 
   // Loaded worlds (at most [_keepWorlds]); the most recently requested last.
@@ -68,11 +80,24 @@ class RunnerArt {
       for (final (i, w) in ((data['worlds'] as List?) ?? const []).indexed)
         WorldInfo(i, w as Map<String, dynamic>),
     ];
+    characters = [
+      for (final c in (data['characters'] as List?) ?? const [])
+        CharacterArt(c as Map<String, dynamic>),
+    ];
 
+    // Per-character sheets load on demand; only the classic runner at start.
+    final lazy =
+        <String>{
+          for (final p in (data['lazy_atlases'] as List?) ?? const [])
+            p as String,
+        }..removeAll(const [
+          'atlases/players_classic.png',
+          'atlases/preview_classic.png',
+        ]);
     final atlasPaths = <String>{
       for (final p in (data['atlases'] as List?) ?? const []) p as String,
       for (final clip in clips.values) clip.atlas,
-    };
+    }..removeAll(lazy);
     final roadTilePath =
         (data['road_tile'] as String?) ?? 'atlases/road_tile.png';
 
@@ -85,8 +110,9 @@ class RunnerArt {
     // Default atlas: the classic Blue skin's runner sheet.
     atlas =
         atlases[clips['run']?.atlas] ??
-        atlases['atlases/players_blue.png'] ??
+        atlases['atlases/players_classic.png'] ??
         atlases.values.first;
+    isLoaded = true;
   }
 
   Image atlasFor(String clipName) {
@@ -95,12 +121,66 @@ class RunnerArt {
     return atlases[clip.atlas] ?? atlas;
   }
 
-  String skinPrefix(String selectedSkin) => switch (selectedSkin) {
-    'Mint' => 'mint_',
-    'Gold' => 'gold_',
-    'Violet' => 'violet_',
-    _ => '',
-  };
+  CharacterArt? character(String id) {
+    for (final c in characters) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
+  /// Clip prefix of character [id] once its sheet is loaded; the classic
+  /// runner ('') until then.
+  String skinPrefix(String id) {
+    final c = character(id);
+    if (c == null || !atlases.containsKey(c.atlas)) return '';
+    return c.prefix;
+  }
+
+  bool isCharacterLoaded(String id) {
+    final c = character(id);
+    return c != null &&
+        atlases.containsKey(c.atlas) &&
+        atlases.containsKey(c.preview);
+  }
+
+  /// Loads (once) the gameplay and preview sheets of character [id]. Only
+  /// [_keepCharacters] characters stay in memory (the classic one always).
+  Future<void> loadCharacter(String id) async {
+    await ready;
+    final c = character(id);
+    if (c == null) return;
+    _characterOrder
+      ..remove(id)
+      ..add(id);
+    final pending = _characterLoads[id];
+    if (pending != null) return pending;
+    final future = () async {
+      final loaded = await Future.wait([
+        images.load(c.atlas),
+        images.load(c.preview),
+      ]);
+      if (!_characterOrder.contains(id)) return;
+      atlases[c.atlas] = loaded[0];
+      atlases[c.preview] = loaded[1];
+      _warmUpload(loaded);
+      _evictCharacters();
+    }();
+    _characterLoads[id] = future;
+    return future;
+  }
+
+  void _evictCharacters() {
+    while (_characterOrder.length > _keepCharacters) {
+      final old = _characterOrder.removeAt(0);
+      _characterLoads.remove(old);
+      final c = character(old);
+      if (c == null || c.id == 'classic') continue;
+      for (final path in [c.atlas, c.preview]) {
+        atlases.remove(path);
+        images.clear(path);
+      }
+    }
+  }
 
   /// The world [index] if it is loaded, otherwise the last loaded one.
   WorldArt? worldOrFallback(int index) => _loadedWorlds[index] ?? lastWorld;
@@ -128,6 +208,8 @@ class RunnerArt {
         images.load(info.road),
         images.load(info.roadWall),
         images.load(info.atlas),
+        images.load(info.edge),
+        if (info.castle != null) images.load(info.castle!.atlas),
       ]);
       final art = WorldArt(
         info,
@@ -136,8 +218,11 @@ class RunnerArt {
         road: loaded[2],
         roadWall: loaded[3],
         atlas: loaded[4],
+        edge: loaded[5],
+        castle: loaded.length > 6 ? loaded[6] : null,
       );
       if (!_worldOrder.contains(i)) return art; // evicted while loading
+      if (info.castle != null) atlases[info.castle!.atlas] = loaded[6];
       _warmUpload(loaded);
       _loadedWorlds[i] = art;
       lastWorld = art;
@@ -181,6 +266,7 @@ class RunnerArt {
       _worldLoads.remove(old);
       if (art == null || identical(art, lastWorld)) continue;
       for (final path in art.info.paths) {
+        atlases.remove(path);
         images.clear(path);
       }
     }
@@ -225,6 +311,7 @@ class WorldInfo {
       ground = data['ground'] as String,
       road = data['road'] as String,
       roadWall = data['road_wall'] as String,
+      edge = data['edge'] as String,
       atlas = data['atlas'] as String,
       propPpu = (data['prop_ppu'] as num).toDouble(),
       lampHead = Offset(
@@ -239,7 +326,10 @@ class WorldInfo {
       ),
       props = (data['props'] as Map<String, dynamic>).map(
         (k, v) => MapEntry(k, (v as Map<String, dynamic>)['clip'] as String),
-      );
+      ),
+      castle = data['castle'] == null
+          ? null
+          : CastleInfo(data['castle'] as Map<String, dynamic>);
 
   final int index;
   final String id;
@@ -254,6 +344,9 @@ class WorldInfo {
   final String ground;
   final String road;
   final String roadWall;
+
+  /// Curb (u 0..0.5) and rail (u 0.5..1) texture for the road edge strips.
+  final String edge;
   final String atlas;
 
   /// Sprite pixels per world unit for every scenery prop.
@@ -269,10 +362,21 @@ class WorldInfo {
   /// Prop key (tree_a, building_b, lamp, banner, ...) -> clip name.
   final Map<String, String> props;
 
+  /// Themed finish castle (null in old metadata: the global castle is used).
+  final CastleInfo? castle;
+
   ArtClip prop(String key) => clips[props[key]]!;
   ArtClip get glow => clips['${id}_glow']!;
 
-  List<String> get paths => [backdrop, ground, road, roadWall, atlas];
+  List<String> get paths => [
+    backdrop,
+    ground,
+    road,
+    roadWall,
+    atlas,
+    edge,
+    if (castle != null) castle!.atlas,
+  ];
 
   static Color _color(String hex) =>
       Color(0xff000000 | int.parse(hex.substring(1), radix: 16));
@@ -287,6 +391,8 @@ class WorldArt {
     required this.road,
     required this.roadWall,
     required this.atlas,
+    required this.edge,
+    this.castle,
   });
 
   final WorldInfo info;
@@ -295,4 +401,53 @@ class WorldArt {
   final Image road;
   final Image roadWall;
   final Image atlas;
+  final Image edge;
+  final Image? castle;
+}
+
+/// A world's themed castle: parts live in [atlas]; the doorway covers
+/// [portal] (fractions of the facade frame).
+class CastleInfo {
+  CastleInfo(Map<String, dynamic> data)
+    : atlas = data['atlas'] as String,
+      portal = Rect.fromLTRB(
+        (data['portal'][0] as num).toDouble(),
+        (data['portal'][1] as num).toDouble(),
+        (data['portal'][2] as num).toDouble(),
+        (data['portal'][3] as num).toDouble(),
+      ),
+      facades = (data['facades'] as List).cast<String>(),
+      id = (data['atlas'] as String)
+          .split('/')
+          .last
+          .replaceAll('castle_', '')
+          .replaceAll('.png', '');
+
+  final String id;
+  final String atlas;
+  final Rect portal;
+
+  /// Facade clips with 2, 3 and 4 towers.
+  final List<String> facades;
+
+  String get interior => 'castle_${id}_interior';
+  String get doorLeft => 'castle_${id}_door_left';
+  String get doorRight => 'castle_${id}_door_right';
+  String get flag => 'castle_${id}_flag';
+}
+
+/// One Store character's sheets.
+class CharacterArt {
+  CharacterArt(Map<String, dynamic> data)
+    : id = data['id'] as String,
+      name = data['name'] as String,
+      prefix = data['prefix'] as String,
+      atlas = data['atlas'] as String,
+      preview = data['preview'] as String;
+
+  final String id;
+  final String name;
+  final String prefix;
+  final String atlas;
+  final String preview;
 }

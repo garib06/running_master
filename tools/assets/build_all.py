@@ -41,13 +41,6 @@ BG_RECTS = {
     'lava': (1099, 552, 1434, 1063),
 }
 
-PLAYER_SKINS = {
-    '': None,  # Classic Blue
-    'mint_': (0x22, 0xc7, 0x8f),
-    'gold_': (0xf8, 0xac, 0x23),
-    'violet_': (0x99, 0x55, 0xeb),
-}
-
 ENEMY_RGB = (0xeb, 0x28, 0x43)
 
 
@@ -1084,7 +1077,7 @@ def save_direction_review(clips: dict, loaded: dict, out_path: Path) -> None:
     """360-degree review: every skin and the enemy at all 16 headings (top
     half: one mid-stride frame per heading) and the full run cycle at the
     four cardinal headings, on the road's night tone."""
-    rows: list[str] = [p for p in PLAYER_SKINS] + ['enemy_']
+    rows: list[str] = ['enemy_']
     view = 96
     n = 16
     board = Image.new('RGBA', (80 + n * view, 22 + len(rows) * (view + 4) * 2 + 24), (52, 44, 92, 255))
@@ -1128,10 +1121,6 @@ def main() -> None:
             for r in entry['rects']
         ]
 
-    # 1. Core Blue sprites from Sheet-7 + in-betweens (highest crispness, zero stripes)
-    # Home hero pose still comes from the Sheet-7 cheer art (crown baked on).
-    blue_cheer_raw = extract_clean('cheer')
-
     # 1. Crowd runners + enemies: one procedural mannequin rendered from 16
     # headings around 360 degrees (tools/assets/mannequin.py). Every frame
     # shares one fixed scale and ground anchor (no per-frame fitting), so a
@@ -1160,28 +1149,8 @@ def main() -> None:
             items.append((name, [mannequin.colorize(f, rgb) for f in frames], fps, loop, (0.5, 0.86)))
         return items
 
-    # One atlas per skin: a crowd only ever draws its own skin, so every
-    # direction, attack and fall of that crowd batches into one drawAtlas.
-    skin_atlases: dict[str, list[tuple]] = {}
-    for prefix, rgb in PLAYER_SKINS.items():
-        skin_atlases[prefix] = mannequin_items(prefix, rgb or BLUE_RGB, 2, True)
-
-    # Front-facing Home hero pose: Sheet-7 cheer frame 1 (symmetric fists-up
-    # stance facing the camera) with a breathing loop and the crown baked on.
-    crown_img = make_crown(128)
-    front_base = blue_cheer_raw[1]
-    hero_items: list[tuple] = []
-    for prefix, rgb in PLAYER_SKINS.items():
-        hero_items.append(
-            (f'{prefix}idle_front', make_front_idle(front_base, crown_img, recolor=rgb), 7, True, (0.5, 0.92))
-        )
-
-    # 2. Collectible showcase skins (from Colorful 3D Character Sheet-6)
-    skin_items: list[tuple] = list(hero_items)
-    for k in regions:
-        if k.startswith('skin_'):
-            raw = extract_clean(k, keep='near_main')
-            skin_items.append((k, fit_clip_sequence(raw, 192, pad=6, anchor=(0.5, 0.90)), 8, True, (0.5, 0.90)))
+    # Player characters (one lazily loaded atlas each) come from
+    # characters.py via build_characters_only, run at the end of main().
 
     # 3. Enemies: the same mannequin in crimson, plus the balloon-pop swell.
     enemy_items = mannequin_items('enemy_', ENEMY_RGB, 14, False)
@@ -1281,13 +1250,10 @@ def main() -> None:
 
     clips: dict = {}
     atlas_files: list[Path] = []
-    skin_atlas_names = {'': 'blue', 'mint_': 'mint', 'gold_': 'gold', 'violet_': 'violet'}
     stale_players = OUT / 'atlases/players.png'
     if stale_players.exists():
         stale_players.unlink()
     packs = [
-        *[(f'atlases/players_{skin_atlas_names[p]}.png', items) for p, items in skin_atlases.items()],
-        ('atlases/skins.png', skin_items),
         ('atlases/enemies.png', enemy_items),
         ('atlases/boss.png', boss_items),
         ('atlases/castle.png', castle_items),
@@ -1304,15 +1270,6 @@ def main() -> None:
     def alias(name: str, target: str) -> None:
         clips[name] = dict(clips[target])
 
-    for prefix in PLAYER_SKINS:
-        alias(f'{prefix}run', f'{prefix}run_d00')
-        alias(f'{prefix}run_back', f'{prefix}run_d00')
-        alias(f'{prefix}run_left', f'{prefix}run_d14')
-        alias(f'{prefix}run_right', f'{prefix}run_d02')
-        alias(f'{prefix}run_front', f'{prefix}run_d08')
-        alias(f'{prefix}idle', f'{prefix}idle_d00')
-        alias(f'{prefix}attack', f'{prefix}attack_d04')
-        alias(f'{prefix}attack_left', f'{prefix}attack_d12')
     for name, target in (
         ('enemy', 'enemy_run_d08'),
         ('enemy_run_front', 'enemy_run_d08'),
@@ -1343,7 +1300,7 @@ def main() -> None:
     save_contact_preview(atlas_files, PREVIEWS / 'atlases-dark.jpg')
 
     # Save uniform frame strip review for motion & foot pinning inspection
-    review_clips = ['idle_front', 'gold_idle_front', 'run', 'run_d04', 'run_d08', 'attack', 'fall', 'cheer', 'enemy', 'enemy_attack', 'enemy_swell', 'boss', 'boss_swell', 'coin']
+    review_clips = ['enemy', 'enemy_attack', 'enemy_swell', 'boss', 'boss_swell', 'coin']
     cell_view = 96
     max_len = max(len(clips[n]['frames']) for n in review_clips)
     strip = Image.new('RGBA', (max_len * cell_view + 140, len(review_clips) * (cell_view + 22)), (21, 25, 43, 255))
@@ -1366,6 +1323,23 @@ def main() -> None:
     for p in atlas_files:
         with Image.open(p) as im:
             print(f'  {p.name}: {im.size[0]}x{im.size[1]} ({p.stat().st_size / 1024:.1f} KB)')
+
+    # Store characters (players_<id>, previews, portraits), per-world castles
+    # and the castle-finale sounds. Each patches animations.json in place and
+    # keeps its atlases under `lazy_atlases`.
+    import build_castles_only
+    import build_characters_only
+    import sfx
+
+    build_characters_only.main()
+    build_castles_only.main()
+    for name, make in (
+        ('door_open.wav', sfx.door_open),
+        ('crowd_cheer.wav', sfx.crowd_cheer),
+        ('fanfare.wav', sfx.fanfare),
+        ('firework.wav', sfx.firework),
+    ):
+        sfx._save(name, make())
 
 
 if __name__ == '__main__':

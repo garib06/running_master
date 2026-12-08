@@ -201,27 +201,24 @@ void main() {
       );
     });
 
-    test(
-      'side-by-side patrol pass does not engage and stays on the road',
-      () async {
-        final events = game.definition.events;
-        final idx = events.indexWhere(
-          (e) => e.kind == LevelEventKind.patrol && (e.lane ?? 0).abs() > .5,
-        );
-        expect(idx, isNonNegative);
-        final patrol = events[idx];
-        game.startRun(autoStart: true);
-        final away = -(patrol.lane!).sign;
-        for (var i = 0; i < 4000 && game.progress <= patrol.at + .01; i++) {
-          game.steer(away * 60, 390);
-          game.update(1 / 60);
-          expect(identical(game.opponent, patrol), isFalse);
-          if (game.state != RunnerState.running) break;
-        }
-        expect(game.isEventResolved(idx), isTrue);
-        expect(game.wasEventEngaged(idx), isFalse);
-      },
-    );
+    test('patrols are always fought: steering away still engages', () async {
+      final events = game.definition.events;
+      final idx = events.indexWhere(
+        (e) => e.kind == LevelEventKind.patrol && (e.lane ?? 0).abs() > .5,
+      );
+      expect(idx, isNonNegative);
+      final patrol = events[idx];
+      game.startRun(autoStart: true);
+      final away = -(patrol.lane!).sign;
+      for (var i = 0; i < 4000 && game.progress <= patrol.at + .01; i++) {
+        game.steer(away * 60, 390);
+        game.update(1 / 60);
+        if (identical(game.opponent, patrol)) break;
+        if (game.state != RunnerState.running) break;
+      }
+      expect(game.isEventResolved(idx), isTrue);
+      expect(game.wasEventEngaged(idx), isTrue);
+    });
   });
 
   group('one-for-one combat', () {
@@ -344,12 +341,14 @@ void main() {
     'graphics quality and runner color survive loading a saved game',
     () async {
       await game.setGraphics(RunnerGraphics.low);
-      await game.selectSkin('Mint');
+      game.ownedCharacters.add('ranger');
+      await game.selectSkin('ranger');
       final nextSession = RunningMasterGame();
       addTearDown(nextSession.dispose);
       await nextSession.loadProgress();
       expect(nextSession.graphics, RunnerGraphics.low);
-      expect(nextSession.selectedSkin, 'Mint');
+      expect(nextSession.selectedSkin, 'ranger');
+      expect(nextSession.owns('ranger'), isTrue);
       expect(nextSession.level, 3);
     },
   );

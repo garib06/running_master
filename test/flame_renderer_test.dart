@@ -116,8 +116,10 @@ void main() {
       hero.onGameResize(Vector2(390, 844));
       castle.onGameResize(Vector2(320, 165));
 
-      for (final skin in RunningMasterGame.skinColors.keys) {
-        await logic.selectSkin(skin);
+      for (final c in CharacterInfo.all.take(3)) {
+        logic.ownedCharacters.add(c.id);
+        await logic.selectSkin(c.id);
+        await logic.art.loadCharacter(c.id);
         hero.update(1 / 60);
         final rec = ui.PictureRecorder();
         hero.render(Canvas(rec, const Rect.fromLTWH(0, 0, 390, 844)));
@@ -223,7 +225,11 @@ void main() {
         frame();
         // Every quality tier keeps the full formation depth: rear row near the
         // camera, leading row at the simulation's contact edge.
-        expect(flame.leadingSlotDepth, closeTo(logic.crowdLeadDepth, .006));
+        // (The leader runs [RunnerFlameGame.leaderGap] ahead of that row.)
+        expect(
+          flame.leadingSlotDepth,
+          closeTo(logic.crowdLeadDepth + RunnerFlameGame.leaderGap, .006),
+        );
         var checkedEntry = false;
         var sawPops = false;
         for (var i = 0; i < 3600 && logic.state == RunnerState.running; i++) {
@@ -319,7 +325,8 @@ void main() {
         logic.steer(-6, 390);
         frame();
       }
-      expect(countDir(left), greaterThan(n * .8));
+      // Followers trail the leader, so most (not all) have turned already.
+      expect(countDir(left), greaterThan(n * .65));
       var matched = 0;
       for (var i = 0; i < n; i++) {
         final d = flame.directionOf(i);
@@ -345,7 +352,7 @@ void main() {
         logic.steer(6, 390);
         frame();
       }
-      expect(countDir(right), greaterThan(flame.renderedCount * .8));
+      expect(countDir(right), greaterThan(flame.renderedCount * .65));
     });
 
     test('heading maths maps velocity onto the 16 sheets with hysteresis', () {
@@ -380,22 +387,28 @@ void main() {
       expect(sameAsNext, lessThan(n * .2));
       expect(distinct.length, greaterThanOrEqualTo(8));
 
-      // The crowd packs into one round blob: every runner sits inside the
-      // blob's outline and no two runners stack on the same spot.
-      final count = CrowdFormation.playerVisualCount(logic.crowdCount);
+      // The leader (slot 0) runs in front; the rest pack into one round blob
+      // behind it: every follower sits inside the blob's outline and no two
+      // runners stack on the same spot.
+      final count = CrowdFormation.playerVisualCount(logic.crowdCount) - 1;
       final step = CrowdFormation.step(count);
       final laneR = CrowdFormation.laneRadius(count);
       final depthR = CrowdFormation.depthRadius(count);
       var cl = 0.0;
       var cd = 0.0;
-      for (var i = 0; i < n; i++) {
+      for (var i = 1; i < n; i++) {
         final (l, d) = flame.slotOf(i);
-        cl += l / n;
-        cd += d / n;
+        cl += l / (n - 1);
+        cd += d / (n - 1);
+      }
+      final (leadL, leadD) = flame.slotOf(0);
+      expect(leadL, closeTo(cl, .12), reason: 'leader centred');
+      for (var i = 1; i < n; i++) {
+        expect(flame.slotOf(i).$2, lessThan(leadD), reason: 'leader in front');
       }
       expect(cd + depthR, closeTo(logic.crowdLeadDepth, .01));
       var minGap = double.infinity;
-      for (var i = 0; i < n; i++) {
+      for (var i = 1; i < n; i++) {
         final (li, di) = flame.slotOf(i);
         final nl = (li - cl) / laneR;
         final nd = (di - cd) / depthR;
@@ -439,11 +452,13 @@ void main() {
     });
     await hero.onLoad();
     hero.onGameResize(Vector2(390, 844));
-    for (final skin in RunningMasterGame.skinColors.keys) {
-      await logic.selectSkin(skin);
+    for (final c in CharacterInfo.all.take(3)) {
+      logic.ownedCharacters.add(c.id);
+      await logic.selectSkin(c.id);
+      await logic.art.loadCharacter(c.id);
       final clip = RunnerHeroShowcaseGame.heroClipFor(logic);
       expect(clip, endsWith('idle_front'));
-      expect(logic.art.clips[clip]!.frames.length, greaterThanOrEqualTo(8));
+      expect(logic.art.clips[clip]!.frames.length, greaterThanOrEqualTo(4));
     }
     for (var i = 0; i < 40; i++) {
       hero.update(1 / 60);

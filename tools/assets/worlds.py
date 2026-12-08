@@ -21,7 +21,7 @@ import world_props as P
 
 BACKDROP_W, BACKDROP_H = 1080, 1400
 HORIZON_Y = 1080  # backdrop pixel row that sits on the game's horizon
-PROP_PPU = 56.0  # sprite pixels per world unit for every scenery prop
+PROP_PPU = 112.0  # sprite pixels per world unit for every scenery prop
 PROP_PITCH = 22.0
 
 
@@ -211,7 +211,7 @@ def _periodic_noise(size: int, seed: int, octaves: int = 4, base: int = 3) -> np
     return acc / tot * 1.6
 
 
-def ground_tile(w: WorldSpec, size: int = 256) -> Image.Image:
+def ground_tile(w: WorldSpec, size: int = 512) -> Image.Image:
     yy, xx = np.mgrid[0:size, 0:size] / size
     n = _periodic_noise(size, _seed(w.id) % 1000)
     n2 = _periodic_noise(size, 7 + _seed(w.id) % 1000, base=6)
@@ -252,13 +252,16 @@ def ground_tile(w: WorldSpec, size: int = 256) -> Image.Image:
         img = blend('#2a1a1e', '#4a2e2e', 0.5 + 0.5 * n2)
         img = img + glow[..., None] * (hexrgb('#ff7a1f') - img) * 0.9
         img = np.where(crack[..., None], hexrgb('#ffd27a'), img)
+    # Calmer, cleaner ground: pull a quarter of the way to the mean colour so
+    # the texture reads as a surface, not noise, when stretched near camera.
+    img = img * 0.75 + img.reshape(-1, 3).mean(0) * 0.25
     out = np.dstack([np.clip(img, 0, 255), np.full((size, size), 255.0)]).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 
 
-def road_tile(w: WorldSpec, size: int = 256) -> Image.Image:
-    """Road surface across u (0..1 including both edges), wrapping in v.
-    Edges: outer curb 0..0.05 (bevelled), coloured rail 0.05..0.10."""
+def road_tile(w: WorldSpec, size: int = 512) -> Image.Image:
+    """Road surface only (the curb and rail are separate edge strips drawn as
+    their own geometry), wrapping in v. Spans the inner road, u 0..1."""
     s = size * 2
     yy, xx = np.mgrid[0:s, 0:s]
     u = xx / s
@@ -266,34 +269,50 @@ def road_tile(w: WorldSpec, size: int = 256) -> Image.Image:
     e = np.minimum(u, 1 - u)
     base = hexrgb(w.surface[0])
     light = hexrgb(w.surface[1])
-    # Chevrons pointing down the road (like the concepts).
+    # Chevrons pointing down the road (like the concepts), with crisp
+    # anti-aliased band edges.
     chev = (v * 3.0 + np.abs(u - 0.5) * 0.9) % 1.0
-    band = np.clip((np.abs(chev - 0.5) - 0.18) / 0.06, 0, 1)
-    centre_dark = 1 - 0.06 * (1 - (np.abs(u - 0.5) * 2) ** 2)
+    band = np.clip((np.abs(chev - 0.5) - 0.18) / 0.02, 0, 1)
+    centre_dark = 1 - 0.05 * (1 - (np.abs(u - 0.5) * 2) ** 2)
     img = (base * (1 - band[..., None]) + light * band[..., None]) * centre_dark[..., None]
-    # Soft inner shadow under the rails.
-    shade = np.exp(-((e - 0.10) / 0.035) ** 2) * 0.22 * (e > 0.10)
+    # Contact shadow under the rails.
+    shade = np.exp(-(e / 0.05) ** 2) * 0.20
     img *= (1 - shade)[..., None]
+    out = np.dstack([np.clip(img, 0, 255), np.full((s, s), 255.0)]).astype(np.uint8)
+    return Image.fromarray(out, 'RGBA').resize((size, size), Image.Resampling.LANCZOS)
+
+
+def edge_tile(w: WorldSpec, width: int = 128, height: int = 256) -> Image.Image:
+    """Road edge texture, wrapping in v. u 0..0.5 = outer curb (u 0 at the
+    road's outer edge), u 0.5..1 = coloured rail (u 1 meets the surface).
+    Each half is mapped onto its own narrow strip, so lines stay straight."""
+    s = 4
+    yy, xx = np.mgrid[0:height * s, 0:width * s]
+    u = (xx + 0.5) / (width * s)
+    v = (yy + 0.5) / (height * s)
     curb = hexrgb(w.edge[0])
     rail = hexrgb(w.edge[1])
     if w.edge_stripes:
-        stripe = ((v * 8) % 1.0) < 0.5
+        stripe = ((v * 4) % 1.0) < 0.5
         curb_col = np.where(stripe[..., None], curb, hexrgb('#ffffff'))
     else:
-        curb_col = np.broadcast_to(curb, img.shape)
-    curb_u = np.clip(e / 0.05, 0, 1)
-    bevel = (0.72 + 0.45 * np.sin(curb_u * math.pi) ** 0.7)[..., None]
-    img = np.where((e < 0.05)[..., None], curb_col * bevel, img)
-    rail_u = np.clip((e - 0.05) / 0.05, 0, 1)
-    rail_hl = (0.78 + 0.42 * np.sin(rail_u * math.pi) ** 0.6)[..., None]
-    img = np.where(((e >= 0.05) & (e < 0.10))[..., None], rail * rail_hl, img)
-    groove = np.exp(-((e - 0.05) / 0.004) ** 2) * 0.35 + np.exp(-((e - 0.10) / 0.004) ** 2) * 0.3
-    img *= (1 - groove)[..., None]
+        curb_col = np.broadcast_to(curb, (height * s, width * s, 3))
+    cu = np.clip(u / 0.5, 0, 1)
+    curb_shade = (0.70 + 0.42 * np.sin(cu * math.pi) ** 0.55)[..., None]
+    ru = np.clip((u - 0.5) / 0.5, 0, 1)
+    rail_shade = (0.74 + 0.46 * np.sin(ru * math.pi) ** 0.5)[..., None]
+    img = np.where((u < 0.5)[..., None], curb_col * curb_shade, rail * rail_shade)
+    # Thin dark grooves at the outer edge, between curb and rail, and where
+    # the rail meets the surface.
+    groove = (np.exp(-((u - 0.5) / 0.012) ** 2) * 0.45
+              + np.exp(-((u - 0.0) / 0.012) ** 2) * 0.35
+              + np.exp(-((u - 1.0) / 0.012) ** 2) * 0.35)
+    img = img * (1 - groove)[..., None]
     if w.edge_glow:
-        g = np.exp(-((e - 0.075) / 0.03) ** 2) * 0.35
+        g = np.exp(-((u - 0.75) / 0.12) ** 2) * 0.45
         img = img + g[..., None] * (255 - img)
-    out = np.dstack([np.clip(img, 0, 255), np.full((s, s), 255.0)]).astype(np.uint8)
-    return Image.fromarray(out, 'RGBA').resize((size, size), Image.Resampling.LANCZOS)
+    out = np.dstack([np.clip(img, 0, 255), np.full(u.shape, 255.0)]).astype(np.uint8)
+    return Image.fromarray(out, 'RGBA').resize((width, height), Image.Resampling.LANCZOS)
 
 
 def wall_tile(w: WorldSpec, width: int = 64, height: int = 256) -> Image.Image:
@@ -587,6 +606,7 @@ def build_all(out_root: Path, previews: Path, pack_atlas) -> list[dict]:
         bd.save(wdir / 'backdrop.jpg', quality=90)
         ground_tile(w).save(wdir / 'ground.png', optimize=True)
         road_tile(w).save(wdir / 'road.png', optimize=True)
+        edge_tile(w).save(wdir / 'edge.png', optimize=True)
         wall_tile(w).save(wdir / 'road_wall.png', optimize=True)
 
         items = []
@@ -612,6 +632,7 @@ def build_all(out_root: Path, previews: Path, pack_atlas) -> list[dict]:
             'ground': f'worlds/{w.id}/ground.png',
             'road': f'worlds/{w.id}/road.png',
             'road_wall': f'worlds/{w.id}/road_wall.png',
+            'edge': f'worlds/{w.id}/edge.png',
             'atlas': atlas_rel,
             'clips': clips,
             'props': props_meta,

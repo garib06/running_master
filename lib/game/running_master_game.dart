@@ -5,10 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio/runner_audio_service.dart';
+import 'characters.dart';
 import 'crowd_formation.dart';
 import 'levels/level_definition.dart';
 import 'runner_art.dart';
 import 'world_theme.dart';
+
+export 'characters.dart' show CharacterInfo;
 
 enum RunnerGraphics { automatic, low, medium, high }
 
@@ -57,12 +60,6 @@ class RunningMasterGame {
   int coins = 0;
   int diamonds = 0;
   int armyUpgrade = 0;
-  static const skinColors = {
-    'Blue': 0x168cf5,
-    'Mint': 0x22c78f,
-    'Gold': 0xf8ac23,
-    'Violet': 0x9955eb,
-  };
   RunnerGraphics graphics = RunnerGraphics.high;
 
   Future<void> setGraphics(RunnerGraphics quality) async {
@@ -72,14 +69,53 @@ class RunningMasterGame {
     await prefs.setInt('running_master.graphics_version', 1);
   }
 
-  String selectedSkin = 'Blue';
+  /// Selected Store character id (see [CharacterInfo]).
+  String selectedSkin = CharacterInfo.defaultId;
 
-  Future<void> selectSkin(String name) async {
-    if (!skinColors.containsKey(name)) return;
-    selectedSkin = name;
+  /// Character ids the player owns (the classic runner always).
+  final Set<String> ownedCharacters = {CharacterInfo.defaultId};
+
+  bool owns(String id) => ownedCharacters.contains(id);
+
+  /// Loads character [id]'s sheets in the background; the crowd switches to
+  /// it (and Home repaints) once they are ready.
+  void _loadCharacterArt(String id) {
+    unawaited(
+      art
+          .loadCharacter(id)
+          .then((_) {
+            if (!_disposed) ui.refresh();
+          })
+          .catchError((Object _) {}),
+    );
+  }
+
+  Future<void> selectSkin(String id) async {
+    if (!CharacterInfo.exists(id) || !owns(id)) return;
+    selectedSkin = id;
+    _loadCharacterArt(id);
     ui.refresh();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('running_master.selected_skin', name);
+    await prefs.setString('running_master.selected_skin', id);
+  }
+
+  /// Unlocks character [id] for its coin price and selects it. Returns false
+  /// when it is unknown, already owned or coins are short.
+  Future<bool> buyCharacter(String id) async {
+    if (!CharacterInfo.exists(id) || owns(id)) return false;
+    final price = CharacterInfo.byId(id).price;
+    if (coins < price) return false;
+    coins -= price;
+    ownedCharacters.add(id);
+    _syncListenables();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('running_master.coins', coins);
+    await prefs.setStringList(
+      'running_master.owned_characters',
+      ownedCharacters.toList(),
+    );
+    await selectSkin(id);
+    return true;
   }
 
   int incomeUpgrade = 0;
@@ -95,6 +131,33 @@ class RunningMasterGame {
   int _encounterIndex = 0;
   bool _completionRecorded = false;
   bool _captureCuePlayed = false;
+  int _finaleCue = 0;
+  double _nextFirework = 0;
+
+  /// Castle finale timeline (capture seconds): doors creak open, the crowd
+  /// cheers as it files in, the fanfare plays as the flag rises, then
+  /// fireworks pop until the victory popup.
+  static const List<(double, Sfx)> finaleTimeline = [
+    (.14, Sfx.doorOpen),
+    (.70, Sfx.crowdCheer),
+    (1.15, Sfx.fanfare),
+  ];
+
+  void _finaleCues(double step) {
+    while (_finaleCue < finaleTimeline.length &&
+        _capture >= finaleTimeline[_finaleCue].$1) {
+      RunnerAudioService.instance.play(finaleTimeline[_finaleCue].$2);
+      _finaleCue++;
+    }
+    if (_capture >= 1.35 && _capture >= _nextFirework) {
+      RunnerAudioService.instance.play(
+        Sfx.firework,
+        volumeScale: _nextFirework == 0 ? 1 : .7,
+      );
+      _nextFirework = _capture + .55;
+    }
+  }
+
   LevelDefinition? _definition;
   // 1-for-1 combat: each kill removes one runner and one enemy together.
   int _combatKills = 0;
@@ -155,8 +218,8 @@ class RunningMasterGame {
       index < _resolvedAt.length ? _resolvedAt[index] : double.nan;
 
   /// True when the crowd actually interacted with the event: crossed the gate,
-  /// collected the pickup, hit the hazard, or fought the squad. Missed
-  /// pickups and side-passed patrols stay `false` and remain on the road.
+  /// collected the pickup, hit the hazard, or fought the squad. Missed gates
+  /// and pickups stay `false` and remain on the road.
   bool wasEventEngaged(int index) => index < _engaged.length && _engaged[index];
 
   void _resetEventState() {
@@ -243,8 +306,26 @@ class RunningMasterGame {
       (value) => value.name == graphicsName,
       orElse: () => RunnerGraphics.high,
     );
-    final skin = prefs.getString('running_master.selected_skin');
-    selectedSkin = skinColors.containsKey(skin) ? skin! : 'Blue';
+    final skin = CharacterInfo.migrate(
+      prefs.getString('running_master.selected_skin'),
+    );
+    ownedCharacters
+      ..clear()
+      ..add(CharacterInfo.defaultId)
+      ..addAll(
+        (prefs.getStringList('running_master.owned_characters') ?? const [])
+            .where(CharacterInfo.exists),
+      );
+    if (!ownedCharacters.contains(skin)) {
+      // Picks migrated from the old Mint / Gold / Violet skins stay owned.
+      ownedCharacters.add(skin);
+      await prefs.setStringList(
+        'running_master.owned_characters',
+        ownedCharacters.toList(),
+      );
+    }
+    selectedSkin = skin;
+    _loadCharacterArt(skin);
     coins = math.max(0, prefs.getInt('running_master.coins') ?? 0);
     diamonds = math.max(0, prefs.getInt('running_master.diamonds') ?? 0);
     armyUpgrade = math.max(0, prefs.getInt('running_master.army') ?? 0);
@@ -288,6 +369,8 @@ class RunningMasterGame {
     _combatVisualTime = 0;
     _capture = 0;
     _captureCuePlayed = false;
+    _finaleCue = 0;
+    _nextFirework = 0;
     _opponent = null;
     _gateEffect = 0;
     _countPulse = 0;
@@ -395,6 +478,7 @@ class RunningMasterGame {
         _captureCuePlayed = true;
         RunnerAudioService.instance.playCastleCaptureStart();
       }
+      if (crowdCount >= castleCaptureRequirement) _finaleCues(step);
       if (crowdCount < castleCaptureRequirement) {
         // Give the arrival moment time to read, then fail clearly if too few
         // runners made it to the castle entrance.
@@ -405,6 +489,7 @@ class RunningMasterGame {
       return;
     }
     if (_combatTimer <= 0) _elapsed += step;
+    _autoSteerToPatrol(step);
     _lane += (_targetLane - _lane) * _laneLerpAlpha;
     progress = (_elapsed / _definition!.duration).clamp(0.0, 1.0);
     if (_combatTimer > 0) {
@@ -443,6 +528,27 @@ class RunningMasterGame {
     }
   }
 
+  /// Progress window before a patrol in which the squad is pulled toward it.
+  static const double patrolPullWindow = .07;
+
+  /// Eases the squad's lane toward the next enemy patrol as it approaches,
+  /// so the leader always runs straight into the fight.
+  void _autoSteerToPatrol(double step) {
+    final events = _definition!.events;
+    if (_resolvedAt.length != events.length) return;
+    for (var i = _encounterIndex; i < events.length; i++) {
+      final e = events[i];
+      if (e.at > progress + patrolPullWindow + .02) return;
+      if (!_resolvedAt[i].isNaN || e.kind != LevelEventKind.patrol) continue;
+      final ahead = e.at - progress;
+      if (ahead < 0) continue;
+      final pull = (1 - ahead / (patrolPullWindow + .02)).clamp(0.0, 1.0);
+      final k = math.min(1.0, step * (2 + 8 * pull));
+      _targetLane += ((e.lane ?? 0.0) - _targetLane) * k;
+      return;
+    }
+  }
+
   void _applyEvents() {
     final events = _definition!.events;
     if (_resolvedAt.length != events.length) _resetEventState();
@@ -464,18 +570,7 @@ class RunningMasterGame {
             event.at -
             CrowdFormation.contactLead(crowdCount, event, spacing: spacing);
         if (progress < contactAt) continue;
-        if (event.kind == LevelEventKind.patrol &&
-            !CrowdFormation.patrolOverlaps(
-              _lane,
-              crowdCount,
-              event,
-              spacing: spacing,
-            )) {
-          // Side-by-side pass: the patrol stays engageable (steering into it
-          // still triggers a clash) until the crowd's rear clears its back row.
-          if (progress >= event.at - CrowdFormation.rearDepth) _resolve(i);
-          continue;
-        }
+        // Every enemy squad is fought: there is no side-by-side pass.
         _resolve(i, engaged: true);
         _engage(event);
         break;

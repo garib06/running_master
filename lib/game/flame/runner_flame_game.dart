@@ -35,7 +35,7 @@ class RunnerFlameGame extends FlameGame {
   final Paint _fxPaint = Paint()..filterQuality = FilterQuality.medium;
 
   // Preallocated typed perspective road mesh buffers (25 rows => 50 vertices).
-  static const int _roadSlices = 24;
+  static const int _roadSlices = 40;
   // Road surface, its two side walls and the ground strips either side all
   // share one mesh helper with preallocated buffers (no per-frame garbage).
   final PerspectiveStrip _roadMesh = PerspectiveStrip(rows: _roadSlices);
@@ -43,6 +43,15 @@ class RunnerFlameGame extends FlameGame {
     rows: _roadSlices,
     strips: 2,
   );
+  // Curb and rail on both sides: four narrow strips, one draw call. Being
+  // their own geometry (not baked into the road tile) keeps them straight
+  // and sharp at any distance.
+  final PerspectiveStrip _edgeMesh = PerspectiveStrip(
+    rows: _roadSlices,
+    strips: 4,
+  );
+  final Paint _edgePaint = Paint()..filterQuality = FilterQuality.low;
+  ui.Image? _cachedEdgeTile;
   final PerspectiveStrip _groundMesh = PerspectiveStrip(
     rows: _roadSlices,
     strips: 2,
@@ -456,16 +465,51 @@ class RunnerFlameGame extends FlameGame {
         ? i
         : (i * formationCount / math.max(1, rendered)).floor();
 
-    if (!_slotsInitialized) {
-      _slotsInitialized = true;
-      _renderedCount = liveCount;
-      for (var i = 0; i < liveCount; i++) {
-        final (fl, fd) = _formation(
-          slotOf(i, liveCount),
+    // Slot 0 is the leader: it runs at the front centre on the steered lane
+    // and the rest of the crowd packs in behind it, trailing its lane.
+    final followers = math.max(1, formationCount - 1);
+    (double, double) slotTarget(int i, int rendered, double leaderLane) {
+      if (rendered <= 1 || (fighting && isBossFight)) {
+        return _formation(
+          slotOf(i, rendered),
           formationCount,
           baseLane,
           leadDepth,
           reverseRows: true,
+        );
+      }
+      if (i == 0) {
+        return (
+          CrowdFormation.clampCenterLane(
+            baseLane,
+            1,
+            spacing: logic.spacingScale,
+          ),
+          // In a clash the leader holds the line with the front row.
+          leadDepth + (fighting ? 0 : leaderGap),
+        );
+      }
+      final others = rendered - 1;
+      final slot = others >= followers
+          ? i - 1
+          : ((i - 1) * followers / others).floor();
+      return _formation(
+        slot,
+        followers,
+        leaderLane,
+        leadDepth,
+        reverseRows: true,
+      );
+    }
+
+    if (!_slotsInitialized) {
+      _slotsInitialized = true;
+      _renderedCount = liveCount;
+      for (var i = 0; i < liveCount; i++) {
+        final (fl, fd) = slotTarget(
+          i,
+          liveCount,
+          i == 0 ? baseLane : _slotLane[0],
         );
         _slotLane[i] = fl;
         _slotPrevLane[i] = fl;
@@ -479,12 +523,10 @@ class RunnerFlameGame extends FlameGame {
     } else if (liveCount != oldCount) {
       if (liveCount > oldCount) {
         for (var i = oldCount; i < liveCount; i++) {
-          final (fl, fd) = _formation(
-            slotOf(i, liveCount),
-            formationCount,
-            baseLane,
-            leadDepth,
-            reverseRows: true,
+          final (fl, fd) = slotTarget(
+            i,
+            liveCount,
+            i == 0 ? baseLane : _slotLane[0],
           );
           _slotLane[i] = fl + (fl >= baseLane ? .14 : -.14);
           _slotPrevLane[i] = _slotLane[i];
@@ -552,6 +594,7 @@ class RunnerFlameGame extends FlameGame {
     _lastCoins = logic.coins;
     _lastLogicalCount = logic.crowdCount;
 
+    final hasLeader = _hasLeader(fighting && isBossFight);
     for (var i = 0; i < _renderedCount; i++) {
       late final double tl;
       late final double td;
@@ -568,13 +611,7 @@ class RunnerFlameGame extends FlameGame {
         tl = sl;
         td = sd;
       } else {
-        final (fl, fd) = _formation(
-          slotOf(i, _renderedCount),
-          formationCount,
-          baseLane,
-          leadDepth,
-          reverseRows: true,
-        );
+        final (fl, fd) = slotTarget(i, _renderedCount, _slotLane[0]);
         tl = fl;
         td = fd;
       }
@@ -584,17 +621,17 @@ class RunnerFlameGame extends FlameGame {
       final h1 = (i * .6180339887 + .11) % 1.0;
       final h2 = (i * .7548776662 + .43) % 1.0;
       final h3 = (i * .5698402910 + .77) % 1.0;
-      final wanderScale = fighting ? .4 : 1.0;
+      final wanderScale = hasLeader && i == 0 ? 0.0 : (fighting ? .4 : 1.0);
       final wl =
           .024 * wanderScale * math.sin(clock * (1.0 + .9 * h1) + 6.2832 * h2);
       final wd =
           .0035 * wanderScale * math.sin(clock * (.8 + .7 * h3) + 6.2832 * h1);
+      final rate = hasLeader && i == 0
+          ? 16.0
+          : (fighting ? 15.5 : 5.5 + 7.0 * h3);
       final follow = dt <= 0
           ? 1.0
-          : (1.0 - math.exp(-((fighting ? 15.5 : 7.5 + 9.0 * h3) * dt))).clamp(
-              0.0,
-              1.0,
-            );
+          : (1.0 - math.exp(-(rate * dt))).clamp(0.0, 1.0);
       _slotLane[i] += ((tl + wl).clamp(-.95, .95) - _slotLane[i]) * follow;
       _slotDepth[i] += (td + wd - _slotDepth[i]) * follow;
       if (dt > 0) {
@@ -775,11 +812,8 @@ class RunnerFlameGame extends FlameGame {
       ..seed = seed;
   }
 
-  Color _playerSplatColor() => Color(
-    0xff000000 |
-        (RunningMasterGame.skinColors[logic.selectedSkin] ??
-            RunningMasterGame.skinColors['Blue']!),
-  );
+  Color _playerSplatColor() =>
+      Color(0xff000000 | CharacterInfo.byId(logic.selectedSkin).color);
 
   static const Color _enemySplatColor = Color(0xffeb2843);
 
@@ -788,10 +822,12 @@ class RunnerFlameGame extends FlameGame {
     double centerDepth,
     double laneRadius,
     double depthRadius,
-    double alpha,
-  ) {
+    double alpha, {
+    bool gold = false,
+  }) {
     if (_ringCursor >= _rings.length) return;
     _rings[_ringCursor++]
+      ..gold = gold
       ..lane = lane
       ..centerDepth = centerDepth
       ..laneRadius = laneRadius
@@ -1063,6 +1099,18 @@ class RunnerFlameGame extends FlameGame {
     }
   }
 
+  /// Road edge layout as fractions of the half-width: curb from the outer
+  /// edge in to [_curbInner], rail from there to [_railInner].
+  static const double _curbInner = .90;
+  static const double _railInner = .80;
+
+  /// Edge texture u: curb is 0..0.5, rail 0.5..1 (half-texel insets keep
+  /// bilinear sampling from bleeding across the split).
+  static const double _uOut = .5 / 128;
+  static const double _uMidL = .5 - .5 / 128;
+  static const double _uMidR = .5 + .5 / 128;
+  static const double _uIn = 1 - .5 / 128;
+
   /// Castle facade becomes visible (fading in) from this depth onward.
   static const double _castleRevealDepth = .78;
   static const double _sceneryFar = .56;
@@ -1119,7 +1167,18 @@ class RunnerFlameGame extends FlameGame {
           projector.horizon + (projector.crossing - projector.horizon) * p;
       final hw = viewportW * halfFraction * p;
       final v = trackScrollTiles + depth * vScale;
-      _roadMesh.setRow(0, row, cx - hw, y, cx + hw, y, 0, 1, v);
+      if (world != null) {
+        // Surface between the rails; curb and rail strips outside it.
+        final rail = hw * _railInner;
+        final curb = hw * _curbInner;
+        _roadMesh.setRow(0, row, cx - rail, y, cx + rail, y, 0, 1, v);
+        _edgeMesh.setRow(0, row, cx - hw, y, cx - curb, y, _uOut, _uMidL, v);
+        _edgeMesh.setRow(1, row, cx - curb, y, cx - rail, y, _uMidR, _uIn, v);
+        _edgeMesh.setRow(2, row, cx + rail, y, cx + curb, y, _uIn, _uMidR, v);
+        _edgeMesh.setRow(3, row, cx + curb, y, cx + hw, y, _uMidL, _uOut, v);
+      } else {
+        _roadMesh.setRow(0, row, cx - hw, y, cx + hw, y, 0, 1, v);
+      }
       final out = wallOut * p;
       final drop = y + wallDrop * p;
       _wallMesh.setRow(0, row, cx - hw, y, cx - hw - out, drop, 0, 1, v);
@@ -1139,15 +1198,25 @@ class RunnerFlameGame extends FlameGame {
           repeatU: true,
         );
       }
-      for (var row = 0; row <= _roadSlices; row++) {
-        final p = pNear + (pHorizon - pNear) * (row / _roadSlices);
+      // Rows 0..split run up to the road's far end, the rest from there to
+      // the horizon, so the inner edge snaps shut exactly on a row (a row
+      // straddling the road end would leave an uncovered black wedge).
+      const n = _roadSlices;
+      final split = pFar <= pHorizon
+          ? n
+          : (n * (pFar - pNear) / (pHorizon - pNear)).round().clamp(1, n - 2);
+      for (var row = 0; row <= n; row++) {
+        final beyond = row > split;
+        final p = beyond
+            ? pFar + (pHorizon - pFar) * ((row - split - 1) / (n - split - 1))
+            : pNear + (pFar - pNear) * (row / split);
         final depth = projector.depthStrength / p - projector.depthStrength;
         final y =
             projector.horizon + (projector.crossing - projector.horizon) * p;
         final hw = viewportW * halfFraction * p;
         final v = (trackScrollTiles + depth * vScale) * 2.0;
         // Inner edge hugs the wall (with a little overlap under it).
-        final inner = p <= pFar ? hw + wallOut * p * .5 : 0.0;
+        final inner = beyond ? 0.0 : hw + wallOut * p * .5;
         final uEdge = cx / hw;
         final uInner = inner / hw;
         _groundMesh.setRow(0, row, 0, y, cx - inner, y, -uEdge, -uInner, v);
@@ -1172,7 +1241,16 @@ class RunnerFlameGame extends FlameGame {
       }
       _wallMesh.draw(canvas, _wallPaint);
     }
-    if (!_skip(8)) _roadMesh.draw(canvas, _roadPaint);
+    if (!_skip(8)) {
+      _roadMesh.draw(canvas, _roadPaint);
+      if (world != null) {
+        if (!identical(_cachedEdgeTile, world.edge)) {
+          _cachedEdgeTile = world.edge;
+          _edgePaint.shader = _tileShader(world.edge, Float64List(16));
+        }
+        _edgeMesh.draw(canvas, _edgePaint);
+      }
+    }
 
     // Checkered finish mat right in front of castle staircase threshold.
     final finishDepth = .955 - visualProgress;
@@ -1915,13 +1993,15 @@ class RunnerFlameGame extends FlameGame {
 
       final p = projector.scale(depth);
       final pos = projector.ground(_slotLane[i], depth);
+      final isLeader = i == 0 && _hasLeader(bossFight && fighting);
       final unitH =
           PerspectiveProjector.playerBox *
           logic.visualScale *
           projector.unit *
           p *
           scaleMult *
-          crowdSize;
+          crowdSize *
+          (isLeader ? leaderScale : 1.0);
       // Closing beat: keep running into the rings, then lock into punches
       // that face inward toward the clash (staggered so they don't strobe).
       final engageAt = _engageBeat + (i % 6) * .012;
@@ -1945,7 +2025,7 @@ class RunnerFlameGame extends FlameGame {
       final src = activeClip.frames[activeClip.indexAt(frameTime)];
       _lastFrameIndex[i] = activeClip.indexAt(frameTime);
       _lastClip[i] = activeClip;
-      final drawScale = unitH / src.height;
+      final drawScale = unitH / src.width;
 
       final damageTilt = (clock - _damageStart).abs() < .30
           ? .09 * math.sin((clock - _damageStart) * 32)
@@ -1971,6 +2051,7 @@ class RunnerFlameGame extends FlameGame {
         rotation: lean,
         anchor: activeClip.anchor,
       );
+      if (isLeader) _addLeaderMarks(projector, pos, depth, unitH, clock);
 
       if ((moving || fighting) && i < 16 && i.isEven) {
         final age = (clock * 4.2 + i * .27) % 1;
@@ -1988,7 +2069,8 @@ class RunnerFlameGame extends FlameGame {
       }
 
       sumX += pos.dx;
-      minY = math.min(minY, pos.dy - unitH * .88);
+      // The count badge floats above the leader's crown.
+      minY = math.min(minY, pos.dy - unitH * (isLeader ? 1.12 : .88));
       avgScale = p;
       drawn++;
     }
@@ -2012,7 +2094,7 @@ class RunnerFlameGame extends FlameGame {
                 projector.unit *
                 jp *
                 math.sin(jt * math.pi)) /
-            jSrc.height;
+            jSrc.width;
         if (js > .03) {
           _enqueue(
             depth: jDepth,
@@ -2043,7 +2125,7 @@ class RunnerFlameGame extends FlameGame {
       final hopY = math.sin(pNorm * math.pi) * 24.0 * p;
       final src =
           fallClip.frames[(pNorm * (fallClip.frames.length - 1)).floor()];
-      final s = ((shadowUnit * .85 * p) * (1.0 - pNorm * .45)) / src.height;
+      final s = ((shadowUnit * .85 * p) * (1.0 - pNorm * .45)) / src.width;
       _enqueue(
         depth: curDepth - .001,
         sortBias: .7,
@@ -2272,9 +2354,13 @@ class RunnerFlameGame extends FlameGame {
         right,
         projector.groundY(near),
       );
-      _ringFill.color = Color.fromRGBO(235, 40, 67, .20 * r.alpha);
+      _ringFill.color = r.gold
+          ? Color.fromRGBO(255, 214, 60, .22 * r.alpha)
+          : Color.fromRGBO(235, 40, 67, .20 * r.alpha);
       _ringEdge
-        ..color = Color.fromRGBO(255, 92, 110, .75 * r.alpha)
+        ..color = r.gold
+            ? Color.fromRGBO(255, 236, 120, .90 * r.alpha)
+            : Color.fromRGBO(255, 92, 110, .75 * r.alpha)
         ..strokeWidth = (3.2 * projector.unit * projector.scale(mid)).clamp(
           1.2,
           4.0,
@@ -2345,6 +2431,19 @@ class RunnerFlameGame extends FlameGame {
     _lastBatchFlushCount = _flusher.batchFlushCount;
   }
 
+  /// Banner colours cycled per level (the flag raised over the castle).
+  static const List<Color> _bannerColors = [
+    Color(0xffe8323e),
+    Color(0xff2f7bff),
+    Color(0xff2fc46a),
+    Color(0xffffc21a),
+    Color(0xff9a4cff),
+    Color(0xff18c8d8),
+  ];
+  final Paint _flagPaint = Paint()..filterQuality = FilterQuality.medium;
+  final Paint _glowPaint = Paint();
+  final Paint _sparkPaint = Paint();
+
   void _drawCastleWithPortal(
     Canvas canvas,
     PerspectiveProjector projector,
@@ -2358,90 +2457,134 @@ class RunnerFlameGame extends FlameGame {
     // Emerge from the horizon mist instead of popping in.
     final reveal = ((_castleRevealDepth - castleDepth) / .14).clamp(0.0, 1.0);
     _fxPaint.color = Color.fromRGBO(255, 255, 255, reveal);
-    final facadeClip = art.clips['castle_facade']!;
-    final facadeSrc = facadeClip.frames.first;
-    final castleAtlas = art.atlasFor('castle_facade');
 
-    final castleScale = (460.0 * projector.unit * p) / facadeSrc.height;
+    // The world's themed castle (2-4 towers by level), else the classic one.
+    final castle = _world?.info.castle;
+    final themed =
+        castle != null &&
+        art.atlases.containsKey(castle.atlas) &&
+        art.clips.containsKey(castle.facades.first);
+    final facadeName = themed
+        ? castle.facades[logic.level % castle.facades.length]
+        : 'castle_facade';
+    final facadeClip = art.clips[facadeName]!;
+    final facadeSrc = facadeClip.frames.first;
+    final castleAtlas = art.atlasFor(facadeName);
+
+    final castleScale = (460.0 * projector.unit * p) / facadeSrc.width;
     final destW = facadeSrc.width * castleScale;
     final destH = facadeSrc.height * castleScale;
     final topLeftX = base.dx - destW * facadeClip.anchor.dx;
     final topLeftY = base.dy - destH * facadeClip.anchor.dy;
     final castleDest = Rect.fromLTWH(topLeftX, topLeftY, destW, destH);
+    final portal = themed
+        ? Rect.fromLTRB(
+            topLeftX + destW * castle.portal.left,
+            topLeftY + destH * castle.portal.top,
+            topLeftX + destW * castle.portal.right,
+            topLeftY + destH * castle.portal.bottom,
+          )
+        : Rect.fromLTRB(
+            base.dx - destW * .092,
+            topLeftY + destH * .58,
+            base.dx + destW * .092,
+            topLeftY + destH * .93,
+          );
 
-    // Layer 1: Dark royal cavern interior behind doorway.
-    final intClip = art.clips['castle_interior']!;
-    canvas.drawImageRect(
-      castleAtlas,
-      intClip.frames.first,
-      castleDest,
-      _fxPaint,
-    );
-
-    // Layer 2: Swinging double doors hinged cleanly at outer portal jambs.
+    final captured =
+        logic.crowdCount >= RunningMasterGame.castleCaptureRequirement;
+    final win = captured ? ((finish - .35) / .6).clamp(0.0, 1.0) : 0.0;
     final gateOpen = ((finish - .12) / .95).clamp(0.0, 1.0);
+    final clock = logic.animationTime;
+
+    // Layer 0: golden light rays fanning out behind the castle on capture
+    // (two passes: long faint rays and short brighter cores).
+    if (win > 0) {
+      final center = Offset(base.dx, topLeftY + destH * .42);
+      for (final (reach, alpha) in const [(1.0, .16), (.55, .22)]) {
+        final radius = destW * (.55 + .25 * win) * reach;
+        final rays = Path();
+        const count = 12;
+        for (var k = 0; k < count; k++) {
+          final a = clock * .35 + k * 2 * math.pi / count;
+          rays
+            ..moveTo(center.dx, center.dy)
+            ..lineTo(
+              center.dx + math.cos(a - .09) * radius,
+              center.dy + math.sin(a - .09) * radius,
+            )
+            ..lineTo(
+              center.dx + math.cos(a + .09) * radius,
+              center.dy + math.sin(a + .09) * radius,
+            )
+            ..close();
+        }
+        _glowPaint.color = Color.fromRGBO(255, 232, 150, alpha * win * reveal);
+        canvas.drawPath(rays, _glowPaint);
+      }
+    }
+
+    // Layer 1: interior glow behind the doorway (brightens as runners enter).
+    final interiorName = themed ? castle.interior : 'castle_interior';
+    final intSrc = art.clips[interiorName]!.frames.first;
+    canvas.drawImageRect(
+      castleAtlas,
+      intSrc,
+      themed ? portal : castleDest,
+      _fxPaint,
+    );
+
+    // Layer 2: double doors swinging open on their outer hinges.
     final doorScaleX = math.cos(gateOpen * 1.44).clamp(.06, 1.0);
-    final portalHalfPx = destW * .092;
-    final leftJambX = base.dx - portalHalfPx;
-    final rightJambX = base.dx + portalHalfPx;
-
-    final doorLClip = art.clips['castle_door_left']!;
-    canvas.save();
-    canvas.translate(leftJambX, 0);
-    canvas.scale(doorScaleX, 1.0);
-    canvas.translate(-leftJambX, 0);
-    canvas.drawImageRect(
-      castleAtlas,
-      doorLClip.frames.first,
-      castleDest,
-      _fxPaint,
-    );
-    canvas.restore();
-
-    final doorRClip = art.clips['castle_door_right']!;
-    canvas.save();
-    canvas.translate(rightJambX, 0);
-    canvas.scale(doorScaleX, 1.0);
-    canvas.translate(-rightJambX, 0);
-    canvas.drawImageRect(
-      castleAtlas,
-      doorRClip.frames.first,
-      castleDest,
-      _fxPaint,
-    );
-    canvas.restore();
-
-    // Layer 3: Surviving runners marching cleanly INTO the arched doorway cavity!
-    if (finish > .55 &&
-        logic.crowdCount >= RunningMasterGame.castleCaptureRequirement) {
-      final portalTopY = topLeftY + destH * .58;
-      final portalBotY = topLeftY + destH * .93;
-      final portalClip = Rect.fromLTRB(
-        leftJambX - 4,
-        portalTopY,
-        rightJambX + 4,
-        portalBotY,
+    for (final left in const [true, false]) {
+      final name = themed
+          ? (left ? castle.doorLeft : castle.doorRight)
+          : (left ? 'castle_door_left' : 'castle_door_right');
+      final hinge = left ? portal.left : portal.right;
+      canvas.save();
+      canvas.translate(hinge, 0);
+      canvas.scale(doorScaleX, 1.0);
+      canvas.translate(-hinge, 0);
+      canvas.drawImageRect(
+        castleAtlas,
+        art.clips[name]!.frames.first,
+        themed ? portal : castleDest,
+        _fxPaint,
       );
+      canvas.restore();
+    }
+
+    // Layer 3: surviving runners file into the doorway, shrinking and fading
+    // into the interior light.
+    if (finish > .55 && captured) {
       final skinPrefix = art.skinPrefix(logic.selectedSkin);
-      final runName = '${skinPrefix}run';
+      final runName = '${skinPrefix}run_d00';
       final runClip = art.clips[runName] ?? art.clips['run']!;
       final runAtlas = art.atlasFor(runName);
-      final clock = logic.animationTime;
-
+      final near = castleDepth - .018;
+      final far = castleDepth + .045;
       canvas.save();
-      canvas.clipRect(portalClip);
+      canvas.clipRect(portal.inflate(4));
       for (var i = 0; i < _renderedCount; i++) {
         final d = _slotDepth[i];
-        if (d <= castleDepth - .018 || d > castleDepth + .045) continue;
+        if (d <= near || d > far) continue;
+        final inside = ((d - near) / (far - near)).clamp(0.0, 1.0);
         final rp = projector.scale(math.max(.01, d));
-        final rPos = projector.ground(_slotLane[i] * .28, d);
+        final rPos = projector.ground(_slotLane[i] * .28 * (1 - inside), d);
         final src = runClip.frames[runClip.indexAt(clock * 1.15 + i * .11)];
-        final hPx =
+        final wPx =
             PerspectiveProjector.playerBox *
             logic.visualScale *
             projector.unit *
-            rp;
-        final wPx = hPx * (src.width / src.height);
+            rp *
+            (1 - .35 * inside);
+        final hPx = wPx * (src.height / src.width);
+        _fxPaint.color = Color.fromRGBO(
+          255,
+          255,
+          255,
+          reveal * (1 - inside * .85),
+        );
         canvas.drawImageRect(
           runAtlas,
           src,
@@ -2454,23 +2597,67 @@ class RunnerFlameGame extends FlameGame {
           _fxPaint,
         );
       }
+      _fxPaint.color = Color.fromRGBO(255, 255, 255, reveal);
       canvas.restore();
+      // Warm light spilling out of the open doorway onto the road.
+      _glowPaint.shader = ui.Gradient.radial(
+        Offset(portal.center.dx, portal.bottom),
+        portal.width * 1.4,
+        [
+          Color.fromRGBO(255, 214, 120, .45 * gateOpen * reveal),
+          const Color(0x00ffd678),
+        ],
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(portal.center.dx, portal.bottom),
+          width: portal.width * 2.8,
+          height: portal.width * .7,
+        ),
+        _glowPaint,
+      );
+      _glowPaint.shader = null;
     }
 
-    // Layer 4: Outer stone castle facade overlapping runners cleanly!
+    // Layer 4: facade over the runners.
     canvas.drawImageRect(castleAtlas, facadeSrc, castleDest, _fxPaint);
 
-    // Animated torch flames beside castle walls & sparkles upon capture!
+    // Dust puffs at the door feet while the heavy doors swing.
+    if (gateOpen > 0 && gateOpen < .8) {
+      final dust = art.clips['dust_puff']!;
+      final dSrc = dust.frames[dust.indexAt(finish * 2)];
+      final dSize = portal.width * (.6 + .5 * gateOpen);
+      _fxPaint.color = Color.fromRGBO(255, 255, 255, reveal * (1 - gateOpen));
+      for (final x in [portal.left, portal.right]) {
+        canvas.drawImageRect(
+          art.atlasFor('dust_puff'),
+          dSrc,
+          Rect.fromCenter(
+            center: Offset(x, portal.bottom - dSize * .2),
+            width: dSize,
+            height: dSize,
+          ),
+          _fxPaint,
+        );
+      }
+      _fxPaint.color = Color.fromRGBO(255, 255, 255, reveal);
+    }
+
+    // Torches flanking the gate.
     final torchClip = art.clips['castle_torch']!;
     final tSrc = torchClip.frames.first;
-    final torchH = destH * .14;
+    final torchH = destH * (themed ? .10 : .14);
     final torchW = torchH * (tSrc.width / tSrc.height);
     for (final side in const [-1.0, 1.0]) {
-      final tx = base.dx + side * destW * .22;
-      final ty = topLeftY + destH * .82;
-      final flicker = .92 + .12 * math.sin(logic.animationTime * 11.0 + side);
+      final tx = themed
+          ? portal.center.dx + side * portal.width * 1.05
+          : base.dx + side * destW * .22;
+      final ty = themed
+          ? portal.top + portal.height * .25
+          : topLeftY + destH * .82;
+      final flicker = .92 + .12 * math.sin(clock * 11.0 + side);
       canvas.drawImageRect(
-        castleAtlas,
+        art.atlasFor('castle_torch'),
         tSrc,
         Rect.fromLTWH(
           tx - torchW * flicker / 2,
@@ -2482,18 +2669,52 @@ class RunnerFlameGame extends FlameGame {
       );
     }
 
-    if (finish > .35 &&
-        logic.crowdCount >= RunningMasterGame.castleCaptureRequirement) {
+    if (!captured) {
+      _fxPaint.color = const Color(0xffffffff);
+      return;
+    }
+
+    // The level's banner rises up a pole above the gatehouse.
+    if (themed && finish > .9) {
+      final rise = _easeOutCubic(((finish - .9) / .9).clamp(0.0, 1.0));
+      final flagClip = art.clips[castle.flag]!;
+      final fSrc = flagClip.frames[flagClip.indexAt(clock)];
+      final fh = portal.height * 1.05;
+      final fw = fh * fSrc.width / fSrc.height;
+      final bottom = portal.top + (topLeftY + destH * .24 - portal.top) * rise;
+      _flagPaint.colorFilter = ColorFilter.mode(
+        _bannerColors[(logic.level ~/ 2) % _bannerColors.length],
+        BlendMode.modulate,
+      );
+      canvas.save();
+      canvas.clipRect(
+        Rect.fromLTRB(topLeftX, topLeftY, topLeftX + destW, portal.top + 2),
+      );
+      canvas.drawImageRect(
+        castleAtlas,
+        fSrc,
+        Rect.fromLTWH(base.dx - fw * flagClip.anchor.dx, bottom - fh, fw, fh),
+        _flagPaint,
+      );
+      canvas.restore();
+    }
+
+    // Fireworks bursting over the towers.
+    if (finish > 1.35) {
+      _drawFireworks(canvas, castleDest, finish - 1.35, reveal);
+    }
+
+    // Sparkles and confetti.
+    if (finish > .35) {
       final sparkClip = art.clips['sparkle']!;
       final confClip = art.clips['confetti']!;
       final sparkAtlas = art.atlasFor('sparkle');
       final confAtlas = art.atlasFor('confetti');
       for (var k = 0; k < 6; k++) {
-        final phase = (logic.animationTime * .9 + k * .17) % 1;
+        final phase = (clock * .9 + k * .17) % 1;
         final sx = topLeftX + destW * (.18 + (k / 5) * .64);
         final sy = topLeftY + destH * (.52 - phase * .45);
-        final sSrc =
-            sparkClip.frames[sparkClip.indexAt(logic.animationTime + k * .2)];
+        final sSrc = sparkClip.frames[sparkClip.indexAt(clock + k * .2)];
         final sSize = destW * .11 * math.sin(phase * math.pi);
         if (sSize > 2) {
           canvas.drawImageRect(
@@ -2508,8 +2729,7 @@ class RunnerFlameGame extends FlameGame {
           );
         }
         if (finish > 1.2 && k < 4) {
-          final cSrc =
-              confClip.frames[confClip.indexAt(logic.animationTime + k * .15)];
+          final cSrc = confClip.frames[confClip.indexAt(clock + k * .15)];
           final cSize = destW * .18;
           canvas.drawImageRect(
             confAtlas,
@@ -2528,6 +2748,60 @@ class RunnerFlameGame extends FlameGame {
       }
     }
     _fxPaint.color = const Color(0xffffffff);
+  }
+
+  static const List<Color> _fireworkColors = [
+    Color(0xffffd23a),
+    Color(0xffff4f7a),
+    Color(0xff4fd8ff),
+    Color(0xff8cff5a),
+    Color(0xffc87aff),
+  ];
+
+  /// Deterministic firework bursts (one every .55 s, matching the firework
+  /// sound cue) above [area]; [t] is seconds since the first launch.
+  void _drawFireworks(Canvas canvas, Rect area, double t, double alpha) {
+    const period = .55;
+    const life = 1.1;
+    final first = math.max(0, ((t - life) / period).ceil());
+    final last = (t / period).floor();
+    for (var b = first; b <= last; b++) {
+      final age = t - b * period;
+      if (age < 0 || age > life) continue;
+      final seed = b * 7919 + 13;
+      final cx = area.left + area.width * (.18 + ((seed * 37) % 64) / 100);
+      final cy = area.top + area.height * (.06 + ((seed * 53) % 18) / 100);
+      final color = _fireworkColors[b % _fireworkColors.length];
+      final k = age / life;
+      final r = area.width * .16 * _easeOutCubic(math.min(1, age / .45));
+      final fade = (1 - k) * alpha;
+      _sparkPaint.color = color.withValues(alpha: fade);
+      const n = 14;
+      for (var i = 0; i < n; i++) {
+        final a = i * 2 * math.pi / n + b;
+        final x = cx + math.cos(a) * r;
+        final y = cy + math.sin(a) * r + area.height * .05 * k * k;
+        canvas.drawCircle(
+          Offset(x, y),
+          area.width * .009 * (1.4 - k),
+          _sparkPaint,
+        );
+        canvas.drawCircle(
+          Offset(cx + math.cos(a) * r * .62, y - math.sin(a) * r * .38),
+          area.width * .006 * (1.2 - k),
+          _sparkPaint,
+        );
+      }
+      if (age < .18) {
+        _sparkPaint.color = Color.fromRGBO(
+          255,
+          255,
+          240,
+          (1 - age / .18) * alpha,
+        );
+        canvas.drawCircle(Offset(cx, cy), area.width * .03, _sparkPaint);
+      }
+    }
   }
 
   void _enqueue({
@@ -2605,6 +2879,52 @@ class RunnerFlameGame extends FlameGame {
   /// Round-blob slot [i] of a [count]-unit formation. With [reverseRows] the
   /// blob extends back toward the camera from [frontDepth] (player crowd);
   /// otherwise it extends away from [frontDepth] (enemy squads).
+  /// Gold ring under the leader's feet and a crown bobbing over its head.
+  void _addLeaderMarks(
+    PerspectiveProjector projector,
+    Offset pos,
+    double depth,
+    double unitH,
+    double clock,
+  ) {
+    final pulse = .5 + .5 * math.sin(clock * 6);
+    _addRing(
+      _slotLane[0],
+      depth,
+      .085 + .012 * pulse,
+      .0045 + .0008 * pulse,
+      .75 + .25 * pulse,
+      gold: true,
+    );
+    final crown = logic.art.clips['crown'];
+    if (crown == null) return;
+    final src = crown.frames.first;
+    final w = unitH * .30;
+    final bob = math.sin(clock * 9) * unitH * .015;
+    _enqueue(
+      depth: depth - .0001,
+      sortBias: .55,
+      atlas: logic.art.atlasFor('crown'),
+      src: src,
+      x: pos.dx,
+      y: pos.dy - unitH * .74 + bob,
+      scale: w / src.width,
+      anchor: crown.anchor,
+    );
+  }
+
+  /// How far the leader runs ahead of the crowd's front row (depth).
+  static const double leaderGap = .010;
+
+  /// Leader draw scale relative to a crowd runner.
+  static const double leaderScale = 1.35;
+
+  bool _hasLeader(bool bossSurround) => _renderedCount > 1 && !bossSurround;
+
+  /// The leader's ground position (lane, depth), or null without a leader.
+  (double, double)? get leaderSlot =>
+      _renderedCount > 0 ? (_slotLane[0], _slotDepth[0]) : null;
+
   (double, double) _formation(
     int i,
     int count,
@@ -2753,6 +3073,7 @@ class _Splat {
 }
 
 class _RingDecal {
+  bool gold = false;
   double lane = 0;
   double centerDepth = 0;
   double laneRadius = 0;

@@ -157,22 +157,6 @@ class CrowdFormation {
   static double halfWidth(int count, {double spacing = 1}) =>
       laneRadius(count, spacing: spacing);
 
-  /// Whether a crowd centred on [crowdLane] physically overlaps a patrol's
-  /// lane (side-by-side passes do not engage).
-  static bool patrolOverlaps(
-    double crowdLane,
-    int crowdCount,
-    LevelEvent event, {
-    double spacing = 1,
-  }) {
-    final enemyLane = event.lane ?? 0.0;
-    final reach =
-        halfWidth(playerVisualCount(crowdCount), spacing: spacing) +
-        halfWidth(enemyVisualCount(event), spacing: spacing) +
-        .07;
-    return (enemyLane - crowdLane).abs() <= reach.clamp(.30, .95);
-  }
-
   /// Area of the unit disk left of x = [a] (a in -1..1), as a fraction.
   static double _diskFractionLeftOf(double a) {
     final c = a.clamp(-1.0, 1.0);

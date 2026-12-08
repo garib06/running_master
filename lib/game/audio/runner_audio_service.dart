@@ -13,6 +13,10 @@ enum Sfx {
   castleCaptureStart,
   castleCaptured,
   defeat,
+  doorOpen,
+  crowdCheer,
+  fanfare,
+  firework,
 }
 
 /// Static description of one sound effect.
@@ -59,6 +63,19 @@ const Map<Sfx, SfxCue> sfxCues = {
   ),
   Sfx.castleCaptured: SfxCue('$_sfxDir/castle_captured.wav', volume: .82),
   Sfx.defeat: SfxCue('$_sfxDir/game_over.wav', volume: .65),
+  Sfx.doorOpen: SfxCue('$_sfxDir/door_open.wav', volume: .7, cooldownMs: 800),
+  Sfx.crowdCheer: SfxCue(
+    '$_sfxDir/crowd_cheer.wav',
+    volume: .62,
+    cooldownMs: 800,
+  ),
+  Sfx.fanfare: SfxCue('$_sfxDir/fanfare.wav', volume: .66, cooldownMs: 800),
+  Sfx.firework: SfxCue(
+    '$_sfxDir/firework.wav',
+    volume: .5,
+    cooldownMs: 220,
+    maxVoices: 3,
+  ),
 };
 
 /// Low-level audio engine used by [RunnerAudioService]; swappable in tests.

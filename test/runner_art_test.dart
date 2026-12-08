@@ -21,6 +21,8 @@ void main() {
 
       for (final entry in art.clips.entries) {
         final clip = entry.value;
+        // Character and castle sheets load on demand (checked below).
+        if (!art.atlases.containsKey(clip.atlas)) continue;
         final atlasImage = art.atlasFor(entry.key);
         expect(clip.frames, isNotEmpty, reason: entry.key);
         expect(clip.fps, greaterThan(0), reason: entry.key);
@@ -48,7 +50,7 @@ void main() {
         }
       }
 
-      for (final skinPrefix in ['', 'mint_', 'gold_', 'violet_']) {
+      for (final skinPrefix in [for (final c in art.characters) c.prefix]) {
         for (final action in [
           'run',
           'idle',
@@ -103,14 +105,11 @@ void main() {
         );
       }
 
-      // Hero loops share one atlas and stay within mobile GPU texture limits.
-      final heroAtlas = art.atlasFor('idle_front');
-      for (final prefix in ['', 'mint_', 'gold_', 'violet_']) {
-        expect(
-          identical(art.atlasFor('${prefix}idle_front'), heroAtlas),
-          isTrue,
-        );
-        expect(art.clips['${prefix}idle_front']!.loop, isTrue);
+      // Every character has a looping Home pose and a Store turntable.
+      for (final c in art.characters) {
+        expect(art.clips['${c.prefix}idle_front']!.loop, isTrue);
+        expect(art.clips['${c.prefix}spin']!.frames, hasLength(16));
+        expect(art.clips['portrait_${c.id}'], isNotNull, reason: c.id);
       }
       for (final image in art.atlases.values) {
         expect(image.width, lessThanOrEqualTo(4096));
@@ -139,6 +138,7 @@ void main() {
     setUpAll(() async {
       art = RunnerArt();
       await art.ready;
+      await art.loadCharacter('guard');
     });
     tearDownAll(() => art.images.clearCache());
 
@@ -180,7 +180,7 @@ void main() {
 
     test('every skin has a 360-degree set (16 run headings, 8 idle and '
         'attack headings) in its own atlas, at one fixed cell size', () {
-      for (final prefix in ['', 'mint_', 'gold_', 'violet_']) {
+      for (final prefix in ['', 'guard_']) {
         final own = art.atlasFor('${prefix}run_d00');
         final period =
             art.clips['${prefix}run_d00']!.frames.length /
@@ -200,7 +200,7 @@ void main() {
           for (final f in clip!.frames) {
             // No per-frame fitting: a runner is the same size every frame.
             expect(f.width, 120, reason: name);
-            expect(f.height, 120, reason: name);
+            expect(f.height, 144, reason: name);
           }
           if (name.contains('run_d')) {
             expect(clip.frames.length, 12, reason: name);
@@ -232,15 +232,15 @@ void main() {
     });
 
     test('runner frames sit on a fully transparent background', () async {
-      final atlas = art.atlasFor('gold_run_d00');
+      final atlas = art.atlasFor('guard_run_d00');
       final data = (await atlas.toByteData(
         format: ui.ImageByteFormat.rawRgba,
       ))!;
       int alphaAt(int x, int y) => data.getUint8((y * atlas.width + x) * 4 + 3);
       for (final name in [
-        ...CrowdFormation.clipNames('gold_', 'run'),
-        'gold_fall',
-        'gold_cheer',
+        ...CrowdFormation.clipNames('guard_', 'run'),
+        'guard_fall',
+        'guard_cheer',
       ]) {
         for (final f in art.clips[name]!.frames) {
           final x0 = f.left.round(), y0 = f.top.round();
@@ -258,7 +258,7 @@ void main() {
     test(
       'left/right sheets actually lean the runner toward the heading',
       () async {
-        for (final prefix in ['', 'gold_']) {
+        for (final prefix in ['', 'guard_']) {
           final left = await headShift('${prefix}run_left');
           final back = await headShift('${prefix}run_back');
           final right = await headShift('${prefix}run_right');

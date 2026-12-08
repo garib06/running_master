@@ -47,7 +47,11 @@ void main() {
       expect(cue, isNotNull, reason: '$sfx has no cue');
       expect(cue!.asset, startsWith('assets/audio/sfx/'));
       expect(cue.volume, inInclusiveRange(0, 1));
-      expect(cue.maxVoices, sfx == Sfx.balloonPop ? 4 : 2);
+      expect(cue.maxVoices, switch (sfx) {
+        Sfx.balloonPop => 4,
+        Sfx.firework => 3,
+        _ => 2,
+      });
     }
   });
 
