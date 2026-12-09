@@ -23,7 +23,7 @@ class LevelPostbackService {
     try {
       final attribution = await PlayReferralService.getRealAttribution();
       if (attribution == null) return;
-      await sendLevelCompletion(
+      await _sendLevelCompletion(
         attribution: attribution,
         levelNumber: levelNumber,
         adEvent: 'level_complete',
@@ -33,7 +33,7 @@ class LevelPostbackService {
     }
   }
 
-  static Future<bool> sendLevelCompletion({
+  static Future<bool> _sendLevelCompletion({
     required ReferralAttribution attribution,
     required int levelNumber,
     required String adEvent,
@@ -53,11 +53,11 @@ class LevelPostbackService {
         utf8.encode(
           jsonEncode({
             'secretKey': _secretKey,
-            'uid': attribution.uid,
             'pid': attribution.pid,
-            'gid': attribution.gid,
+            'uid': ?attribution.uid,
+            'gid': ?attribution.gid,
             'level_number': levelNumber,
-            'metadata': {'source': 'flitfizz_mobile', 'ad_event': adEvent},
+            'metadata': {'source': 'run_and_raid_mobile', 'ad_event': adEvent},
           }),
         ),
       );

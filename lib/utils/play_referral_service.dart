@@ -114,29 +114,38 @@ class PlayReferralService {
   static Future<String?> getRealPIDFromStoredReferrer() async {
     final preferences = await SharedPreferences.getInstance();
     final referrer = preferences.getString(_installReferrerKey) ?? '';
+    return _realStoredPid(preferences, referrer);
+  }
+
+  static String? _realStoredPid(
+    SharedPreferences preferences,
+    String referrer,
+  ) {
     final pid =
         _extractParam(referrer, _pidKey) ?? preferences.getString(_pidKey);
     return isRealReferralPID(pid) ? pid!.trim() : null;
   }
 
+  /// A real PID is enough to attribute a level completion.
   static Future<ReferralAttribution?> getRealAttribution() async {
     final preferences = await SharedPreferences.getInstance();
     final referrer = preferences.getString(_installReferrerKey) ?? '';
-    String? stored(String key) =>
-        _extractParam(referrer, key) ?? preferences.getString(key);
-
-    final pid = stored(_pidKey)?.trim();
-    final uid = stored(_uidKey)?.trim();
-    final gid = stored(_gidKey)?.trim();
-    if (!isRealReferralPID(pid) ||
-        uid == null ||
-        uid.isEmpty ||
-        gid == null ||
-        gid.isEmpty ||
-        gid == _debugDefaults[_debugGidKey]) {
-      return null;
+    String? optionalId(String key, String debugKey) {
+      final value = (_extractParam(referrer, key) ?? preferences.getString(key))
+          ?.trim();
+      if (value == null || value.isEmpty || value == _debugDefaults[debugKey]) {
+        return null;
+      }
+      return value;
     }
-    return ReferralAttribution(pid: pid!, uid: uid, gid: gid);
+
+    final pid = _realStoredPid(preferences, referrer);
+    if (pid == null) return null;
+    return ReferralAttribution(
+      pid: pid,
+      uid: optionalId(_uidKey, _debugUidKey),
+      gid: optionalId(_gidKey, _debugGidKey),
+    );
   }
 
   @visibleForTesting
@@ -178,19 +187,15 @@ class PlayReferralService {
   }
 
   static String? _extractParam(String referrer, String param) {
-    final pattern = RegExp('${RegExp.escape(param)}=([^&]+)');
+    final pattern = RegExp('(?:^|[?&])${RegExp.escape(param)}=([^&#]+)');
     return pattern.firstMatch(referrer)?.group(1);
   }
 }
 
 class ReferralAttribution {
-  const ReferralAttribution({
-    required this.pid,
-    required this.uid,
-    required this.gid,
-  });
+  const ReferralAttribution({required this.pid, this.uid, this.gid});
 
   final String pid;
-  final String uid;
-  final String gid;
+  final String? uid;
+  final String? gid;
 }

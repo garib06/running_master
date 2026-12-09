@@ -502,7 +502,7 @@ class GameHudTopRow extends StatelessWidget {
     }());
     return Row(
       children: [
-        Flexible(
+        Expanded(
           child: FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,

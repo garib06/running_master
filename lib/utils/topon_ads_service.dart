@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:secmtp_sdk/at_index.dart';
 
 enum VictoryAdResult { unavailable, dismissed, completed }
@@ -13,18 +14,19 @@ class TopOnAdsService {
   TopOnAdsService._();
 
   static final TopOnAdsService instance = TopOnAdsService._();
+  static const _androidCommands = MethodChannel('run_and_raid/topon');
 
   static const _appId = String.fromEnvironment(
     'TOPON_APP_ID',
-    defaultValue: 'h6b13d83cb1f8c',
+    defaultValue: 'h6b19951709c63',
   );
   static const _appKey = String.fromEnvironment(
     'TOPON_APP_KEY',
-    defaultValue: 'ae0af6ee3cec249083f11d1ac248933fe',
+    defaultValue: 'a9f03f681fbcf9a77022f4a861ded7e8c',
   );
   static const _placementId = String.fromEnvironment(
     'TOPON_INTERSTITIAL_PLACEMENT_ID',
-    defaultValue: 'n6b13d9f2d696f',
+    defaultValue: 'n6b19952f2e5c9',
   );
 
   static const _rewardedPlacementId = String.fromEnvironment(
@@ -81,12 +83,19 @@ class TopOnAdsService {
         ),
     ready: () =>
         ATInterstitialManager.hasInterstitialAdReady(placementID: _placementId),
-    load: () => ATInterstitialManager.loadInterstitialAd(
-      placementID: _placementId,
-      extraMap: const <String, Object?>{},
+    load: () => _dispatch(
+      'loadInterstitialAd',
+      _placementId,
+      () => ATInterstitialManager.loadInterstitialAd(
+        placementID: _placementId,
+        extraMap: const <String, Object?>{},
+      ),
     ),
-    show: () =>
-        ATInterstitialManager.showInterstitialAd(placementID: _placementId),
+    show: () => _dispatch(
+      'showInterstitialAd',
+      _placementId,
+      () => ATInterstitialManager.showInterstitialAd(placementID: _placementId),
+    ),
   );
 
   Future<VictoryAdResult> showRewarded() => _showVideo(
@@ -105,13 +114,34 @@ class TopOnAdsService {
         ),
     ready: () =>
         ATRewardedManager.rewardedVideoReady(placementID: _rewardedPlacementId),
-    load: () => ATRewardedManager.loadRewardedVideo(
-      placementID: _rewardedPlacementId,
-      extraMap: const <String, Object?>{},
+    load: () => _dispatch(
+      'loadRewardedVideo',
+      _rewardedPlacementId,
+      () => ATRewardedManager.loadRewardedVideo(
+        placementID: _rewardedPlacementId,
+        extraMap: const <String, Object?>{},
+      ),
     ),
-    show: () =>
-        ATRewardedManager.showRewardedVideo(placementID: _rewardedPlacementId),
+    show: () => _dispatch(
+      'showRewardedVideo',
+      _rewardedPlacementId,
+      () => ATRewardedManager.showRewardedVideo(
+        placementID: _rewardedPlacementId,
+      ),
+    ),
   );
+
+  Future<Object?> _dispatch(
+    String command,
+    String placement,
+    Future<Object?> Function() sdkCall,
+  ) {
+    if (defaultTargetPlatform != TargetPlatform.android) return sdkCall();
+    return _androidCommands.invokeMethod<Object?>(command, {
+      'placementID': placement,
+      'extraDic': const <String, Object?>{},
+    });
+  }
 
   Future<VictoryAdResult> _showVideo({
     required String placement,
